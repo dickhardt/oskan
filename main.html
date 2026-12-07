@@ -8,7 +8,7 @@
 <meta content="Dick Hardt" name="author">
 <meta content="
        This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish. 
-       The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. 
+       The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they let an OP move to a later algorithm, or away from one found to be weak, without changes to this protocol or to Client registrations. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
 <meta content="security" name="keyword">
@@ -1256,7 +1256,7 @@ li > p:last-of-type:only-child {
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
-<p id="section-abstract-2">The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they let an OP move to a later algorithm, or away from one found to be weak, without changes to this protocol or to Client registrations.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <div id="toc">
 <section id="section-toc.1">
@@ -1484,6 +1484,7 @@ li > p:last-of-type:only-child {
 </li>
       </ul>
 <p id="section-1-8">In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<p id="section-1-9">The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Supported Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Supported Algorithm List. An OSKAN Client with stale metadata that still requests it receives an ID Token, not an error (<a href="#rationale-fallback" class="auto internal xref">Section 7.8</a>).<a href="#section-1-9" class="pilcrow">¶</a></p>
 <div id="scope">
 <section id="section-1.1">
         <h3 id="name-scope">
