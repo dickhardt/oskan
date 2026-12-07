@@ -1,0 +1,7 @@
+# MacOS
+.DS_Store
+
+# Local builds
+*.xml
+*.html
+html/
