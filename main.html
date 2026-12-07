@@ -1,0 +1,2473 @@
+<!DOCTYPE html>
+<html lang="en" class="Internet-Draft">
+<head>
+<meta charset="utf-8">
+<meta content="Common,Latin" name="scripts">
+<meta content="initial-scale=1.0" name="viewport">
+<title>OpenID Signing Key and Algorithm Negotiation (OSKAN) 1.0 - draft 00</title>
+<meta content="Dick Hardt" name="author">
+<meta content="
+       This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish. 
+       The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. 
+    " name="description">
+<meta content="xml2rfc 3.35.0" name="generator">
+<meta content="security" name="keyword">
+<meta content="openid" name="keyword">
+<meta content="algorithm agility" name="keyword">
+<meta content="openid-signing-key-and-algorithm-negotiation-1_0" name="ietf.draft">
+<!-- Generator version information:
+  xml2rfc 3.35.0
+    Python 3.10.22
+    ConfigArgParse 1.10.2
+    google-i18n-address 3.1.1
+    intervaltree 3.2.1
+    Jinja2 3.1.6
+    lxml 6.2.1
+    natsort 8.4.0
+    platformdirs 4.12.4
+    pycountry 26.2.16
+    PyYAML 6.0.4
+    requests 2.34.2
+    wcwidth 0.9.6
+-->
+<link href="openid-signing-key-and-algorithm-negotiation-1_0.xml" rel="alternate" type="application/rfc+xml">
+<link href="#copyright" rel="license">
+<style type="text/css">/*
+
+  NOTE: Changes at the bottom of this file overrides some earlier settings.
+
+  Once the style has stabilized and has been adopted as an official RFC style,
+  this can be consolidated so that style settings occur only in one place, but
+  for now the contents of this file consists first of the initial CSS work as
+  provided to the RFC Formatter (xml2rfc) work, followed by itemized and
+  commented changes found necessary during the development of the v3
+  formatters.
+
+*/
+
+/* fonts */
+@import url('https://static.ietf.org/fonts/noto-sans/import.css'); /* Sans-serif */
+@import url('https://static.ietf.org/fonts/noto-serif/import.css'); /* Serif (print) */
+@import url('https://static.ietf.org/fonts/roboto-mono/import.css'); /* Monospace */
+
+:root {
+  --font-sans: 'Noto Sans', Arial, Helvetica, sans-serif;
+  --font-serif: 'Noto Serif', 'Times', 'Times New Roman', serif;
+  --font-mono: 'Roboto Mono', Courier, 'Courier New', monospace;
+}
+
+@viewport {
+  zoom: 1.0;
+}
+@-ms-viewport {
+  width: extend-to-zoom;
+  zoom: 1.0;
+}
+/* general and mobile first */
+html {
+}
+body {
+  max-width: 90%;
+  margin: 1.5em auto;
+  color: #222;
+  background-color: #fff;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  overflow-wrap: break-word;
+}
+.ears {
+  display: none;
+}
+
+/* headings */
+#title, h1, h2, h3, h4, h5, h6 {
+  margin: 1em 0 0.5em;
+  font-weight: bold;
+  line-height: 1.3;
+}
+#title {
+  clear: both;
+  border-bottom: 1px solid #ddd;
+  margin: 0 0 0.5em 0;
+  padding: 1em 0 0.5em;
+}
+.author {
+  padding-bottom: 4px;
+}
+h1 {
+  font-size: 26px;
+  margin: 1em 0;
+}
+h2 {
+  font-size: 22px;
+  margin-top: -20px;  /* provide offset for in-page anchors */
+  padding-top: 33px;
+}
+h3 {
+  font-size: 18px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h4 {
+  font-size: 16px;
+  margin-top: -36px;  /* provide offset for in-page anchors */
+  padding-top: 42px;
+}
+h5, h6 {
+  font-size: 14px;
+}
+#n-copyright-notice {
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 1em;
+  margin-bottom: 1em;
+}
+/* general structure */
+p {
+  padding: 0;
+  margin: 0 0 1em 0;
+  text-align: left;
+}
+div, span {
+  position: relative;
+}
+div {
+  margin: 0;
+}
+.alignRight.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignRight.art-text pre {
+  padding: 0;
+}
+.alignRight {
+  margin: 1em 0;
+}
+.alignRight > *:first-child {
+  border: none;
+  margin: 0;
+  float: right;
+  clear: both;
+}
+.alignRight > *:nth-child(2) {
+  clear: both;
+  display: block;
+  border: none;
+}
+svg {
+  display: block;
+}
+@media print {
+  svg {
+    max-height: 850px;
+    max-width: 660px;
+  }
+}
+svg[font-family~="serif" i], svg [font-family~="serif" i] {
+  font-family: var(--font-serif);
+}
+svg[font-family~="sans-serif" i], svg [font-family~="sans-serif" i] {
+  font-family: var(--font-sans);
+}
+svg[font-family~="monospace" i], svg [font-family~="monospace" i] {
+  font-family: var(--font-mono);
+}
+.alignCenter.art-text {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 3px;
+  padding: 1em 1em 0;
+  margin-bottom: 1.5em;
+}
+.alignCenter.art-text pre {
+  padding: 0;
+}
+.alignCenter {
+  margin: 1em 0;
+}
+.alignCenter > *:first-child {
+  display: table;
+  border: none;
+  margin: 0 auto;
+}
+
+/* lists */
+ol, ul {
+  padding: 0;
+  margin: 0 0 1em 2em;
+}
+ol ol, ul ul, ol ul, ul ol {
+  margin-left: 1em;
+}
+li {
+  margin: 0 0 0.25em 0;
+}
+.ulCompact li {
+  margin: 0;
+}
+ul.empty, .ulEmpty {
+  list-style-type: none;
+}
+ul.empty li, .ulEmpty li {
+  margin-top: 0.5em;
+}
+ul.ulBare, li.ulBare {
+  margin-left: 0em !important;
+}
+ul.compact, .ulCompact,
+ol.compact, .olCompact {
+  line-height: 100%;
+  margin: 0 0 0 2em;
+}
+
+/* definition lists */
+dl {
+}
+dl > dt {
+  float: left;
+  margin-right: 1em;
+}
+/* 
+dl.nohang > dt {
+  float: none;
+}
+*/
+dl > dd {
+  margin-bottom: .8em;
+  min-height: 1.3em;
+}
+dl.compact > dd, .dlCompact > dd {
+  margin-bottom: 0em;
+}
+dl > dd > dl {
+  margin-top: 0.5em;
+  margin-bottom: 0em;
+}
+
+/* links */
+a {
+  text-decoration: none;
+}
+a[href] {
+  color: #22e; /* Arlen: WCAG 2019 */
+}
+a[href]:hover {
+  background-color: #f2f2f2;
+}
+figcaption a[href],
+a[href].selfRef {
+  color: #222;
+}
+/* XXX probably not this:
+a.selfRef:hover {
+  background-color: transparent;
+  cursor: default;
+} */
+
+/* Figures */
+tt, code, pre {
+  background-color: #f9f9f9;
+  font-family: var(--font-mono);
+}
+pre {
+  border: 1px solid #eee;
+  margin: 0;
+  padding: 1em;
+}
+img {
+  max-width: 100%;
+}
+figure {
+  margin: 0;
+}
+figure blockquote {
+  margin: 0.8em 0.4em 0.4em;
+}
+figcaption {
+  font-style: italic;
+  margin: 0 0 1em 0;
+}
+@media screen {
+  pre {
+    overflow-x: auto;
+    max-width: 100%;
+    max-width: calc(100% - 22px);
+  }
+}
+
+/* aside, blockquote */
+aside, blockquote {
+  margin-left: 0;
+  padding: 1.2em 2em;
+}
+blockquote {
+  background-color: #f9f9f9;
+  color: #111; /* Arlen: WCAG 2019 */
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  margin: 1em 0;
+}
+blockquote > *:last-child {
+  margin-bottom: 0;
+}
+cite {
+  display: block;
+  text-align: right;
+  font-style: italic;
+}
+.xref {
+  overflow-wrap: normal;
+}
+
+/* tables */
+table {
+  width: 100%;
+  margin: 0 0 1em;
+  border-collapse: collapse;
+  border: 1px solid #eee;
+}
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5em 0.75em;
+}
+th {
+  text-align: left;
+  background-color: #e9e9e9;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f5f5f5;
+}
+table caption {
+  font-style: italic;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+}
+table p {
+  /* XXX to avoid bottom margin on table row signifiers. If paragraphs should
+     be allowed within tables more generally, it would be far better to select on a class. */
+  margin: 0;
+}
+sub,
+sup {
+ white-space: nowrap;
+}
+
+/* pilcrow */
+a.pilcrow {
+  color: #666; /* Arlen: AHDJ 2019 */
+  text-decoration: none;
+  visibility: hidden;
+  user-select: none;
+  -ms-user-select: none;
+  -o-user-select:none;
+  -moz-user-select: none;
+  -khtml-user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+@media screen {
+  aside:hover > a.pilcrow,
+  p:hover > a.pilcrow,
+  blockquote:hover > a.pilcrow,
+  div:hover > a.pilcrow,
+  li:hover > a.pilcrow,
+  pre:hover > a.pilcrow {
+    visibility: visible;
+  }
+  a.pilcrow:hover {
+    background-color: transparent;
+  }
+}
+
+/* misc */
+hr {
+  border: 0;
+  border-top: 1px solid #eee;
+}
+.bcp14 {
+  font-variant: small-caps;
+}
+
+.role {
+  font-variant: all-small-caps;
+}
+
+/* info block */
+#identifiers {
+  margin: 0;
+  font-size: 0.9em;
+}
+#identifiers dt {
+  width: 3em;
+  clear: left;
+}
+#identifiers dd {
+  float: left;
+  margin-bottom: 0;
+}
+/* Fix PDF info block run off issue */
+@media print {
+  #identifiers dd {
+    max-width: 100%;
+  }
+}
+#identifiers .authors .author {
+  display: inline-block;
+  margin-right: 1.5em;
+}
+#identifiers .authors .org {
+  font-style: italic;
+}
+
+/* The prepared/rendered info at the very bottom of the page */
+.docInfo {
+  color: #666; /* Arlen: WCAG 2019 */
+  font-size: 0.9em;
+  font-style: italic;
+  margin-top: 2em;
+}
+.docInfo .prepared {
+  float: left;
+}
+.docInfo .prepared {
+  float: right;
+}
+
+/* table of contents */
+#toc  {
+  padding: 0.75em 0 2em 0;
+  margin-bottom: 1em;
+}
+nav.toc ul {
+  margin: 0 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+nav.toc li {
+  line-height: 1.3em;
+  margin: 0.75em 0;
+  padding-left: 1.2em;
+  text-indent: -1.2em;
+}
+/* references */
+.references dt {
+  text-align: right;
+  font-weight: bold;
+  min-width: 7em;
+}
+.references dd {
+  margin-left: 8em;
+  overflow: auto;
+}
+
+.refInstance {
+  margin-bottom: 1.25em;
+}
+
+.refSubseries {
+  margin-bottom: 1.25em;
+}
+
+.references .ascii {
+  margin-bottom: 0.25em;
+}
+
+/* index */
+.index ul {
+  margin: 0 0 0 1em;
+  padding: 0;
+  list-style: none;
+}
+.index ul ul {
+  margin: 0;
+}
+.index li {
+  margin: 0;
+  text-indent: -2em;
+  padding-left: 2em;
+  padding-bottom: 5px;
+}
+.indexIndex {
+  margin: 0.5em 0 1em;
+}
+.index a {
+  font-weight: 700;
+}
+/* make the index two-column on all but the smallest screens */
+@media (min-width: 600px) {
+  .index ul {
+    -moz-column-count: 2;
+    -moz-column-gap: 20px;
+  }
+  .index ul ul {
+    -moz-column-count: 1;
+    -moz-column-gap: 0;
+  }
+}
+
+/* authors */
+address.vcard {
+  font-style: normal;
+  margin: 1em 0;
+}
+
+address.vcard .nameRole {
+  font-weight: 700;
+  margin-left: 0;
+}
+address.vcard .label {
+  font-family: var(--font-sans);
+  margin: 0.5em 0;
+}
+address.vcard .type {
+  display: none;
+}
+.alternative-contact {
+  margin: 1.5em 0 1em;
+}
+hr.addr {
+  border-top: 1px dashed;
+  margin: 0;
+  color: #ddd;
+  max-width: calc(100% - 16px);
+}
+
+/* temporary notes */
+.rfcEditorRemove::before {
+  position: absolute;
+  top: 0.2em;
+  right: 0.2em;
+  padding: 0.2em;
+  content: "The RFC Editor will remove this note";
+  color: #9e2a00; /* Arlen: WCAG 2019 */
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+}
+.rfcEditorRemove {
+  position: relative;
+  padding-top: 1.8em;
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  border-radius: 3px;
+}
+.cref {
+  background-color: #ffd; /* Arlen: WCAG 2019 */
+  padding: 2px 4px;
+}
+.crefSource {
+  font-style: italic;
+}
+/* alternative layout for smaller screens */
+@media screen and (max-width: 1023px) {
+  body {
+    padding-top: 2em;
+  }
+  #title {
+    padding: 1em 0;
+  }
+  h1 {
+    font-size: 24px;
+  }
+  h2 {
+    font-size: 20px;
+    margin-top: -18px;  /* provide offset for in-page anchors */
+    padding-top: 38px;
+  }
+  #identifiers dd {
+    max-width: 60%;
+  }
+  #toc {
+    position: fixed;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    padding: 0;
+    margin: 0;
+    background-color: inherit;
+    border-bottom: 1px solid #ccc;
+  }
+  #toc h2 {
+    margin: -1px 0 0 0;
+    padding: 4px 0 4px 6px;
+    padding-right: 1em;
+    min-width: 190px;
+    font-size: 1.1em;
+    text-align: right;
+    background-color: #444;
+    color: white;
+    cursor: pointer;
+  }
+  #toc h2::before { /* css hamburger */
+    float: right;
+    position: relative;
+    width: 1em;
+    height: 1px;
+    left: -164px;
+    margin: 6px 0 0 0;
+    background: white none repeat scroll 0 0;
+    box-shadow: 0 4px 0 0 white, 0 8px 0 0 white;
+    content: "";
+  }
+  #toc nav {
+    display: none;
+    padding: 0.5em 1em 1em;
+    overflow: auto;
+    height: calc(100vh - 48px);
+    border-left: 1px solid #ddd;
+  }
+}
+
+/* alternative layout for wide screens */
+@media screen and (min-width: 1024px) {
+  body {
+    max-width: 724px;
+    margin: 42px auto;
+    padding-left: 1.5em;
+    padding-right: 29em;
+  }
+  #toc {
+    position: fixed;
+    top: 42px;
+    right: 42px;
+    width: 25%;
+    margin: 0;
+    padding: 0 1em;
+    z-index: 1;
+  }
+  #toc h2 {
+    border-top: none;
+    border-bottom: 1px solid #ddd;
+    font-size: 1em;
+    font-weight: normal;
+    margin: 0;
+    padding: 0.25em 1em 1em 0;
+  }
+  #toc nav {
+    display: block;
+    height: calc(90vh - 84px);
+    bottom: 0;
+    padding: 0.5em 0 0;
+    overflow: auto;
+  }
+  img { /* future proofing */
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* pagination */
+@media print {
+  body {
+    width: 100%;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+  #n-copyright-notice {
+    border-bottom: none;
+  }
+  #toc, #n-introduction {
+    page-break-before: always;
+  }
+  #toc {
+    border-top: none;
+    padding-top: 0;
+  }
+  figure, pre {
+    page-break-inside: avoid;
+  }
+  figure {
+    overflow: scroll;
+  }
+  .breakable pre {
+    break-inside: auto;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    page-break-after: avoid;
+  }
+  h2+*, h3+*, h4+*, h5+*, h6+* {
+    page-break-before: avoid;
+  }
+  pre {
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-size: 10pt;
+  }
+  table {
+    border: 1px solid #ddd;
+  }
+  td {
+    border-top: 1px solid #ddd;
+  }
+}
+
+/* This is commented out here, as the string-set: doesn't
+   pass W3C validation currently */
+/*
+.ears thead .left {
+  string-set: ears-top-left content();
+}
+
+.ears thead .center {
+  string-set: ears-top-center content();
+}
+
+.ears thead .right {
+  string-set: ears-top-right content();
+}
+
+.ears tfoot .left {
+  string-set: ears-bottom-left content();
+}
+
+.ears tfoot .center {
+  string-set: ears-bottom-center content();
+}
+
+.ears tfoot .right {
+  string-set: ears-bottom-right content();
+}
+*/
+
+@page :first {
+  padding-top: 0;
+  @top-left {
+    content: normal;
+    border: none;
+  }
+  @top-center {
+    content: normal;
+    border: none;
+  }
+  @top-right {
+    content: normal;
+    border: none;
+  }
+}
+
+@page {
+  size: A4;
+  margin-bottom: 45mm;
+  padding-top: 20px;
+  /* The following is commented out here, but set appropriately by in code, as
+     the content depends on the document */
+  /*
+  @top-left {
+    content: 'Internet-Draft';
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-left {
+    content: string(ears-top-left);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-center {
+    content: string(ears-top-center);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @top-right {
+    content: string(ears-top-right);
+    vertical-align: bottom;
+    border-bottom: solid 1px #ccc;
+  }
+  @bottom-left {
+    content: string(ears-bottom-left);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-center {
+    content: string(ears-bottom-center);
+    vertical-align: top;
+    border-top: solid 1px #ccc;
+  }
+  @bottom-right {
+      content: '[Page ' counter(page) ']';
+      vertical-align: top;
+      border-top: solid 1px #ccc;
+  }
+  */
+
+}
+
+/* Changes introduced to fix issues found during implementation */
+/* Make sure links are clickable even if overlapped by following H* */
+a {
+  z-index: 2;
+}
+/* Separate body from document info even without intervening H1 */
+section {
+  clear: both;
+}
+
+
+/* Top align author divs, to avoid names without organization dropping level with org names */
+.author {
+  vertical-align: top;
+}
+
+/* Leave room in document info to show Internet-Draft on one line */
+#identifiers dt {
+  width: 8em;
+}
+
+/* Don't waste quite as much whitespace between label and value in doc info */
+#identifiers dd {
+  margin-left: 1em;
+}
+
+/* Give floating toc a background color (needed when it's a div inside section */
+#toc {
+  background-color: white;
+}
+
+/* Make the collapsed ToC header render white on gray also when it's a link */
+@media screen and (max-width: 1023px) {
+  #toc h2 a,
+  #toc h2 a:link,
+  #toc h2 a:focus,
+  #toc h2 a:hover,
+  #toc a.toplink,
+  #toc a.toplink:hover {
+    color: white;
+    background-color: #444;
+    text-decoration: none;
+  }
+}
+
+/* Give the bottom of the ToC some whitespace */
+@media screen and (min-width: 1024px) {
+  #toc {
+    padding: 0 0 1em 1em;
+  }
+}
+
+/* Style section numbers with more space between number and title */
+.section-number {
+  padding-right: 0.5em;
+}
+
+/* prevent monospace from becoming overly large */
+tt, code, pre {
+  font-size: 95%;
+}
+
+/* Fix the height/width aspect for ascii art*/
+.sourcecode pre,
+.art-text pre {
+  line-height: 1.12;
+}
+
+
+/* Add styling for a link in the ToC that points to the top of the document */
+a.toplink {
+  float: right;
+  margin-right: 0.5em;
+}
+
+/* Fix the dl styling to match the RFC 7992 attributes */
+dl > dt,
+dl.dlParallel > dt {
+  float: left;
+  margin-right: 1em;
+}
+dl.dlNewline > dt {
+  float: none;
+}
+
+/* Provide styling for table cell text alignment */
+table td.text-left,
+table th.text-left {
+  text-align: left;
+}
+table td.text-center,
+table th.text-center {
+  text-align: center;
+}
+table td.text-right,
+table th.text-right {
+  text-align: right;
+}
+
+/* Make the alternative author contact information look less like just another
+   author, and group it closer with the primary author contact information */
+.alternative-contact {
+  margin: 0.5em 0 0.25em 0;
+}
+address .non-ascii {
+  margin: 0 0 0 2em;
+}
+
+/* With it being possible to set tables with alignment
+  left, center, and right, { width: 100%; } does not make sense */
+table {
+  width: auto;
+}
+
+/* Avoid reference text that sits in a block with very wide left margin,
+   because of a long floating dt label.*/
+.references dd {
+  overflow: visible;
+}
+
+/* Control caption placement */
+caption {
+  caption-side: bottom;
+}
+
+/* Limit the width of the author address vcard, so names in right-to-left
+   script don't end up on the other side of the page. */
+
+address.vcard {
+  max-width: 30em;
+  margin-right: auto;
+}
+
+/* For address alignment dependent on LTR or RTL scripts */
+address div.left {
+  text-align: left;
+}
+address div.right {
+  text-align: right;
+}
+
+/* Provide table alignment support.  We can't use the alignX classes above
+   since they do unwanted things with caption and other styling. */
+table.right {
+ margin-left: auto;
+ margin-right: 0;
+}
+table.center {
+ margin-left: auto;
+ margin-right: auto;
+}
+table.left {
+ margin-left: 0;
+ margin-right: auto;
+}
+
+/* Give the table caption label the same styling as the figcaption */
+caption a[href] {
+  color: #222;
+}
+
+@media print {
+  .toplink {
+    display: none;
+  }
+
+  /* avoid overwriting the top border line with the ToC header */
+  #toc {
+    padding-top: 1px;
+  }
+
+  /* Avoid page breaks inside dl and author address entries */
+  .vcard {
+    page-break-inside: avoid;
+  }
+
+}
+/* Tweak the bcp14 keyword presentation */
+.bcp14 {
+  font-variant: small-caps;
+  font-weight: bold;
+  font-size: 0.9em;
+}
+/* Tweak the invisible space above H* in order not to overlay links in text above */
+ h2 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 31px;
+ }
+ h3 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+ h4 {
+  margin-top: -18px;  /* provide offset for in-page anchors */
+  padding-top: 24px;
+ }
+/* Float artwork pilcrow to the right */
+@media screen {
+  .artwork a.pilcrow {
+    display: block;
+    line-height: 0.7;
+    margin-top: 0.15em;
+  }
+}
+/* Make pilcrows on dd visible */
+@media screen {
+  dd:hover > a.pilcrow {
+    visibility: visible;
+  }
+}
+/* Make the placement of figcaption match that of a table's caption
+   by removing the figure's added bottom margin */
+.alignLeft.art-text,
+.alignCenter.art-text,
+.alignRight.art-text {
+   margin-bottom: 0;
+}
+.alignLeft,
+.alignCenter,
+.alignRight {
+  margin: 1em 0 0 0;
+}
+/* In print, the pilcrow won't show on hover, so prevent it from taking up space,
+   possibly even requiring a new line */
+@media print {
+  a.pilcrow {
+    display: none;
+  }
+}
+/* Styling for the external metadata */
+div#external-metadata {
+  background-color: #eee;
+  padding: 0.5em;
+  margin-bottom: 0.5em;
+  display: none;
+}
+div#internal-metadata {
+  padding: 0.5em;                       /* to match the external-metadata padding */
+}
+/* Styling for title RFC Number */
+h1#rfcnum {
+  clear: both;
+  margin: 0 0 -1em;
+  padding: 1em 0 0 0;
+}
+/* Make .olPercent look the same as <ol><li> */
+dl.olPercent > dd {
+  margin-bottom: 0.25em;
+  min-height: initial;
+}
+/* Give aside some styling to set it apart */
+aside {
+  border-left: 1px solid #ddd;
+  margin: 1em 0 1em 2em;
+  padding: 0.2em 2em;
+}
+aside > dl,
+aside > ol,
+aside > ul,
+aside > table,
+aside > p {
+  margin-bottom: 0.5em;
+}
+/* Additional page break settings */
+@media print {
+  figcaption, table caption {
+    page-break-before: avoid;
+  }
+  table {
+    page-break-inside: avoid;
+  }
+}
+/* Font size adjustments for print */
+@media print {
+  body  { font-size: 10pt;      line-height: normal; max-width: 96%; }
+  h1    { font-size: 1.72em;    padding-top: 1.5em; } /* 1*1.2*1.2*1.2 */
+  h2    { font-size: 1.44em;    padding-top: 1.5em; } /* 1*1.2*1.2 */
+  h3    { font-size: 1.2em;     padding-top: 1.5em; } /* 1*1.2 */
+  h4    { font-size: 1em;       padding-top: 1.5em; }
+  h5, h6 { font-size: 1em;      margin: initial; padding: 0.5em 0 0.3em; }
+}
+/* Sourcecode margin in print, when there's no pilcrow */
+@media print {
+  .artwork,
+  .artwork > pre,
+  .sourcecode {
+    margin-bottom: 1em;
+  }
+}
+/* Avoid narrow tables forcing too narrow table captions, which may render badly */
+table {
+  min-width: 20em;
+}
+/* ol type a */
+ol.type-a { list-style-type: lower-alpha; }
+ol.type-A { list-style-type: upper-alpha; }
+ol.type-i { list-style-type: lower-roman; }
+ol.type-I { list-style-type: upper-roman; }
+/* Apply the print table and row borders in general, on request from the RPC,
+and increase the contrast between border and odd row background slightly */
+table {
+  border: 1px solid #ddd;
+}
+td {
+  border-top: 1px solid #ddd;
+}
+tr {
+  break-inside: avoid;
+}
+tr:nth-child(2n+1) > td {
+  background-color: #f8f8f8;
+}
+/* Use style rules to govern display of the TOC. */
+@media screen and (max-width: 1023px) {
+  #toc nav { display: none; }
+  #toc.active nav { display: block; }
+}
+/* Add support for keepWithNext */
+.keepWithNext {
+  break-after: avoid-page;
+  break-after: avoid-page;
+}
+/* Add support for keepWithPrevious */
+.keepWithPrevious {
+  break-before: avoid-page;
+}
+/* Change the approach to avoiding breaks inside artwork etc. */
+figure, pre, table, .artwork, .sourcecode  {
+  break-before: auto;
+  break-after: auto;
+}
+/* Avoid breaks between <dt> and <dd> */
+dl {
+  break-before: auto;
+  break-inside: auto;
+}
+dt {
+  break-before: auto;
+  break-after: avoid-page;
+}
+dd {
+  break-before: avoid-page;
+  break-after: auto;
+  orphans: 3;
+  widows: 3
+}
+span.break, dd.break {
+  margin-bottom: 0;
+  min-height: 0;
+  break-before: auto;
+  break-inside: auto;
+  break-after: auto;
+}
+/* Undo break-before ToC */
+@media print {
+  #toc {
+    break-before: auto;
+  }
+}
+/* Text in compact lists should not get extra bottom margin space,
+   since that would makes the list not compact */
+ul.compact p, .ulCompact p,
+ol.compact p, .olCompact p {
+ margin: 0;
+}
+/* But the list as a whole needs the extra space at the end */
+section ul.compact,
+section .ulCompact,
+section ol.compact,
+section .olCompact {
+  margin-bottom: 1em;                    /* same as p not within ul.compact etc. */
+}
+/* The tt and code background above interferes with for instance table cell
+   backgrounds.  Changed to something a bit more selective. */
+tt, code {
+  background-color: transparent;
+}
+p tt, p code, li tt, li code, dt tt, dt code {
+  background-color: #f8f8f8;
+}
+/* Tweak the pre margin -- 0px doesn't come out well */
+pre {
+   margin-top: 0.5px;
+}
+/* Tweak the compact list text */
+ul.compact, .ulCompact,
+ol.compact, .olCompact,
+dl.compact, .dlCompact {
+  line-height: normal;
+}
+/* Don't add top margin for nested lists */
+li > ul, li > ol, li > dl,
+dd > ul, dd > ol, dd > dl,
+dl > dd > dl {
+  margin-top: initial;
+}
+/* Elements that should not be rendered on the same line as a <dt> */
+/* This should match the element list in writer.text.TextWriter.render_dl() */
+dd > div.artwork:first-child,
+dd > aside:first-child,
+dd > blockquote:first-child,
+dd > figure:first-child,
+dd > ol:first-child,
+dd > div.sourcecode:first-child,
+dd > table:first-child,
+dd > ul:first-child {
+  clear: left;
+}
+/* fix for weird browser behaviour when <dd/> is empty */
+dt+dd:empty::before{
+  content: "\00a0";
+}
+/* Make paragraph spacing inside <li> smaller than in body text, to fit better within the list */
+li > p {
+  margin-bottom: 0.5em
+}
+/* Don't let p margin spill out from inside list items */
+li > p:last-of-type:only-child {
+  margin-bottom: 0;
+}
+</style>
+<link href="rfc-local.css" rel="stylesheet" type="text/css">
+<script type="application/javascript">async function addMetadata(){try{const e=document.styleSheets[0].cssRules;for(let t=0;t<e.length;t++)if(/#identifiers/.exec(e[t].selectorText)){const a=e[t].cssText.replace("#identifiers","#external-updates");document.styleSheets[0].insertRule(a,document.styleSheets[0].cssRules.length)}}catch(e){console.log(e)}const e=document.getElementById("external-metadata");if(e)try{var t,a="",o=function(e){const t=document.getElementsByTagName("meta");for(let a=0;a<t.length;a++)if(t[a].getAttribute("name")===e)return t[a].getAttribute("content");return""}("rfc.number");if(o){t="https://www.rfc-editor.org/rfc/rfc"+o+".json";try{const e=await fetch(t);a=await e.json()}catch(e){t=document.URL.indexOf("html")>=0?document.URL.replace(/html$/,"json"):document.URL+".json";const o=await fetch(t);a=await o.json()}}if(!a)return;e.style.display="block";const s="",d="https://datatracker.ietf.org/doc",n="https://datatracker.ietf.org/ipr/search",c="https://www.rfc-editor.org/info",l=a.doc_id.toLowerCase(),i=a.doc_id.slice(0,3).toLowerCase(),f=a.doc_id.slice(3).replace(/^0+/,""),u={status:"Status",obsoletes:"Obsoletes",obsoleted_by:"Obsoleted By",updates:"Updates",updated_by:"Updated By",see_also:"See Also",errata_url:"Errata"};let h="<dl style='overflow:hidden' id='external-updates'>";["status","obsoletes","obsoleted_by","updates","updated_by","see_also","errata_url"].forEach(e=>{if("status"==e){a[e]=a[e].toLowerCase();var t=a[e].split(" "),o=t.length,w="",p=1;for(let e=0;e<o;e++)p<o?w=w+r(t[e])+" ":w+=r(t[e]),p++;a[e]=w}else if("obsoletes"==e||"obsoleted_by"==e||"updates"==e||"updated_by"==e){var g,m="",b=1;g=a[e].length;for(let t=0;t<g;t++)a[e][t]&&(a[e][t]=String(a[e][t]).toLowerCase(),m=b<g?m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>, ":m+"<a href='"+s+"/rfc/".concat(a[e][t])+"'>"+a[e][t].slice(3)+"</a>",b++);a[e]=m}else if("see_also"==e){var y,L="",C=1;y=a[e].length;for(let t=0;t<y;t++)if(a[e][t]){a[e][t]=String(a[e][t]);var _=a[e][t].slice(0,3),v=a[e][t].slice(3).replace(/^0+/,"");L=C<y?"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>, ":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>, ":"RFC"!=_?L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+_+" "+v+"</a>":L+"<a href='"+s+"/info/"+_.toLowerCase().concat(v.toLowerCase())+"'>"+v+"</a>",C++}a[e]=L}else if("errata_url"==e){var R="";R=a[e]?R+"<a href='"+a[e]+"'>Errata exist</a> | <a href='"+d+"/"+l+"'>Datatracker</a>| <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>":"<a href='"+d+"/"+l+"'>Datatracker</a> | <a href='"+n+"/?"+i+"="+f+"&submit="+i+"'>IPR</a> | <a href='"+c+"/"+l+"'>Info page</a>",a[e]=R}""!=a[e]?"Errata"==u[e]?h+=`<dt>More info:</dt><dd>${a[e]}</dd>`:h+=`<dt>${u[e]}:</dt><dd>${a[e]}</dd>`:"Errata"==u[e]&&(h+=`<dt>More info:</dt><dd>${a[e]}</dd>`)}),h+="</dl>",e.innerHTML=h}catch(e){console.log(e)}else console.log("Could not locate metadata <div> element");function r(e){return e.charAt(0).toUpperCase()+e.slice(1)}}window.removeEventListener("load",addMetadata),window.addEventListener("load",addMetadata);</script>
+</head>
+<body class="xml2rfc">
+<table class="ears">
+<thead><tr>
+<td class="left"></td>
+<td class="center">OSKAN</td>
+<td class="right">December 2026</td>
+</tr></thead>
+<tfoot><tr>
+<td class="left">Hardt</td>
+<td class="center">Standards Track</td>
+<td class="right">[Page]</td>
+</tr></tfoot>
+</table>
+<div id="external-metadata" class="document-information"></div>
+<div id="internal-metadata" class="document-information">
+<dl id="identifiers">
+<dt class="label-workgroup">Workgroup:</dt>
+<dd class="workgroup">OpenID Connect</dd>
+<dt class="label-published">Published:</dt>
+<dd class="published">
+<time datetime="2026-12-07" class="published">7 December 2026</time>
+    </dd>
+<dt class="label-authors">Author:</dt>
+<dd class="authors">
+<div class="author">
+      <div class="author-name">D. Hardt</div>
+<div class="org">Hellō</div>
+</div>
+</dd>
+</dl>
+</div>
+<h1 id="title">OpenID Signing Key and Algorithm Negotiation (OSKAN) 1.0 - draft 00</h1>
+<section id="section-abstract">
+      <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
+<p id="section-abstract-1">This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-2">The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
+</section>
+<div id="toc">
+<section id="section-toc.1">
+        <a href="#" onclick="scroll(0,0)" class="toplink">▲</a><h2 id="name-table-of-contents">
+<a href="#name-table-of-contents" class="section-name selfRef">Table of Contents</a>
+        </h2>
+<nav class="toc"><ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1">
+            <p id="section-toc.1-1.1.1"><a href="#section-1" class="auto internal xref">1</a>.  <a href="#name-introduction" class="internal xref">Introduction</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.1">
+                <p id="section-toc.1-1.1.2.1.1" class="keepWithNext"><a href="#section-1.1" class="auto internal xref">1.1</a>.  <a href="#name-scope" class="internal xref">Scope</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.2">
+                <p id="section-toc.1-1.1.2.2.1" class="keepWithNext"><a href="#section-1.2" class="auto internal xref">1.2</a>.  <a href="#name-requirements-notation-and-c" class="internal xref">Requirements Notation and Conventions</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.1.2.3">
+                <p id="section-toc.1-1.1.2.3.1" class="keepWithNext"><a href="#section-1.3" class="auto internal xref">1.3</a>.  <a href="#name-terminology" class="internal xref">Terminology</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
+            <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-overview" class="internal xref">Overview</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
+            <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-key-set" class="internal xref">Key Set</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.1">
+                <p id="section-toc.1-1.3.2.1.1"><a href="#section-3.1" class="auto internal xref">3.1</a>.  <a href="#name-the-keys_uri-metadata-param" class="internal xref">The keys_uri Metadata Parameter</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.2">
+                <p id="section-toc.1-1.3.2.2.1"><a href="#section-3.2" class="auto internal xref">3.2</a>.  <a href="#name-key-set-document" class="internal xref">Key Set Document</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.3">
+                <p id="section-toc.1-1.3.2.3.1"><a href="#section-3.3" class="auto internal xref">3.3</a>.  <a href="#name-relationship-to-jwks_uri" class="internal xref">Relationship to jwks_uri</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.4">
+                <p id="section-toc.1-1.3.2.4.1"><a href="#section-3.4" class="auto internal xref">3.4</a>.  <a href="#name-verifier-processing-rules" class="internal xref">Verifier Processing Rules</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.5">
+                <p id="section-toc.1-1.3.2.5.1"><a href="#section-3.5" class="auto internal xref">3.5</a>.  <a href="#name-grease" class="internal xref">GREASE</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3.2.6">
+                <p id="section-toc.1-1.3.2.6.1"><a href="#section-3.6" class="auto internal xref">3.6</a>.  <a href="#name-retrieval-and-rotation" class="internal xref">Retrieval and Rotation</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.4">
+            <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-signing-algorithm-preferenc" class="internal xref">Signing Algorithm Preference</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-signing-algorithm-selection" class="internal xref">Signing Algorithm Selection</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-token-request-parameter" class="internal xref">Token Request Parameter</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-redirect-uri-binding" class="internal xref">Redirect URI Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-order-of-precedence" class="internal xref">Order of Precedence</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-client-validation" class="internal xref">Client Validation</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-use-by-other-protocols" class="internal xref">Use by Other Protocols</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-key-set-integrity-bindings" class="internal xref">Key Set Integrity Bindings</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-a-new-parameter-instead-of-" class="internal xref">A New Parameter Instead of New Rules for jwks_uri</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
+                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-one-key-set-instead-of-one-" class="internal xref">One Key Set Instead of One per Algorithm</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.3">
+                <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-signaling-at-the-token-endp" class="internal xref">Signaling at the Token Endpoint</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.4">
+                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-ordered-preference" class="internal xref">Ordered Preference</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.5">
+                <p id="section-toc.1-1.7.2.5.1"><a href="#section-7.5" class="auto internal xref">7.5</a>.  <a href="#name-order-applies-only-when-key" class="internal xref">Order Applies Only When keys_uri Is Present</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.6">
+                <p id="section-toc.1-1.7.2.6.1"><a href="#section-7.6" class="auto internal xref">7.6</a>.  <a href="#name-redirect-uri-binding-2" class="internal xref">Redirect URI Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.7">
+                <p id="section-toc.1-1.7.2.7.1"><a href="#section-7.7" class="auto internal xref">7.7</a>.  <a href="#name-the-parameter-overrides-the" class="internal xref">The Parameter Overrides the Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.8">
+                <p id="section-toc.1-1.7.2.8.1"><a href="#section-7.8" class="auto internal xref">7.8</a>.  <a href="#name-fallback-instead-of-an-erro" class="internal xref">Fallback Instead of an Error</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.9">
+                <p id="section-toc.1-1.7.2.9.1"><a href="#section-7.9" class="auto internal xref">7.9</a>.  <a href="#name-grease-2" class="internal xref">GREASE</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.10">
+                <p id="section-toc.1-1.7.2.10.1"><a href="#section-7.10" class="auto internal xref">7.10</a>. <a href="#name-mandatory-to-implement-algo" class="internal xref">Mandatory-to-Implement Algorithms Are Unchanged</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.11">
+                <p id="section-toc.1-1.7.2.11.1"><a href="#section-7.11" class="auto internal xref">7.11</a>. <a href="#name-signing-only" class="internal xref">Signing Only</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.12">
+                <p id="section-toc.1-1.7.2.12.1"><a href="#section-7.12" class="auto internal xref">7.12</a>. <a href="#name-related-work" class="internal xref">Related Work</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-downgrade" class="internal xref">Downgrade</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-algorithm-confusion" class="internal xref">Algorithm Confusion</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-key-set-integrity" class="internal xref">Key Set Integrity</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
+                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-coexistence-of-two-key-sets" class="internal xref">Coexistence of Two Key Sets</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.5">
+                <p id="section-toc.1-1.8.2.5.1"><a href="#section-8.5" class="auto internal xref">8.5</a>.  <a href="#name-grease-entries" class="internal xref">GREASE Entries</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.6">
+                <p id="section-toc.1-1.8.2.6.1"><a href="#section-8.6" class="auto internal xref">8.6</a>.  <a href="#name-document-size" class="internal xref">Document Size</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.7">
+                <p id="section-toc.1-1.8.2.7.1"><a href="#section-8.7" class="auto internal xref">8.7</a>.  <a href="#name-stale-metadata" class="internal xref">Stale Metadata</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-oauth-authorization-server-" class="internal xref">OAuth Authorization Server Metadata Registry</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-oauth-parameters-registry" class="internal xref">OAuth Parameters Registry</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
+                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-urn-prefix" class="internal xref">URN Prefix</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-references" class="internal xref">References</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
+            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
+                <p id="section-toc.1-1.11.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-decisions" class="internal xref">Decisions</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
+                <p id="section-toc.1-1.11.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-to-verify" class="internal xref">To Verify</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
+                <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-to-consider" class="internal xref">To Consider</a></p>
+</li>
+            </ul>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-acknowledgements" class="internal xref">Acknowledgements</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
+            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-notices" class="internal xref">Notices</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
+            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-document-history" class="internal xref">Document History</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
+            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+</li>
+        </ul>
+</nav>
+</section>
+</div>
+<div id="introduction">
+<section id="section-1">
+      <h2 id="name-introduction">
+<a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
+      </h2>
+<p id="section-1-1">An OpenID Provider (OP) cannot sign ID Tokens with a new algorithm until every Client that receives them can verify it. Two properties of deployed OpenID Connect cause this.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">First, the signing algorithm is OP configuration. OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as one value per Client, and many OPs sign every ID Token with one OP-wide algorithm. One <code>client_id</code> covers every deployed instance of a Client, so the algorithm can change only after the last instance is upgraded.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">Second, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>. Section 5 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its <code>jwks_uri</code> document can cause RS256 Clients to fail.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">This specification removes both dependencies:<a href="#section-1-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-1-5.1">
+          <strong>Key Set.</strong> A new metadata parameter, <code>keys_uri</code>, locates a JWK Set that only upgraded Clients read, under processing rules that are requirements. The <code>jwks_uri</code> document is unchanged for deployed Clients.<a href="#section-1-5.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.2">
+          <strong>Ordered preference.</strong> The OP lists its supported signing algorithms in order of preference, so a Client selects one without ranking algorithms itself.<a href="#section-1-5.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-5.3">
+          <strong>Selection per instance.</strong> The Client instance indicates the algorithm it wants, so the OP can use a new algorithm for each instance as soon as that instance supports it.<a href="#section-1-5.3" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-1-6">How the Client indicates the algorithm depends on where the ID Token is returned:<a href="#section-1-6" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-1-7.1">
+          <strong>Authorization Code Flow</strong> (<code>response_type=code</code>). The ID Token is returned from the Token Endpoint. An upgraded Client sends <code>id_token_signing_alg</code> in the Token Request. Its registration does not need to change.<a href="#section-1-7.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-1-7.2">
+          <strong>Implicit Flow and Hybrid Flow</strong> (<code>response_type</code> values <code>id_token</code>, <code>id_token token</code>, <code>code id_token</code>, and <code>code id_token token</code>). An ID Token is returned from the Authorization Endpoint, before any Token Request, so a Token Request parameter cannot select its algorithm. Instead, the OP binds a signing algorithm to each registered redirect URI. Upgraded Clients use a redirect URI, typically a new one, bound to the new algorithm. Other Clients keep the existing redirect URI and receive ID Tokens signed as before.<a href="#section-1-7.2" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-1-8">In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.<a href="#section-1-8" class="pilcrow">¶</a></p>
+<div id="scope">
+<section id="section-1.1">
+        <h3 id="name-scope">
+<a href="#section-1.1" class="section-number selfRef">1.1. </a><a href="#name-scope" class="section-name selfRef">Scope</a>
+        </h3>
+<p id="section-1.1-1">This specification covers signatures on ID Tokens that an OP returns in response to a request. Out of scope:<a href="#section-1.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-1.1-2.1">JWTs the OP sends unsolicited, such as back-channel Logout Tokens.<a href="#section-1.1-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-2.2">Encryption, including negotiation of JWE <code>alg</code> and <code>enc</code> values.<a href="#section-1.1-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-2.3">Keys published by Clients.<a href="#section-1.1-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.1-2.4">Mandatory-to-implement algorithms, which are unchanged.<a href="#section-1.1-2.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="rnc">
+<section id="section-1.2">
+        <h3 id="name-requirements-notation-and-c">
+<a href="#section-1.2" class="section-number selfRef">1.2. </a><a href="#name-requirements-notation-and-c" class="section-name selfRef">Requirements Notation and Conventions</a>
+        </h3>
+<p id="section-1.2-1">The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 <span>[<a href="#RFC2119" class="cite xref">RFC2119</a>]</span> <span>[<a href="#RFC8174" class="cite xref">RFC8174</a>]</span> when, and only when, they appear in all capitals, as shown here.<a href="#section-1.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="terminology">
+<section id="section-1.3">
+        <h3 id="name-terminology">
+<a href="#section-1.3" class="section-number selfRef">1.3. </a><a href="#name-terminology" class="section-name selfRef">Terminology</a>
+        </h3>
+<p id="section-1.3-1">This specification uses the terms defined in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>, OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span>, JSON Web Signature <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span>, and JSON Web Key <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span>, and defines the following.<a href="#section-1.3-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-1.3-2.1">
+            <strong>Key Set:</strong> the JWK Set document located by <code>keys_uri</code> (<a href="#key-set" class="auto internal xref">Section 3</a>).<a href="#section-1.3-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.2">
+            <strong>Signer:</strong> a party that publishes a Key Set and signs with its keys.<a href="#section-1.3-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.3">
+            <strong>Verifier:</strong> a party that retrieves a Key Set and verifies signatures with its keys.<a href="#section-1.3-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.4">
+            <strong>Legacy Key Set:</strong> the JWK Set document located by <code>jwks_uri</code>.<a href="#section-1.3-2.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.5">
+            <strong>OSKAN OP:</strong> an OP that conforms to this specification. Its metadata contains <code>keys_uri</code>. It is a Signer.<a href="#section-1.3-2.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.6">
+            <strong>Legacy OP:</strong> an OP that does not implement this specification. Its metadata does not contain <code>keys_uri</code>.<a href="#section-1.3-2.6" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.7">
+            <strong>OSKAN Client:</strong> a Client instance that conforms to this specification. It is a Verifier.<a href="#section-1.3-2.7" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.8">
+            <strong>Legacy Client:</strong> a Client instance that does not implement this specification.<a href="#section-1.3-2.8" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-1.3-2.9">
+            <strong>Supported Algorithm List:</strong> the value of <code>id_token_signing_alg_values_supported</code> in OP metadata.<a href="#section-1.3-2.9" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-1.3-3">Signer, Verifier, and Key Set are generic terms, used in <a href="#key-set" class="auto internal xref">Section 3</a> and <a href="#use-by-other-protocols" class="auto internal xref">Section 6</a>. The other terms are specific to OpenID Connect. One <code>client_id</code> can have both OSKAN Client and Legacy Client instances at the same time.<a href="#section-1.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="overview">
+<section id="section-2">
+      <h2 id="name-overview">
+<a href="#section-2" class="section-number selfRef">2. </a><a href="#name-overview" class="section-name selfRef">Overview</a>
+      </h2>
+<p id="section-2-1"><code>keys_uri</code> in OP metadata is the single signal that an OP implements this specification. It locates the Key Set, declares the Supported Algorithm List ordered, and tells Clients the OP honors <code>id_token_signing_alg</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">An OSKAN Client using the Authorization Code Flow:<a href="#section-2-2" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-2-3">
+<li id="section-2-3.1">Retrieves OP metadata and finds <code>keys_uri</code>.<a href="#section-2-3.1" class="pilcrow">¶</a>
+</li>
+        <li id="section-2-3.2">Selects the first algorithm in the Supported Algorithm List that it supports.<a href="#section-2-3.2" class="pilcrow">¶</a>
+</li>
+        <li id="section-2-3.3">Sends that value as <code>id_token_signing_alg</code> in the Token Request.<a href="#section-2-3.3" class="pilcrow">¶</a>
+</li>
+        <li id="section-2-3.4">Receives an ID Token that the OP signed with a Key Set key for that algorithm.<a href="#section-2-3.4" class="pilcrow">¶</a>
+</li>
+        <li id="section-2-3.5">Retrieves the Key Set, selects the key by <code>kid</code>, confirms the key's <code>alg</code> matches the ID Token's <code>alg</code>, and verifies the signature.<a href="#section-2-3.5" class="pilcrow">¶</a>
+</li>
+      </ol>
+<p id="section-2-4">An OSKAN Client using the Implicit Flow or the Hybrid Flow uses a redirect URI bound to the algorithm it wants (<a href="#redirect-uri-binding" class="auto internal xref">Section 5.2</a>). The OP signs the ID Token returned from the Authorization Endpoint with that algorithm.<a href="#section-2-4" class="pilcrow">¶</a></p>
+<p id="section-2-5">A Legacy Client is unaffected. It ignores <code>keys_uri</code>, sends no parameter, and verifies its ID Token, signed as today, with a key from the Legacy Key Set. An OSKAN Client behaves as a Legacy Client toward a Legacy OP.<a href="#section-2-5" class="pilcrow">¶</a></p>
+<p id="section-2-6">Example metadata for an OSKAN OP that prefers ML-DSA-65 and still serves Legacy Clients with RS256:<a href="#section-2-6" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-2-7">
+<pre>{
+  "issuer": "https://op.example",
+  "jwks_uri": "https://op.example/jwks.json",
+  "keys_uri": "https://op.example/keys.json",
+  "id_token_signing_alg_values_supported": [
+    "ML-DSA-65",
+    "ML-DSA-87",
+    "RS256"
+  ]
+}
+</pre><a href="#section-2-7" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="key-set">
+<section id="section-3">
+      <h2 id="name-key-set">
+<a href="#section-3" class="section-number selfRef">3. </a><a href="#name-key-set" class="section-name selfRef">Key Set</a>
+      </h2>
+<p id="section-3-1">A Key Set is a JWK Set document that a Signer publishes for Verifiers that follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> through <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> do not depend on OpenID Connect, so other specifications can cite them (<a href="#use-by-other-protocols" class="auto internal xref">Section 6</a>).<a href="#section-3-1" class="pilcrow">¶</a></p>
+<div id="keys-uri">
+<section id="section-3.1">
+        <h3 id="name-the-keys_uri-metadata-param">
+<a href="#section-3.1" class="section-number selfRef">3.1. </a><a href="#name-the-keys_uri-metadata-param" class="section-name selfRef">The keys_uri Metadata Parameter</a>
+        </h3>
+<p id="section-3.1-1">This specification defines the following OP metadata parameter.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-3.1-2.1">
+            <strong>keys_uri:</strong> OPTIONAL. URL of the OP's Key Set. It MUST use the <code>https</code> scheme. An OP that publishes it MUST conform to this specification.<a href="#section-3.1-2.1" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-3.1-3"><strong>Editor's Note:</strong> The name <code>keys_uri</code> is a placeholder, open to bikeshedding. It only needs to be a name Legacy Clients do not recognize. <a href="#decisions" class="auto internal xref">Appendix A.1</a> lists alternatives.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
+<p id="section-3.1-4">An OSKAN Client MUST obtain an OSKAN OP's keys from the Key Set and MUST NOT use the Legacy Key Set.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="key-set-document">
+<section id="section-3.2">
+        <h3 id="name-key-set-document">
+<a href="#section-3.2" class="section-number selfRef">3.2. </a><a href="#name-key-set-document" class="section-name selfRef">Key Set Document</a>
+        </h3>
+<p id="section-3.2-1">A Key Set is a JWK Set as defined in Section 5 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span>. The Signer MUST serve it with the media type <code>application/jwk-set+json</code>.<a href="#section-3.2-1" class="pilcrow">¶</a></p>
+<p id="section-3.2-2">Each signing key in the Key Set:<a href="#section-3.2-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-3.2-3.1">MUST include a <code>kid</code> that is unique within the Key Set.<a href="#section-3.2-3.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.2-3.2">MUST include an <code>alg</code> naming the one algorithm the key is used with. The value SHOULD be a fully-specified algorithm identifier <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>.<a href="#section-3.2-3.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.2-3.3">MUST NOT include private or symmetric key material.<a href="#section-3.2-3.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-3.2-4">The Key Set MUST contain every key the Signer signs with for Verifiers of the Key Set. For an OP, that includes any Legacy Key Set key it uses to sign ID Tokens for OSKAN Clients.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-5">A JWS signed with a Key Set key MUST include the <code>kid</code> header parameter.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
+<p id="section-3.2-6">Example Key Set with an RSA key, a GREASE entry (<a href="#grease" class="auto internal xref">Section 3.5</a>), and an ML-DSA key <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>. Key values are truncated.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-3.2-7">
+<pre>{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "2026-10-rsa",
+      "alg": "RS256",
+      "n": "0vx7agoebGcQSuu...",
+      "e": "AQAB"
+    },
+    {
+      "kty": "urn:openid:params:oskan:grease:4c7e",
+      "kid": "grease-91b2",
+      "alg": "urn:openid:params:oskan:grease:a05d",
+      "x": "q83vEjRWeJA..."
+    },
+    {
+      "kty": "AKP",
+      "kid": "2026-12-mldsa65",
+      "alg": "ML-DSA-65",
+      "pub": "kN3mQ0y2Jw8..."
+    }
+  ]
+}
+</pre><a href="#section-3.2-7" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="relationship-to-jwks-uri">
+<section id="section-3.3">
+        <h3 id="name-relationship-to-jwks_uri">
+<a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-relationship-to-jwks_uri" class="section-name selfRef">Relationship to jwks_uri</a>
+        </h3>
+<p id="section-3.3-1">An OP that serves Legacy Clients continues to publish <code>jwks_uri</code>. It SHOULD NOT add to the Legacy Key Set a key whose <code>kty</code>, <code>crv</code>, or <code>alg</code> differs from those it published there before adopting this specification.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">An OP MUST NOT sign an ID Token with a key that is only in the Key Set unless the Client has signaled support under <a href="#signing-algorithm-selection" class="auto internal xref">Section 5</a>.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="verifier-processing-rules">
+<section id="section-3.4">
+        <h3 id="name-verifier-processing-rules">
+<a href="#section-3.4" class="section-number selfRef">3.4. </a><a href="#name-verifier-processing-rules" class="section-name selfRef">Verifier Processing Rules</a>
+        </h3>
+<p id="section-3.4-1">A Verifier MUST apply these rules to a Key Set:<a href="#section-3.4-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-3.4-2">
+<li id="section-3.4-2.1">Ignore any key that has an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>, or that lacks a member required by this specification or its key type. Do not reject the Key Set because of such a key.<a href="#section-3.4-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.4-2.2">Ignore unrecognized members of a key.<a href="#section-3.4-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.4-2.3">To verify a JWS, select the key whose <code>kid</code> equals the JWS <code>kid</code> header parameter. If the JWS has no <code>kid</code>, or no key matches, verification fails.<a href="#section-3.4-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.4-2.4">Confirm that the selected key's <code>alg</code> equals the JWS <code>alg</code> header parameter. If not, verification fails.<a href="#section-3.4-2.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.4-2.5">Treat the Key Set as invalid if two recognized keys have the same <code>kid</code>.<a href="#section-3.4-2.5" class="pilcrow">¶</a>
+</li>
+        </ol>
+</section>
+</div>
+<div id="grease">
+<section id="section-3.5">
+        <h3 id="name-grease">
+<a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-grease" class="section-name selfRef">GREASE</a>
+        </h3>
+<p id="section-3.5-1">GREASE entries exercise the rules in <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, so that Verifiers that fail on unknown keys are found before a new algorithm is deployed. The approach follows <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span>.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
+<p id="section-3.5-2">A GREASE entry is a member of the <code>keys</code> array that no Verifier can use. A Signer SHOULD include at least one and, across its entries, SHOULD cover each of these cases:<a href="#section-3.5-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-3.5-3.1">An unregistered <code>kty</code>.<a href="#section-3.5-3.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.5-3.2">A registered <code>kty</code> with an unregistered <code>alg</code>.<a href="#section-3.5-3.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.5-3.3">A registered <code>kty</code> with an unregistered <code>crv</code>.<a href="#section-3.5-3.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-3.5-4">GREASE values MUST be Collision-Resistant Names, as Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit. This specification reserves the URN prefix <code>urn:openid:params:oskan:grease:</code> for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
+<p id="section-3.5-5">A GREASE entry MUST have a <code>kid</code> that is unique within the Key Set. Its other members are random values and MUST NOT be key material in use anywhere. A Signer SHOULD vary the position of GREASE entries in the <code>keys</code> array and MUST NOT issue a JWS that references one.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
+<p id="section-3.5-6">Verifiers have no GREASE-specific rule. They follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>.<a href="#section-3.5-6" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="retrieval-and-rotation">
+<section id="section-3.6">
+        <h3 id="name-retrieval-and-rotation">
+<a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-retrieval-and-rotation" class="section-name selfRef">Retrieval and Rotation</a>
+        </h3>
+<p id="section-3.6-1">A Verifier SHOULD honor the HTTP caching headers on the Key Set response. When a JWS names a <code>kid</code> that is not in the Verifier's cached copy, the Verifier SHOULD retrieve the Key Set again before failing, and SHOULD limit how often it does so.<a href="#section-3.6-1" class="pilcrow">¶</a></p>
+<p id="section-3.6-2">A Signer that retires a key SHOULD keep it in the Key Set until every JWS signed with it has expired. A Signer changes its GREASE entries only when it publishes a new version of the Key Set.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="signing-algorithm-preference">
+<section id="section-4">
+      <h2 id="name-signing-algorithm-preferenc">
+<a href="#section-4" class="section-number selfRef">4. </a><a href="#name-signing-algorithm-preferenc" class="section-name selfRef">Signing Algorithm Preference</a>
+      </h2>
+<p id="section-4-1">When OP metadata contains <code>keys_uri</code>, the Supported Algorithm List is in descending order of the OP's preference. Otherwise it has no defined order, as in OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span>.<a href="#section-4-1" class="pilcrow">¶</a></p>
+<p id="section-4-2">An OSKAN OP:<a href="#section-4-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-4-3.1">MUST order the Supported Algorithm List most preferred first.<a href="#section-4-3.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-3.2">MUST have at least one Key Set key for each listed algorithm other than a GREASE value.<a href="#section-4-3.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-3.3">MAY list GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>).<a href="#section-4-3.3" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-4-4">An OSKAN Client:<a href="#section-4-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-4-5.1">Selects the first algorithm in the Supported Algorithm List that it supports. A Client supports an algorithm when it implements it and its policy permits it.<a href="#section-4-5.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-5.2">MUST skip any value it does not recognize.<a href="#section-4-5.2" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-4-6">A party that stores, forwards, or transforms OP metadata containing <code>keys_uri</code> MUST preserve the order of the Supported Algorithm List.<a href="#section-4-6" class="pilcrow">¶</a></p>
+<p id="section-4-7">OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> still requires the Supported Algorithm List to include RS256. Position expresses preference only, so an OP that prefers another algorithm lists RS256 after it.<a href="#section-4-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="signing-algorithm-selection">
+<section id="section-5">
+      <h2 id="name-signing-algorithm-selection">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-signing-algorithm-selection" class="section-name selfRef">Signing Algorithm Selection</a>
+      </h2>
+<p id="section-5-1">An OSKAN OP selects the signing algorithm for each ID Token from signals in the request, falling back to the Client's registered configuration. The signals are a Token Request parameter, which every OSKAN OP supports, and a redirect URI binding, which is optional.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<div id="token-request-parameter">
+<section id="section-5.1">
+        <h3 id="name-token-request-parameter">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-token-request-parameter" class="section-name selfRef">Token Request Parameter</a>
+        </h3>
+<p id="section-5.1-1">This specification defines the following Token Request parameter.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.1-2.1">
+            <strong>id_token_signing_alg:</strong> OPTIONAL. The JWS <code>alg</code> value the Client requests for the signature on the ID Token in the Token Response.<a href="#section-5.1-2.1" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-5.1-3">The parameter applies to any Token Request whose response contains an ID Token, including the <code>authorization_code</code> and <code>refresh_token</code> grant types.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+<p id="section-5.1-4">An OSKAN Client:<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.1-5.1">SHOULD send the parameter in every Token Request to an OSKAN OP.<a href="#section-5.1-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.1-5.2">MUST use a value from the OP's Supported Algorithm List, selected as in <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>.<a href="#section-5.1-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.1-5.3">MUST NOT send the parameter to a Legacy OP.<a href="#section-5.1-5.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-5.1-6">An OSKAN OP:<a href="#section-5.1-6" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.1-7.1">MUST support the parameter.<a href="#section-5.1-7.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.1-7.2">MUST sign the ID Token with the requested algorithm, using a Key Set key, if the value is in its Supported Algorithm List and its policy permits it for the Client.<a href="#section-5.1-7.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.1-7.3">Otherwise MUST ignore the parameter and select the algorithm as if it were absent. It MUST NOT return an error for this reason.<a href="#section-5.1-7.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.1-7.4">MUST reject a request that contains the parameter more than once with the <code>invalid_request</code> error (Section 3.2 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>).<a href="#section-5.1-7.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-5.1-8">Non-normative example of a Token Request:<a href="#section-5.1-8" class="pilcrow">¶</a></p>
+<div class="lang-text sourcecode" id="section-5.1-9">
+<pre>POST /token HTTP/1.1
+Host: op.example
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic czZCaGRSa3F0MzpnWDFmQmF0M2JW
+
+grant_type=authorization_code
+&amp;code=SplxlOBeZQQYbYS6WxSbIA
+&amp;redirect_uri=https%3A%2F%2Fclient.example%2Fcb
+&amp;id_token_signing_alg=ML-DSA-65
+</pre><a href="#section-5.1-9" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="redirect-uri-binding">
+<section id="section-5.2">
+        <h3 id="name-redirect-uri-binding">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-redirect-uri-binding" class="section-name selfRef">Redirect URI Binding</a>
+        </h3>
+<p id="section-5.2-1">An OSKAN OP MAY bind a signing algorithm to a registered redirect URI. The binding is configuration at the OP. How it is established is out of scope.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
+<p id="section-5.2-2">The binding is the only signal for an ID Token returned from the Authorization Endpoint, as in the Implicit Flow and the Hybrid Flow. When the request's <code>redirect_uri</code> has a bound algorithm, the OP MUST use it for:<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.2-3.1">An ID Token returned from the Authorization Endpoint.<a href="#section-5.2-3.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.2-3.2">An ID Token returned from the Token Endpoint, unless <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> selects another algorithm.<a href="#section-5.2-3.2" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-5.2-4">A Client deployment moves to a new algorithm by registering an additional redirect URI bound to it and using that redirect URI from upgraded instances. Other instances keep the existing redirect URI.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="order-of-precedence">
+<section id="section-5.3">
+        <h3 id="name-order-of-precedence">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-order-of-precedence" class="section-name selfRef">Order of Precedence</a>
+        </h3>
+<p id="section-5.3-1">An OSKAN OP selects the signing algorithm from the first of the following that applies:<a href="#section-5.3-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-5.3-2">
+<li id="section-5.3-2.1">The <code>id_token_signing_alg</code> parameter, when honored under <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a>.<a href="#section-5.3-2.1" class="pilcrow">¶</a>
+</li>
+          <li id="section-5.3-2.2">The algorithm bound to the request's redirect URI (<a href="#redirect-uri-binding" class="auto internal xref">Section 5.2</a>).<a href="#section-5.3-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-5.3-2.3">The Client's registered <code>id_token_signed_response_alg</code>.<a href="#section-5.3-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-5.3-2.4">The OP's default.<a href="#section-5.3-2.4" class="pilcrow">¶</a>
+</li>
+        </ol>
+<p id="section-5.3-3">Item 1 applies only to an ID Token returned from the Token Endpoint.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
+<p id="section-5.3-4">OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as the algorithm required for signing the Client's ID Tokens. For an OSKAN OP, it is the Client's default, overridden as described here.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
+<p id="section-5.3-5">When the OP's default applies, the OP MUST sign with a key that is in the Legacy Key Set, so that Legacy Clients are unaffected.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="client-validation">
+<section id="section-5.4">
+        <h3 id="name-client-validation">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-client-validation" class="section-name selfRef">Client Validation</a>
+        </h3>
+<p id="section-5.4-1">In addition to the ID Token validation rules in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>, an OSKAN Client:<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5.4-2.1">MUST use a Key Set key and follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> when it verifies the signature.<a href="#section-5.4-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.4-2.2">MUST reject an ID Token whose <code>alg</code> it does not support.<a href="#section-5.4-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-5.4-2.3">MUST NOT reject an ID Token only because its <code>alg</code> differs from the one requested. <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> lets the OP fall back.<a href="#section-5.4-2.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-5.4-3">Section 3.1.3.7 of OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> lets a Client that receives an ID Token directly from the Token Endpoint rely on TLS server validation in place of the signature check. This specification does not change that.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="use-by-other-protocols">
+<section id="section-6">
+      <h2 id="name-use-by-other-protocols">
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-use-by-other-protocols" class="section-name selfRef">Use by Other Protocols</a>
+      </h2>
+<p id="section-6-1">A specification whose protocol roles publish signing keys can reference the Key Set in <a href="#key-set" class="auto internal xref">Section 3</a> instead of defining <code>jwks_uri</code> again. AAuth <span>[<a href="#AAuth" class="cite xref">AAuth</a>]</span> is the first intended user.<a href="#section-6-1" class="pilcrow">¶</a></p>
+<p id="section-6-2">A referencing specification:<a href="#section-6-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6-3.1">Defines <code>keys_uri</code> in its own metadata documents, applying <a href="#keys-uri" class="auto internal xref">Section 3.1</a> to each role that is a Signer.<a href="#section-6-3.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-6-3.2">Applies <a href="#key-set-document" class="auto internal xref">Section 3.2</a>, <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, <a href="#grease" class="auto internal xref">Section 3.5</a>, and <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> unchanged.<a href="#section-6-3.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-6-3.3">States its mandatory-to-implement algorithms and how its parties agree on the algorithm for each signature. This specification defines neither for other protocols.<a href="#section-6-3.3" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-6-4">A protocol with no deployed base has no Legacy Key Set. Its Signers publish <code>keys_uri</code> only, and <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> does not apply.<a href="#section-6-4" class="pilcrow">¶</a></p>
+<p id="section-6-5"><a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> and <a href="#signing-algorithm-selection" class="auto internal xref">Section 5</a> are specific to OpenID Connect ID Tokens. A referencing specification that wants ordered preference for its own algorithm list defines it in its own text and can cite <a href="#rationale-ordered-preference" class="auto internal xref">Section 7.4</a> for the rationale.<a href="#section-6-5" class="pilcrow">¶</a></p>
+<div id="key-set-integrity-bindings">
+<section id="section-6.1">
+        <h3 id="name-key-set-integrity-bindings">
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-key-set-integrity-bindings" class="section-name selfRef">Key Set Integrity Bindings</a>
+        </h3>
+<p id="section-6.1-1">A mechanism that binds a key document to an identity by signing its digest, such as OpenID Federation Well-Known Binding <span>[<a href="#OpenID.Federation.WKB" class="cite xref">OpenID.Federation.WKB</a>]</span>, covers a Key Set as it covers a JWK Set at <code>jwks_uri</code>. The Key Set is one document so that one digest covers every key. A Signer that publishes both a Legacy Key Set and a Key Set has two documents to bind.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="design-rationale">
+<section id="section-7">
+      <h2 id="name-design-rationale">
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-design-rationale" class="section-name selfRef">Design Rationale</a>
+      </h2>
+<p id="section-7-1">This section is non-normative. It records why each mechanism has its shape and which alternatives were considered.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<div id="rationale-new-parameter">
+<section id="section-7.1">
+        <h3 id="name-a-new-parameter-instead-of-">
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-a-new-parameter-instead-of-" class="section-name selfRef">A New Parameter Instead of New Rules for jwks_uri</a>
+        </h3>
+<p id="section-7.1-1">The failure is in deployed code that cannot be changed on the OP's schedule. Tightening the rules for <code>jwks_uri</code> would not help, because the parsers that reject unknown keys are the ones that will not be updated.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-2">A new parameter is invisible to those parsers. OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> permits additional metadata parameters, and a Legacy Client does not use <code>keys_uri</code>, so it never retrieves the Key Set. A new name also prompts implementers to use a parser that follows <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, where reusing <code>jwks_uri</code> would invite reuse of an existing parser.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-one-key-set">
+<section id="section-7.2">
+        <h3 id="name-one-key-set-instead-of-one-">
+<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-one-key-set-instead-of-one-" class="section-name selfRef">One Key Set Instead of One per Algorithm</a>
+        </h3>
+<p id="section-7.2-1">An alternative is a key document per algorithm, located through a map from algorithm to URI. It has real advantages. A Verifier retrieves only keys it understands, so no parsing rule is needed. A key published for one algorithm cannot verify another. Each document is smaller.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
+<p id="section-7.2-2">This specification uses one document for three reasons:<a href="#section-7.2-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-7.2-3.1">
+            <strong>Integrity bindings.</strong> A mechanism that signs a digest of the key document covers one document with one digest. Per-algorithm documents each need a digest and a rotation overlap, and adding an algorithm changes the structure of the signed statement.<a href="#section-7.2-3.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.2-3.2">
+            <strong>Operations.</strong> One document has one rotation schedule and one cache lifetime.<a href="#section-7.2-3.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-7.2-3.3">
+            <strong>Legacy compatibility.</strong> Clients that assume one algorithm per key document are Legacy Clients. They keep reading <code>jwks_uri</code>, which <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> keeps uniform.<a href="#section-7.2-3.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-7.2-4">What the per-algorithm design provides by construction is stated here as rules. <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 1 requires Verifiers to skip unknown keys, rules 3 and 4 bind each key to one algorithm, and <a href="#grease" class="auto internal xref">Section 3.5</a> keeps rule 1 exercised.<a href="#section-7.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-token-endpoint">
+<section id="section-7.3">
+        <h3 id="name-signaling-at-the-token-endp">
+<a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-signaling-at-the-token-endp" class="section-name selfRef">Signaling at the Token Endpoint</a>
+        </h3>
+<p id="section-7.3-1">The unit that upgrades is a Client instance. Registration describes a <code>client_id</code>, which covers many instances, and most Clients are registered by hand at each OP. A request parameter moves the decision to the instance, and an upgraded library sends it with no registration change at any OP.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
+<p id="section-7.3-2">The parameter is on the Token Request and not the Authentication Request because the Token Request is sent over the back channel by the instance that will verify the ID Token, and confidential Clients authenticate it. A parameter on the Authentication Request crosses the front channel, where it can be removed or altered, and the Client would have to bind the requested algorithm to its session to detect that.<a href="#section-7.3-2" class="pilcrow">¶</a></p>
+<p id="section-7.3-3">A single value is enough, because the Client has the OP's Supported Algorithm List from metadata and makes the selection itself.<a href="#section-7.3-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-ordered-preference">
+<section id="section-7.4">
+        <h3 id="name-ordered-preference">
+<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-ordered-preference" class="section-name selfRef">Ordered Preference</a>
+        </h3>
+<p id="section-7.4-1">Without an order, a Client that implements several of the OP's algorithms needs its own ranking, and the specification would have to define "strongest" across algorithm families. With an ordered list, the party that publishes the list states its preference, and the party that chooses takes the first entry it supports.<a href="#section-7.4-1" class="pilcrow">¶</a></p>
+<p id="section-7.4-2">Ordering also gives the OP a migration control. Moving an algorithm to the front of the Supported Algorithm List moves every capable Client to it at the next metadata refresh.<a href="#section-7.4-2" class="pilcrow">¶</a></p>
+<p id="section-7.4-3">Ordered preference in an advertised list is established practice:<a href="#section-7.4-3" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Protocol</th>
+              <th class="text-left" rowspan="1" colspan="1">Element</th>
+              <th class="text-left" rowspan="1" colspan="1">Reference</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">TLS 1.3</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>signature_algorithms</code>, <code>cipher_suites</code>, <code>supported_groups</code>, each in descending order of preference</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, Sections 4.2.3, 4.1.2, 4.2.7</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">ALPN</td>
+              <td class="text-left" rowspan="1" colspan="1">Protocol name list in descending order of preference</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC7301" class="cite xref">RFC7301</a>]</span>, Section 3.1</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">SSH</td>
+              <td class="text-left" rowspan="1" colspan="1">Algorithm name-lists; the first entry on the client's list that the server supports is chosen</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC4253" class="cite xref">RFC4253</a>]</span>, Section 7.1</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">WebAuthn</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>pubKeyCredParams</code>, ordered from most to least preferred</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#WebAuthn" class="cite xref">WebAuthn</a>]</span>
+</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">HTTP</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>Accept</code> with quality values</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, Sections 12.5.1, 12.4.2</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">IKEv2</td>
+              <td class="text-left" rowspan="1" colspan="1">Proposals in preference order</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#RFC7296" class="cite xref">RFC7296</a>]</span>, Section 3.3</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">OpenID Connect</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <code>acr_values</code>, in order of preference</td>
+              <td class="text-left" rowspan="1" colspan="1">
+                <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>, Section 3.1.2.1</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-7.4-5">The <code>..._alg_values_supported</code> parameters in OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> and <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span> are the counter-example. They define no order, and deployed OPs list values arbitrarily.<a href="#section-7.4-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-order-opt-in">
+<section id="section-7.5">
+        <h3 id="name-order-applies-only-when-key">
+<a href="#section-7.5" class="section-number selfRef">7.5. </a><a href="#name-order-applies-only-when-key" class="section-name selfRef">Order Applies Only When keys_uri Is Present</a>
+        </h3>
+<p id="section-7.5-1">Order cannot be given meaning retroactively, because existing OPs did not write their lists with one in mind. Tying order to <code>keys_uri</code> makes it opt-in: an OP that publishes <code>keys_uri</code> declares that its Supported Algorithm List is in preference order. This reuses the existing parameter and avoids a second list that could disagree with the first.<a href="#section-7.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-redirect-uri-binding">
+<section id="section-7.6">
+        <h3 id="name-redirect-uri-binding-2">
+<a href="#section-7.6" class="section-number selfRef">7.6. </a><a href="#name-redirect-uri-binding-2" class="section-name selfRef">Redirect URI Binding</a>
+        </h3>
+<p id="section-7.6-1">The Token Request parameter cannot affect an ID Token returned from the Authorization Endpoint, which is issued before any Token Request. The redirect URI is in the Authentication Request, is matched exactly by the OP, and is already registered configuration. Binding an algorithm to it adds no protocol element.<a href="#section-7.6-1" class="pilcrow">¶</a></p>
+<p id="section-7.6-2">Binding also suits OPs that want algorithm selection to be registered configuration and not a request parameter. Its cost is operational: someone must add a redirect URI and bind its algorithm at each OP, the per-deployment work the Token Request parameter avoids. Both are specified so that each case has a mechanism.<a href="#section-7.6-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-parameter-overrides">
+<section id="section-7.7">
+        <h3 id="name-the-parameter-overrides-the">
+<a href="#section-7.7" class="section-number selfRef">7.7. </a><a href="#name-the-parameter-overrides-the" class="section-name selfRef">The Parameter Overrides the Binding</a>
+        </h3>
+<p id="section-7.7-1">A signing algorithm floor enforced by the OP protects no one. If an algorithm is broken, an attacker forges a token and never asks the OP to sign. Protection comes from the Client declining to verify the weak algorithm.<a href="#section-7.7-1" class="pilcrow">¶</a></p>
+<p id="section-7.7-2">The Token Request is also the more accurate signal, because it comes from the instance that will verify the ID Token. If the binding took precedence, an upgraded instance still using an older redirect URI would be held to the older algorithm until its registration changed.<a href="#section-7.7-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-fallback">
+<section id="section-7.8">
+        <h3 id="name-fallback-instead-of-an-erro">
+<a href="#section-7.8" class="section-number selfRef">7.8. </a><a href="#name-fallback-instead-of-an-erro" class="section-name selfRef">Fallback Instead of an Error</a>
+        </h3>
+<p id="section-7.8-1">An OP that cannot honor the requested algorithm ignores the parameter instead of failing the request. A Client with stale metadata may request an algorithm the OP has removed, and an error would turn a metadata refresh delay into an authentication outage. <a href="#client-validation" class="auto internal xref">Section 5.4</a> leaves the decision with the Client, which applies its own policy to the <code>alg</code> it receives.<a href="#section-7.8-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-grease">
+<section id="section-7.9">
+        <h3 id="name-grease-2">
+<a href="#section-7.9" class="section-number selfRef">7.9. </a><a href="#name-grease-2" class="section-name selfRef">GREASE</a>
+        </h3>
+<p id="section-7.9-1">A rule to ignore unknown values holds in deployed code only if implementations regularly meet unknown values. Otherwise it goes untested until the next algorithm arrives, which is where <code>jwks_uri</code> is now. TLS adopted GREASE <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span> for the same reason.<a href="#section-7.9-1" class="pilcrow">¶</a></p>
+<p id="section-7.9-2">GREASE values are Collision-Resistant Names, so they need no registration and cannot collide with a future registered value. They vary so that an implementation cannot pass by recognizing one fixed string.<a href="#section-7.9-2" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-mti">
+<section id="section-7.10">
+        <h3 id="name-mandatory-to-implement-algo">
+<a href="#section-7.10" class="section-number selfRef">7.10. </a><a href="#name-mandatory-to-implement-algo" class="section-name selfRef">Mandatory-to-Implement Algorithms Are Unchanged</a>
+        </h3>
+<p id="section-7.10-1"><span>[<a href="#RFC7696" class="cite xref">RFC7696</a>]</span> recommends keeping mandatory-to-implement algorithm requirements where they can be updated without revising the protocol. This specification follows that separation. It provides the means to deploy and select a new algorithm, and leaves the required algorithms, including the RS256 requirements in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> and Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span>, to those specifications and to profiles.<a href="#section-7.10-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-signing-only">
+<section id="section-7.11">
+        <h3 id="name-signing-only">
+<a href="#section-7.11" class="section-number selfRef">7.11. </a><a href="#name-signing-only" class="section-name selfRef">Signing Only</a>
+        </h3>
+<p id="section-7.11-1">ML-DSA signature algorithm identifiers are final in <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>. Post-quantum key establishment for JWE is still being specified. These mechanisms do not prevent a later extension to encryption, where the direction reverses: the OP encrypts to a key the Client publishes or supplies.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="related-work">
+<section id="section-7.12">
+        <h3 id="name-related-work">
+<a href="#section-7.12" class="section-number selfRef">7.12. </a><a href="#name-related-work" class="section-name selfRef">Related Work</a>
+        </h3>
+<p id="section-7.12-1">draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> addresses the same problem and shares two goals with this specification: per-request selection of the signing algorithm, and no disruption to deployed Clients. It defines an ordered list of supported algorithms, a <code>jwt_signing_algorithm</code> parameter on the Authentication Request, and the same parameter as a query on <code>jwks_uri</code> to filter the returned keys. A later proposal from its author replaces the list with a map from algorithm to key document URI. <a href="#rationale-one-key-set" class="auto internal xref">Section 7.2</a> and <a href="#rationale-token-endpoint" class="auto internal xref">Section 7.3</a> explain where this specification chose differently.<a href="#section-7.12-1" class="pilcrow">¶</a></p>
+<p id="section-7.12-2">Discussion of that draft on the <a href="http://www.mail-archive.com/oauth@ietf.org/msg27206.html">OAuth WG mailing list</a> raised the position that OpenID Connect already has algorithm agility and that the defect is in Client software. This specification is consistent with that position. It leaves existing mechanisms working, makes the ignore rule a requirement for Verifiers, and adds GREASE so the requirement stays true.<a href="#section-7.12-2" class="pilcrow">¶</a></p>
+<p id="section-7.12-3">The AB/Connect WG tracks post-quantum transition issues in openid/connect issue 2153 <span>[<a href="#Connect.2153" class="cite xref">Connect.2153</a>]</span>, including the concern that per-request algorithm selection enables downgrade. <a href="#downgrade" class="auto internal xref">Section 8.1</a> addresses it.<a href="#section-7.12-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="security-considerations">
+<section id="section-8">
+      <h2 id="name-security-considerations">
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+      </h2>
+<div id="downgrade">
+<section id="section-8.1">
+        <h3 id="name-downgrade">
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-downgrade" class="section-name selfRef">Downgrade</a>
+        </h3>
+<p id="section-8.1-1">The algorithm an OP signs with is not a security control for the Client. An attacker who can forge signatures for a weak algorithm does not need the OP to sign with it. The control is the Client's policy on which <code>alg</code> values it accepts (<a href="#client-validation" class="auto internal xref">Section 5.4</a>).<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">A Client that still accepts a weak algorithm is exposed to forgery under it whether or not this specification is in use. A Client has migrated only when it stops accepting the old algorithm. An OP completes its side by removing the old algorithm from its Supported Algorithm List and the old keys from the Legacy Key Set and the Key Set.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">Removing or altering <code>id_token_signing_alg</code> requires access to the Token Request, which is protected by TLS and, for confidential Clients, Client authentication. Removal yields an ID Token signed as it would be without this specification.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+<p id="section-8.1-4">An attacker who can alter an Authentication Request can substitute a redirect URI bound to an older algorithm. The response then goes to that redirect URI, which belongs to the same Client, signed with the older algorithm. A Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to the redirect URI it arrived on. A deployment removes the exposure by removing the older redirect URI.<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="algorithm-confusion">
+<section id="section-8.2">
+        <h3 id="name-algorithm-confusion">
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-algorithm-confusion" class="section-name selfRef">Algorithm Confusion</a>
+        </h3>
+<p id="section-8.2-1">A Verifier that selects a key by <code>kid</code> alone and takes the algorithm from the JWS header can be led to use a key with an algorithm its owner did not intend. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> requires every signing key to name one algorithm, and <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 4 requires the Verifier to compare it with the JWS header. See also Section 3.1 of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="key-set-integrity">
+<section id="section-8.3">
+        <h3 id="name-key-set-integrity">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-key-set-integrity" class="section-name selfRef">Key Set Integrity</a>
+        </h3>
+<p id="section-8.3-1">The Key Set is authenticated by TLS to the <code>keys_uri</code> host, as the Legacy Key Set is today. That authentication is as strong as the TLS certificate chain and key exchange, which are outside this specification. Deployments that need keys bound to an identity independently of TLS can use a digest binding (<a href="#key-set-integrity-bindings" class="auto internal xref">Section 6.1</a>).<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="coexistence">
+<section id="section-8.4">
+        <h3 id="name-coexistence-of-two-key-sets">
+<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-coexistence-of-two-key-sets" class="section-name selfRef">Coexistence of Two Key Sets</a>
+        </h3>
+<p id="section-8.4-1">While an OP publishes both a Legacy Key Set and a Key Set, Legacy Clients trust the keys in the Legacy Key Set, and publishing a Key Set does not improve their security. The Legacy Key Set and its algorithms remain part of the OP's attack surface until the OP withdraws them.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="grease-entries">
+<section id="section-8.5">
+        <h3 id="name-grease-entries">
+<a href="#section-8.5" class="section-number selfRef">8.5. </a><a href="#name-grease-entries" class="section-name selfRef">GREASE Entries</a>
+        </h3>
+<p id="section-8.5-1">A GREASE entry carries random values and is never referenced by a JWS, so a Verifier that tried to use one would fail verification. <a href="#grease" class="auto internal xref">Section 3.5</a> requires that its values not be key material in use anywhere.<a href="#section-8.5-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="document-size">
+<section id="section-8.6">
+        <h3 id="name-document-size">
+<a href="#section-8.6" class="section-number selfRef">8.6. </a><a href="#name-document-size" class="section-name selfRef">Document Size</a>
+        </h3>
+<p id="section-8.6-1">Post-quantum public keys are large. An ML-DSA-87 public key is 2,592 bytes before encoding. A Verifier SHOULD limit the size of the Key Set it will retrieve, and a Signer SHOULD keep the number of published keys small.<a href="#section-8.6-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="stale-metadata">
+<section id="section-8.7">
+        <h3 id="name-stale-metadata">
+<a href="#section-8.7" class="section-number selfRef">8.7. </a><a href="#name-stale-metadata" class="section-name selfRef">Stale Metadata</a>
+        </h3>
+<p id="section-8.7-1">Changes to the Supported Algorithm List take effect at a Client only when it refreshes OP metadata. A Client that never refreshes keeps requesting the algorithm it selected first. Clients SHOULD honor the HTTP caching headers on the metadata response.<a href="#section-8.7-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<div id="iana-considerations">
+<section id="section-9">
+      <h2 id="name-iana-considerations">
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+      </h2>
+<p id="section-9-1">This specification registers one metadata parameter and one request parameter in existing IANA registries, and reserves one URN prefix.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<div id="iana-as-metadata">
+<section id="section-9.1">
+        <h3 id="name-oauth-authorization-server-">
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-oauth-authorization-server-" class="section-name selfRef">OAuth Authorization Server Metadata Registry</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="section-9.1-1.1">
+            <strong>Metadata Name:</strong> <code>keys_uri</code><a href="#section-9.1-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.1-1.2">
+            <strong>Metadata Description:</strong> URL of the OP's Key Set document<a href="#section-9.1-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.1-1.3">
+            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-9.1-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.1-1.4">
+            <strong>Specification Document:</strong> <a href="#keys-uri" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-9.1-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="iana-oauth-parameters">
+<section id="section-9.2">
+        <h3 id="name-oauth-parameters-registry">
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-oauth-parameters-registry" class="section-name selfRef">OAuth Parameters Registry</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="section-9.2-1.1">
+            <strong>Name:</strong> <code>id_token_signing_alg</code><a href="#section-9.2-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.2-1.2">
+            <strong>Parameter Usage Location:</strong> token request<a href="#section-9.2-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.2-1.3">
+            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-9.2-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-9.2-1.4">
+            <strong>Specification Document:</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> of this specification<a href="#section-9.2-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="iana-urn-prefix">
+<section id="section-9.3">
+        <h3 id="name-urn-prefix">
+<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-urn-prefix" class="section-name selfRef">URN Prefix</a>
+        </h3>
+<p id="section-9.3-1">This specification reserves the prefix <code>urn:openid:params:oskan:grease:</code> for GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>). No value under it is ever assigned a meaning.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+</section>
+</div>
+<section id="section-10">
+      <h2 id="name-references">
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-references" class="section-name selfRef">References</a>
+      </h2>
+<section id="section-10.1">
+        <h3 id="name-normative-references">
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+        </h3>
+<dl class="references">
+<dt id="OpenID.Core">[OpenID.Core]</dt>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">de Medeiros, B.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OpenID Connect Core 1.0 (incorporating errata set 2)"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OpenID.Discovery">[OpenID.Discovery]</dt>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, and <span class="refAuthor">E. Jay</span>, <span class="refTitle">"OpenID Connect Discovery 1.0 (incorporating errata set 2)"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-discovery-1_0.html">https://openid.net/specs/openid-connect-discovery-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OpenID.Registration">[OpenID.Registration]</dt>
+        <dd>
+<span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">M. Jones</span>, <span class="refTitle">"OpenID Connect Dynamic Client Registration 1.0 (incorporating errata set 2)"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-registration-1_0.html">https://openid.net/specs/openid-connect-registration-1_0.html</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC2119">[RFC2119]</dt>
+        <dd>
+<span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc2119">https://www.rfc-editor.org/info/rfc2119</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6749">[RFC6749]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D., Ed.</span>, <span class="refTitle">"The OAuth 2.0 Authorization Framework"</span>, <span class="seriesInfo">RFC 6749</span>, <span class="seriesInfo">DOI 10.17487/RFC6749</span>, <time datetime="2012-10" class="refDate">October 2012</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc6749">https://www.rfc-editor.org/info/rfc6749</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7515">[RFC7515]</dt>
+        <dd>
+<span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Bradley, J.</span>, and <span class="refAuthor">N. Sakimura</span>, <span class="refTitle">"JSON Web Signature (JWS)"</span>, <span class="seriesInfo">RFC 7515</span>, <span class="seriesInfo">DOI 10.17487/RFC7515</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7515">https://www.rfc-editor.org/info/rfc7515</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7517">[RFC7517]</dt>
+        <dd>
+<span class="refAuthor">Jones, M.</span>, <span class="refTitle">"JSON Web Key (JWK)"</span>, <span class="seriesInfo">RFC 7517</span>, <span class="seriesInfo">DOI 10.17487/RFC7517</span>, <time datetime="2015-05" class="refDate">May 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7517">https://www.rfc-editor.org/info/rfc7517</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8174">[RFC8174]</dt>
+        <dd>
+<span class="refAuthor">Leiba, B.</span>, <span class="refTitle">"Ambiguity of Uppercase vs Lowercase in RFC 2119 Key Words"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 8174</span>, <span class="seriesInfo">DOI 10.17487/RFC8174</span>, <time datetime="2017-05" class="refDate">May 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8174">https://www.rfc-editor.org/info/rfc8174</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8414">[RFC8414]</dt>
+        <dd>
+<span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Sakimura, N.</span>, and <span class="refAuthor">J. Bradley</span>, <span class="refTitle">"OAuth 2.0 Authorization Server Metadata"</span>, <span class="seriesInfo">RFC 8414</span>, <span class="seriesInfo">DOI 10.17487/RFC8414</span>, <time datetime="2018-06" class="refDate">June 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8414">https://www.rfc-editor.org/info/rfc8414</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9864">[RFC9864]</dt>
+      <dd>
+<span class="refAuthor">Jones, M.B.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9864</span>, <span class="seriesInfo">DOI 10.17487/RFC9864</span>, <time datetime="2025-10" class="refDate">October 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9864">https://www.rfc-editor.org/info/rfc9864</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+<section id="section-10.2">
+        <h3 id="name-informative-references">
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+        </h3>
+<dl class="references">
+<dt id="AAuth">[AAuth]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"AAuth Protocol"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-hardt-oauth-aauth-protocol</span>, <span>&lt;<a href="https://datatracker.ietf.org/doc/html/draft-hardt-oauth-aauth-protocol">https://datatracker.ietf.org/doc/html/draft-hardt-oauth-aauth-protocol</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="Connect.2153">[Connect.2153]</dt>
+        <dd>
+<span class="refTitle">"Potential post-quantum transition issues"</span>, <span class="refContent">openid/connect issue 2153</span>, <span>&lt;<a href="https://github.com/openid/connect/issues/2153">https://github.com/openid/connect/issues/2153</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="I-D.demedeiros-oidc-crypto-agility">[I-D.demedeiros-oidc-crypto-agility]</dt>
+        <dd>
+<span class="refAuthor">de Medeiros, B.</span>, <span class="refTitle">"Cryptographic Agility for OpenID Connect"</span>, <span class="refContent">Work in Progress</span>, <span class="seriesInfo">Internet-Draft, draft-demedeiros-oidc-crypto-agility-00</span>, <time datetime="2026-11-16" class="refDate">16 November 2026</time>, <span>&lt;<a href="https://datatracker.ietf.org/doc/draft-demedeiros-oidc-crypto-agility/">https://datatracker.ietf.org/doc/draft-demedeiros-oidc-crypto-agility/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="OpenID.Federation.WKB">[OpenID.Federation.WKB]</dt>
+        <dd>
+<span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"OpenID Federation Well-Known Binding"</span>, <span class="refContent">Work in Progress</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC4253">[RFC4253]</dt>
+        <dd>
+<span class="refAuthor">Ylonen, T.</span> and <span class="refAuthor">C. Lonvick, Ed.</span>, <span class="refTitle">"The Secure Shell (SSH) Transport Layer Protocol"</span>, <span class="seriesInfo">RFC 4253</span>, <span class="seriesInfo">DOI 10.17487/RFC4253</span>, <time datetime="2006-01" class="refDate">January 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc4253">https://www.rfc-editor.org/info/rfc4253</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7296">[RFC7296]</dt>
+        <dd>
+<span class="refAuthor">Kaufman, C.</span>, <span class="refAuthor">Hoffman, P.</span>, <span class="refAuthor">Nir, Y.</span>, <span class="refAuthor">Eronen, P.</span>, and <span class="refAuthor">T. Kivinen</span>, <span class="refTitle">"Internet Key Exchange Protocol Version 2 (IKEv2)"</span>, <span class="seriesInfo">STD 79</span>, <span class="seriesInfo">RFC 7296</span>, <span class="seriesInfo">DOI 10.17487/RFC7296</span>, <time datetime="2014-10" class="refDate">October 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7296">https://www.rfc-editor.org/info/rfc7296</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7301">[RFC7301]</dt>
+        <dd>
+<span class="refAuthor">Friedl, S.</span>, <span class="refAuthor">Popov, A.</span>, <span class="refAuthor">Langley, A.</span>, and <span class="refAuthor">E. Stephan</span>, <span class="refTitle">"Transport Layer Security (TLS) Application-Layer Protocol Negotiation Extension"</span>, <span class="seriesInfo">RFC 7301</span>, <span class="seriesInfo">DOI 10.17487/RFC7301</span>, <time datetime="2014-07" class="refDate">July 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7301">https://www.rfc-editor.org/info/rfc7301</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7696">[RFC7696]</dt>
+        <dd>
+<span class="refAuthor">Housley, R.</span>, <span class="refTitle">"Guidelines for Cryptographic Algorithm Agility and Selecting Mandatory-to-Implement Algorithms"</span>, <span class="seriesInfo">BCP 201</span>, <span class="seriesInfo">RFC 7696</span>, <span class="seriesInfo">DOI 10.17487/RFC7696</span>, <time datetime="2015-11" class="refDate">November 2015</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc7696">https://www.rfc-editor.org/info/rfc7696</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8446">[RFC8446]</dt>
+        <dd>
+<span class="refAuthor">Rescorla, E.</span>, <span class="refTitle">"The Transport Layer Security (TLS) Protocol Version 1.3"</span>, <span class="seriesInfo">RFC 8446</span>, <span class="seriesInfo">DOI 10.17487/RFC8446</span>, <time datetime="2018-08" class="refDate">August 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8446">https://www.rfc-editor.org/info/rfc8446</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8701">[RFC8701]</dt>
+        <dd>
+<span class="refAuthor">Benjamin, D.</span>, <span class="refTitle">"Applying Generate Random Extensions And Sustain Extensibility (GREASE) to TLS Extensibility"</span>, <span class="seriesInfo">RFC 8701</span>, <span class="seriesInfo">DOI 10.17487/RFC8701</span>, <time datetime="2020-01" class="refDate">January 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8701">https://www.rfc-editor.org/info/rfc8701</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC8725">[RFC8725]</dt>
+        <dd>
+<span class="refAuthor">Sheffer, Y.</span>, <span class="refAuthor">Hardt, D.</span>, and <span class="refAuthor">M. Jones</span>, <span class="refTitle">"JSON Web Token Best Current Practices"</span>, <span class="seriesInfo">BCP 225</span>, <span class="seriesInfo">RFC 8725</span>, <span class="seriesInfo">DOI 10.17487/RFC8725</span>, <time datetime="2020-02" class="refDate">February 2020</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8725">https://www.rfc-editor.org/info/rfc8725</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9110">[RFC9110]</dt>
+        <dd>
+<span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Semantics"</span>, <span class="seriesInfo">STD 97</span>, <span class="seriesInfo">RFC 9110</span>, <span class="seriesInfo">DOI 10.17487/RFC9110</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9110">https://www.rfc-editor.org/info/rfc9110</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9964">[RFC9964]</dt>
+        <dd>
+<span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9964">https://www.rfc-editor.org/info/rfc9964</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="WebAuthn">[WebAuthn]</dt>
+      <dd>
+<span class="refAuthor">W3C</span>, <span class="refTitle">"Web Authentication: An API for accessing Public Key Credentials"</span>, <span>&lt;<a href="https://www.w3.org/TR/webauthn/">https://www.w3.org/TR/webauthn/</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+</dl>
+</section>
+</section>
+<div id="open-issues">
+<section id="appendix-A">
+      <h2 id="name-open-issues">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-open-issues" class="section-name selfRef">Open Issues</a>
+      </h2>
+<p id="appendix-A-1">This appendix lists default choices the editor has not confirmed, and items to verify. It will be removed before publication.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<div id="decisions">
+<section id="appendix-A.1">
+        <h3 id="name-decisions">
+<a href="#appendix-A.1" class="section-number selfRef">A.1. </a><a href="#name-decisions" class="section-name selfRef">Decisions</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="appendix-A.1-1.1">
+            <strong>[Decision] Metadata parameter name.</strong> <code>keys_uri</code>. Alternatives discussed: <code>jwk_set_uri</code>, <code>extended_jwks_uri</code>, <code>jwks2_uri</code>.<a href="#appendix-A.1-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.2">
+            <strong>[Decision] Token Request parameter name.</strong> <code>id_token_signing_alg</code>.<a href="#appendix-A.1-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.3">
+            <strong>[Decision] Fallback or error.</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> has the OP ignore a parameter it cannot honor. An error response is stricter and breaks Clients with stale metadata.<a href="#appendix-A.1-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.4">
+            <strong>[Decision] GREASE requirement level.</strong> <a href="#grease" class="auto internal xref">Section 3.5</a> says a Signer SHOULD include a GREASE entry. MUST would make Signer conformance testable.<a href="#appendix-A.1-1.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.5">
+            <strong>[Decision] GREASE URN prefix.</strong> <code>urn:openid:params:oskan:grease:</code> depends on the <code>openid</code> URN namespace registration. Confirm the prefix and its structure.<a href="#appendix-A.1-1.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.6">
+            <strong>[Decision] Fully-specified algorithms.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> says a key's <code>alg</code> SHOULD be fully specified <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>. MUST would exclude <code>EdDSA</code> and other polymorphic identifiers from the Key Set.<a href="#appendix-A.1-1.6" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.7">
+            <strong>[Decision] Omitting jwks_uri.</strong> OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> makes <code>jwks_uri</code> REQUIRED. Decide whether an OSKAN OP with no Legacy Clients may omit it, which would update Discovery.<a href="#appendix-A.1-1.7" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.8">
+            <strong>[Decision] Refresh Token grant.</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> applies the parameter to any Token Request that returns an ID Token. Confirm the refresh case is wanted.<a href="#appendix-A.1-1.8" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.9">
+            <strong>[Decision] at_hash and c_hash.</strong> OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> derives the hash function for these Claims from the ID Token's <code>alg</code>. ML-DSA identifiers name no hash. Decide whether this specification defines one or leaves it to a profile.<a href="#appendix-A.1-1.9" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.10">
+            <strong>[Decision] Redirect URI check.</strong> <a href="#downgrade" class="auto internal xref">Section 8.1</a> says a Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to its redirect URI. Decide whether this belongs in <a href="#client-validation" class="auto internal xref">Section 5.4</a> as a requirement.<a href="#appendix-A.1-1.10" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="to-verify">
+<section id="appendix-A.2">
+        <h3 id="name-to-verify">
+<a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-to-verify" class="section-name selfRef">To Verify</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="appendix-A.2-1.1">Section numbers cited in <a href="#rationale-ordered-preference" class="auto internal xref">Section 7.4</a> for <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, <span>[<a href="#RFC7301" class="cite xref">RFC7301</a>]</span>, <span>[<a href="#RFC4253" class="cite xref">RFC4253</a>]</span>, <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, <span>[<a href="#RFC7296" class="cite xref">RFC7296</a>]</span>, and OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>.<a href="#appendix-A.2-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.2-1.2">That Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit Collision-Resistant Names for <code>kty</code> and <code>alg</code>, and the corresponding allowance for <code>crv</code>.<a href="#appendix-A.2-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.2-1.3">The <code>AKP</code> JWK member names in the <a href="#key-set-document" class="auto internal xref">Section 3.2</a> example against <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>.<a href="#appendix-A.2-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.2-1.4">The current text of draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> against the summary in <a href="#related-work" class="auto internal xref">Section 7.12</a>.<a href="#appendix-A.2-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="to-consider">
+<section id="appendix-A.3">
+        <h3 id="name-to-consider">
+<a href="#appendix-A.3" class="section-number selfRef">A.3. </a><a href="#name-to-consider" class="section-name selfRef">To Consider</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="appendix-A.3-1.1">Overlap with OpenID Connect Relying Party Metadata Choices 1.0, which lets a Client register several supported algorithms.<a href="#appendix-A.3-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.3-1.2">Whether OpenID Federation metadata policy operators preserve the order of the Supported Algorithm List, as <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> requires of intermediaries.<a href="#appendix-A.3-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.3-1.3">Keys published by Clients for <code>private_key_jwt</code> and Request Objects, which have the same parser problem in the other direction.<a href="#appendix-A.3-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.3-1.4">A conformance test plan: unknown keys in the Key Set, <code>kid</code> and <code>alg</code> matching, parameter handling, and fallback.<a href="#appendix-A.3-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+</section>
+</div>
+<div id="acknowledgements">
+<section id="appendix-B">
+      <h2 id="name-acknowledgements">
+<a href="#appendix-B" class="section-number selfRef">Appendix B. </a><a href="#name-acknowledgements" class="section-name selfRef">Acknowledgements</a>
+      </h2>
+<p id="appendix-B-1">TBD<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="notices">
+<section id="appendix-C">
+      <h2 id="name-notices">
+<a href="#appendix-C" class="section-number selfRef">Appendix C. </a><a href="#name-notices" class="section-name selfRef">Notices</a>
+      </h2>
+<p id="appendix-C-1">Copyright (c) 2026 The OpenID Foundation.<a href="#appendix-C-1" class="pilcrow">¶</a></p>
+<p id="appendix-C-2">The OpenID Foundation (OIDF) grants to any Contributor, developer,
+implementer, or other interested party a non-exclusive, royalty free,
+worldwide copyright license to reproduce, prepare derivative works from,
+distribute, perform and display, this Implementers Draft, Final
+Specification, or Final Specification Incorporating Errata Corrections
+solely for the purposes of (i) developing specifications,
+and (ii) implementing Implementers Drafts, Final Specifications,
+and Final Specification Incorporating Errata Corrections based
+on such documents, provided that attribution be made to the OIDF as the
+source of the material, but that such attribution does not indicate an
+endorsement by the OIDF.<a href="#appendix-C-2" class="pilcrow">¶</a></p>
+<p id="appendix-C-3">The technology described in this specification was made available
+from contributions from various sources, including members of the OpenID
+Foundation and others. Although the OpenID Foundation has taken steps to
+help ensure that the technology is available for distribution, it takes
+no position regarding the validity or scope of any intellectual property
+or other rights that might be claimed to pertain to the implementation
+or use of the technology described in this specification or the extent
+to which any license under such rights might or might not be available;
+neither does it represent that it has made any independent effort to
+identify any such rights. The OpenID Foundation and the contributors to
+this specification make no (and hereby expressly disclaim any)
+warranties (express, implied, or otherwise), including implied
+warranties of merchantability, non-infringement, fitness for a
+particular purpose, or title, related to this specification, and the
+entire risk as to implementing this specification is assumed by the
+implementer. The OpenID Intellectual Property Rights policy
+(found at openid.net) requires
+contributors to offer a patent promise not to assert certain patent
+claims against other contributors and against implementers.
+OpenID invites any interested party to bring to its attention any
+copyrights, patents, patent applications, or other proprietary rights
+that may cover technology that may be required to practice this
+specification.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="document-history">
+<section id="appendix-D">
+      <h2 id="name-document-history">
+<a href="#appendix-D" class="section-number selfRef">Appendix D. </a><a href="#name-document-history" class="section-name selfRef">Document History</a>
+      </h2>
+<p id="appendix-D-1">[[ To be removed from the final specification ]]<a href="#appendix-D-1" class="pilcrow">¶</a></p>
+<p id="appendix-D-2">-00<a href="#appendix-D-2" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="appendix-D-3.1">Initial draft.<a href="#appendix-D-3.1" class="pilcrow">¶</a>
+</li>
+      </ul>
+</section>
+</div>
+<div id="authors-addresses">
+<section id="appendix-E">
+      <h2 id="name-authors-address">
+<a href="#name-authors-address" class="section-name selfRef">Author's Address</a>
+      </h2>
+<address class="vcard">
+        <div dir="auto" class="left"><span class="fn nameRole">Dick Hardt</span></div>
+<div dir="auto" class="left"><span class="org">Hellō</span></div>
+<div class="email">
+<span>Email:</span>
+<a href="mailto:dick.hardt@gmail.com" class="email">dick.hardt@gmail.com</a>
+</div>
+</address>
+</section>
+</div>
+<script>const toc = document.getElementById("toc");
+toc.querySelector("h2").addEventListener("click", e => {
+  toc.classList.toggle("active");
+});
+toc.querySelector("nav").addEventListener("click", e => {
+  toc.classList.remove("active");
+});
+</script>
+</body>
+</html>
