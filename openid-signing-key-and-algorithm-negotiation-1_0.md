@@ -96,7 +96,7 @@ organization="Hellō"
 
 This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish.
 
-The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm.
+The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they let an OP move to a later algorithm, or away from one found to be weak, without changes to this protocol or to Client registrations.
 
 {mainmatter}
 
@@ -121,6 +121,8 @@ How the Client indicates the algorithm depends on where the ID Token is returned
 - **Implicit Flow and Hybrid Flow** (`response_type` values `id_token`, `id_token token`, `code id_token`, and `code id_token token`). An ID Token is returned from the Authorization Endpoint, before any Token Request, so a Token Request parameter cannot select its algorithm. Instead, the OP binds a signing algorithm to each registered redirect URI. Upgraded Clients use a redirect URI, typically a new one, bound to the new algorithm. Other Clients keep the existing redirect URI and receive ID Tokens signed as before.
 
 In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.
+
+The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Supported Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries ((#grease)) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Supported Algorithm List. An OSKAN Client with stale metadata that still requests it receives an ID Token, not an error ((#rationale-fallback)).
 
 ## Scope {#scope}
 
