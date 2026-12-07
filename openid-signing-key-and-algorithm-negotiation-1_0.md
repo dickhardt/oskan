@@ -102,11 +102,12 @@ The immediate motivation is the migration to post-quantum signature algorithms s
 
 # Introduction {#introduction}
 
-An OpenID Provider (OP) cannot sign ID Tokens with a new algorithm until every Client that receives them can verify it. Two properties of deployed OpenID Connect cause this.
+Clients, and the deployed instances of each Client, add support for a new signing algorithm at different times. Two properties of deployed OpenID Connect prevent an OpenID Provider (OP) from moving ID Tokens to the new algorithm as they do.
 
-First, the signing algorithm is OP configuration. OpenID Connect Dynamic Client Registration 1.0 [@!OpenID.Registration] defines `id_token_signed_response_alg` as one value per Client, and many OPs sign every ID Token with one OP-wide algorithm. One `client_id` covers every deployed instance of a Client, so the algorithm can change only after the last instance is upgraded.
+First, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized `kty`, `crv`, or `alg`. Section 5 of [@!RFC7517] says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its `jwks_uri` document can cause RS256 Clients to fail.
 
-Second, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized `kty`, `crv`, or `alg`. Section 5 of [@!RFC7517] says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its `jwks_uri` document can cause RS256 Clients to fail.
+Second, the signing algorithm is OP configuration. OpenID Connect Dynamic Client Registration 1.0 [@!OpenID.Registration] defines `id_token_signed_response_alg` as one value per Client. One `client_id` covers every deployed instance of a Client, so the algorithm can change only after the last instance is upgraded.
+
 
 This specification removes both dependencies:
 
@@ -125,10 +126,9 @@ In the Hybrid Flow, the Token Request parameter applies to the second ID Token, 
 
 This specification covers signatures on ID Tokens that an OP returns in response to a request. Out of scope:
 
-- JWTs the OP sends unsolicited, such as back-channel Logout Tokens.
 - Encryption, including negotiation of JWE `alg` and `enc` values.
 - Keys published by Clients.
-- Mandatory-to-implement algorithms, which are unchanged.
+- Mandatory-to-implement algorithms.
 
 ## Requirements Notation and Conventions {#rnc}
 
