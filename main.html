@@ -1241,7 +1241,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">OpenID Connect</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-07" class="published">7 December 2026</time>
+<time datetime="2026-12-08" class="published">8 December 2026</time>
     </dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
@@ -1459,32 +1459,33 @@ li > p:last-of-type:only-child {
       <h2 id="name-introduction">
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
-<p id="section-1-1">Clients, and the deployed instances of each Client, add support for a new signing algorithm at different times. Two properties of deployed OpenID Connect prevent an OpenID Provider (OP) from moving ID Tokens to the new algorithm as they do.<a href="#section-1-1" class="pilcrow">¶</a></p>
-<p id="section-1-2">First, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>. Section 5 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its <code>jwks_uri</code> document can cause RS256 Clients to fail.<a href="#section-1-2" class="pilcrow">¶</a></p>
-<p id="section-1-3">Second, the signing algorithm is OP configuration. OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as one value per Client. One <code>client_id</code> covers every deployed instance of a Client, so the algorithm can change only after the last instance is upgraded.<a href="#section-1-3" class="pilcrow">¶</a></p>
-<p id="section-1-4">This specification removes both dependencies:<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-1">An OpenID Provider (OP) needs to deploy a new signing algorithm before the old one fails, while its Clients still depend on the old one. Other parties operate the Clients, and the OP does not know how they are implemented: whether a Client verifies the ID Token signature, where, with which library, or how many separately upgraded instances share one client_id. So the OP cannot tell which Clients a new key or a new algorithm will break.<a href="#section-1-1" class="pilcrow">¶</a></p>
+<p id="section-1-2">Clients, and the deployed instances of each Client, add support for a new signing algorithm at different times. Two properties of deployed OpenID Connect prevent an OpenID Provider (OP) from moving ID Tokens to the new algorithm as they do.<a href="#section-1-2" class="pilcrow">¶</a></p>
+<p id="section-1-3">First, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>. Section 5 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its <code>jwks_uri</code> document can cause RS256 Clients to fail.<a href="#section-1-3" class="pilcrow">¶</a></p>
+<p id="section-1-4">Second, the signing algorithm is OP configuration. OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as one value per Client. One <code>client_id</code> covers every deployed instance of a Client, so the algorithm can change only after the last instance is upgraded.<a href="#section-1-4" class="pilcrow">¶</a></p>
+<p id="section-1-5">This specification removes both dependencies:<a href="#section-1-5" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-1-5.1">
-          <strong>Key Set.</strong> A new metadata parameter, <code>keys_uri</code>, locates a JWK Set that only upgraded Clients read, under processing rules that are requirements. The <code>jwks_uri</code> document is unchanged for deployed Clients.<a href="#section-1-5.1" class="pilcrow">¶</a>
+<li class="compact" id="section-1-6.1">
+          <strong>Key Set.</strong> A new metadata parameter, <code>keys_uri</code>, locates a JWK Set that only upgraded Clients read, under processing rules that are requirements. The <code>jwks_uri</code> document is unchanged for deployed Clients.<a href="#section-1-6.1" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-1-5.2">
-          <strong>Ordered preference.</strong> The OP lists its supported signing algorithms in order of preference, so a Client selects one without ranking algorithms itself.<a href="#section-1-5.2" class="pilcrow">¶</a>
+        <li class="compact" id="section-1-6.2">
+          <strong>Ordered preference.</strong> The OP lists its supported signing algorithms in order of preference, so a Client selects one without ranking algorithms itself.<a href="#section-1-6.2" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-1-5.3">
-          <strong>Selection per instance.</strong> The Client instance indicates the algorithm it wants, so the OP can use a new algorithm for each instance as soon as that instance supports it.<a href="#section-1-5.3" class="pilcrow">¶</a>
+        <li class="compact" id="section-1-6.3">
+          <strong>Selection per instance.</strong> The Client instance indicates the algorithm it wants, so the OP can use a new algorithm for each instance as soon as that instance supports it.<a href="#section-1-6.3" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-1-6">How the Client indicates the algorithm depends on where the ID Token is returned:<a href="#section-1-6" class="pilcrow">¶</a></p>
+<p id="section-1-7">How the Client indicates the algorithm depends on where the ID Token is returned:<a href="#section-1-7" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-1-7.1">
-          <strong>Authorization Code Flow</strong> (<code>response_type=code</code>). The ID Token is returned from the Token Endpoint. An upgraded Client sends <code>id_token_signing_alg</code> in the Token Request. Its registration does not need to change.<a href="#section-1-7.1" class="pilcrow">¶</a>
+<li class="compact" id="section-1-8.1">
+          <strong>Authorization Code Flow</strong> (<code>response_type=code</code>). The ID Token is returned from the Token Endpoint. An upgraded Client sends <code>id_token_signing_alg</code> in the Token Request. Its registration does not need to change.<a href="#section-1-8.1" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-1-7.2">
-          <strong>Implicit Flow and Hybrid Flow</strong> (<code>response_type</code> values <code>id_token</code>, <code>id_token token</code>, <code>code id_token</code>, and <code>code id_token token</code>). An ID Token is returned from the Authorization Endpoint, before any Token Request, so a Token Request parameter cannot select its algorithm. Instead, the OP binds a signing algorithm to each registered redirect URI. Upgraded Clients use a redirect URI, typically a new one, bound to the new algorithm. Other Clients keep the existing redirect URI and receive ID Tokens signed as before.<a href="#section-1-7.2" class="pilcrow">¶</a>
+        <li class="compact" id="section-1-8.2">
+          <strong>Implicit Flow and Hybrid Flow</strong> (<code>response_type</code> values <code>id_token</code>, <code>id_token token</code>, <code>code id_token</code>, and <code>code id_token token</code>). An ID Token is returned from the Authorization Endpoint, before any Token Request, so a Token Request parameter cannot select its algorithm. Instead, the OP binds a signing algorithm to each registered redirect URI. Upgraded Clients use a redirect URI, typically a new one, bound to the new algorithm. Other Clients keep the existing redirect URI and receive ID Tokens signed as before.<a href="#section-1-8.2" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-1-8">In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.<a href="#section-1-8" class="pilcrow">¶</a></p>
-<p id="section-1-9">The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Supported Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Supported Algorithm List. An OSKAN Client with stale metadata that still requests it receives an ID Token, not an error (<a href="#rationale-fallback" class="auto internal xref">Section 7.8</a>).<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-9">In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.<a href="#section-1-9" class="pilcrow">¶</a></p>
+<p id="section-1-10">The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Supported Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Supported Algorithm List. An OSKAN Client with stale metadata that still requests it receives an ID Token, not an error (<a href="#rationale-fallback" class="auto internal xref">Section 7.8</a>).<a href="#section-1-10" class="pilcrow">¶</a></p>
 <div id="scope">
 <section id="section-1.1">
         <h3 id="name-scope">
