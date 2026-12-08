@@ -102,6 +102,8 @@ The immediate motivation is the migration to post-quantum signature algorithms s
 
 # Introduction {#introduction}
 
+An OpenID Provider (OP) needs to deploy a new signing algorithm before the old one fails, while its Clients still depend on the old one. Other parties operate the Clients, and the OP does not know how they are implemented: whether a Client verifies the ID Token signature, where, with which library, or how many separately upgraded instances share one client_id. So the OP cannot tell which Clients a new key or a new algorithm will break.
+
 Clients, and the deployed instances of each Client, add support for a new signing algorithm at different times. Two properties of deployed OpenID Connect prevent an OpenID Provider (OP) from moving ID Tokens to the new algorithm as they do.
 
 First, publishing a key for a new algorithm can break Clients that do not use it. Some deployed JWK Set parsers reject the whole document when it contains a key with an unrecognized `kty`, `crv`, or `alg`. Section 5 of [@!RFC7517] says implementations SHOULD ignore such keys, but does not require it. An OP that adds an ML-DSA key to its `jwks_uri` document can cause RS256 Clients to fail.

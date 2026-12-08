@@ -4,14 +4,22 @@ This repository contains the OpenID Signing Key and Algorithm Negotiation (OSKAN
 
 ## Overview
 
-An OpenID Provider cannot sign ID Tokens with a new algorithm until every Client that receives them can verify it. OSKAN defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines:
+An OpenID Provider (OP) needs to deploy a new ID Token signing algorithm before the old one fails, while its Clients still depend on the old one. The OP does not know how those Clients are implemented: whether a Client verifies the ID Token signature, where, with which library, or how many separately upgraded instances share one `client_id`. So it cannot tell which Clients a new key or a new algorithm will break.
+
+Breaking working Clients is not acceptable for a login service. Today the OP waits for the last Client, and a Client that has added the new algorithm does not receive it.
+
+OSKAN lets each Client instance say when it is ready. Nothing changes for a Client until it does. It defines:
 
 - `keys_uri`, a metadata parameter locating a key set with mandatory processing rules, read only by upgraded Clients
 - preference ordering for the list of supported signing algorithms
 - `id_token_signing_alg`, a Token Request parameter that names the requested algorithm
 - an optional binding of a signing algorithm to a redirect URI, for ID Tokens returned from the Authorization Endpoint
 
-The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm.
+The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they serve each later algorithm change with no new parameters and no registration changes.
+
+## Supporting Material
+
+- [Client library survey](library-survey.md): what 47 OpenID Connect client libraries do with the ID Token signature in the Authorization Code Flow, as of 8 December 2026. 22 verify it by default, 22 do not, and 3 leave it to configuration.
 
 ## Status
 
