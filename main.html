@@ -7,7 +7,7 @@
 <title>OpenID Signing Key and Algorithm Negotiation (OSKAN) 1.0 - draft 00</title>
 <meta content="Dick Hardt" name="author">
 <meta content="
-       This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish. 
+       This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, a list of signing algorithms in order of preference, a Token Request parameter that names the requested algorithm, an optional binding of an algorithm to a redirect URI, and the algorithms a Client implements. Other specifications can reference the key set definition for the signing keys their protocols publish. 
        The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they let an OP move to a later algorithm, or away from one found to be weak, without changes to this protocol or to Client registrations. 
     " name="description">
 <meta content="xml2rfc 3.35.0" name="generator">
@@ -1241,7 +1241,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">OpenID Connect</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-08" class="published">8 December 2026</time>
+<time datetime="2026-12-14" class="published">14 December 2026</time>
     </dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
@@ -1255,7 +1255,7 @@ li > p:last-of-type:only-child {
 <h1 id="title">OpenID Signing Key and Algorithm Negotiation (OSKAN) 1.0 - draft 00</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
-<p id="section-abstract-1">This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, preference ordering for the list of supported signing algorithms, a Token Request parameter that names the requested algorithm, and an optional binding of an algorithm to a redirect URI. Other specifications can reference the key set definition for the signing keys their protocols publish.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+<p id="section-abstract-1">This specification defines how an OpenID Provider publishes signing keys for new algorithms without breaking deployed Clients, and how a Client instance obtains an ID Token signed with an algorithm it can verify. It defines a key set metadata parameter with mandatory processing rules, a list of signing algorithms in order of preference, a Token Request parameter that names the requested algorithm, an optional binding of an algorithm to a redirect URI, and the algorithms a Client implements. Other specifications can reference the key set definition for the signing keys their protocols publish.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 <p id="section-abstract-2">The immediate motivation is the migration to post-quantum signature algorithms such as ML-DSA. The mechanisms are independent of any particular algorithm. Once deployed, they let an OP move to a later algorithm, or away from one found to be weak, without changes to this protocol or to Client registrations.<a href="#section-abstract-2" class="pilcrow">¶</a></p>
 </section>
 <div id="toc">
@@ -1280,6 +1280,14 @@ li > p:last-of-type:only-child {
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2">
             <p id="section-toc.1-1.2.1"><a href="#section-2" class="auto internal xref">2</a>.  <a href="#name-overview" class="internal xref">Overview</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.1">
+                <p id="section-toc.1-1.2.2.1.1"><a href="#section-2.1" class="auto internal xref">2.1</a>.  <a href="#name-what-the-op-does" class="internal xref">What the OP Does</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.2.2.2">
+                <p id="section-toc.1-1.2.2.2.1"><a href="#section-2.2" class="auto internal xref">2.2</a>.  <a href="#name-what-a-client-does" class="internal xref">What a Client Does</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.3">
             <p id="section-toc.1-1.3.1"><a href="#section-3" class="auto internal xref">3</a>.  <a href="#name-key-set" class="internal xref">Key Set</a></p>
@@ -1308,147 +1316,170 @@ li > p:last-of-type:only-child {
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-signing-algorithm-preferenc" class="internal xref">Signing Algorithm Preference</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-signing-algorithm-selection" class="internal xref">Signing Algorithm Selection</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-algorithm-requirements" class="internal xref">Algorithm Requirements</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-token-request-parameter" class="internal xref">Token Request Parameter</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-redirect-uri-binding" class="internal xref">Redirect URI Binding</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-order-of-precedence" class="internal xref">Order of Precedence</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-client-validation" class="internal xref">Client Validation</a></p>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-token-hash-claims" class="internal xref">Token Hash Claims</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6">
-            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-use-by-other-protocols" class="internal xref">Use by Other Protocols</a></p>
+            <p id="section-toc.1-1.6.1"><a href="#section-6" class="auto internal xref">6</a>.  <a href="#name-signing-algorithm-selection" class="internal xref">Signing Algorithm Selection</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.1">
-                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-key-set-integrity-bindings" class="internal xref">Key Set Integrity Bindings</a></p>
+                <p id="section-toc.1-1.6.2.1.1"><a href="#section-6.1" class="auto internal xref">6.1</a>.  <a href="#name-token-request-parameter" class="internal xref">Token Request Parameter</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2">
+                <p id="section-toc.1-1.6.2.2.1"><a href="#section-6.2" class="auto internal xref">6.2</a>.  <a href="#name-unsupported-algorithm-error" class="internal xref">Unsupported Algorithm Error</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-redirect-uri-binding" class="internal xref">Redirect URI Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.4">
+                <p id="section-toc.1-1.6.2.4.1"><a href="#section-6.4" class="auto internal xref">6.4</a>.  <a href="#name-order-of-precedence" class="internal xref">Order of Precedence</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.5">
+                <p id="section-toc.1-1.6.2.5.1"><a href="#section-6.5" class="auto internal xref">6.5</a>.  <a href="#name-client-validation" class="internal xref">Client Validation</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7">
-            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
+            <p id="section-toc.1-1.7.1"><a href="#section-7" class="auto internal xref">7</a>.  <a href="#name-use-by-other-protocols" class="internal xref">Use by Other Protocols</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.1">
-                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-a-new-parameter-instead-of-" class="internal xref">A New Parameter Instead of New Rules for jwks_uri</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.2">
-                <p id="section-toc.1-1.7.2.2.1"><a href="#section-7.2" class="auto internal xref">7.2</a>.  <a href="#name-one-key-set-instead-of-one-" class="internal xref">One Key Set Instead of One per Algorithm</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.3">
-                <p id="section-toc.1-1.7.2.3.1"><a href="#section-7.3" class="auto internal xref">7.3</a>.  <a href="#name-signaling-at-the-token-endp" class="internal xref">Signaling at the Token Endpoint</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.4">
-                <p id="section-toc.1-1.7.2.4.1"><a href="#section-7.4" class="auto internal xref">7.4</a>.  <a href="#name-ordered-preference" class="internal xref">Ordered Preference</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.5">
-                <p id="section-toc.1-1.7.2.5.1"><a href="#section-7.5" class="auto internal xref">7.5</a>.  <a href="#name-order-applies-only-when-key" class="internal xref">Order Applies Only When keys_uri Is Present</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.6">
-                <p id="section-toc.1-1.7.2.6.1"><a href="#section-7.6" class="auto internal xref">7.6</a>.  <a href="#name-redirect-uri-binding-2" class="internal xref">Redirect URI Binding</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.7">
-                <p id="section-toc.1-1.7.2.7.1"><a href="#section-7.7" class="auto internal xref">7.7</a>.  <a href="#name-the-parameter-overrides-the" class="internal xref">The Parameter Overrides the Binding</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.8">
-                <p id="section-toc.1-1.7.2.8.1"><a href="#section-7.8" class="auto internal xref">7.8</a>.  <a href="#name-fallback-instead-of-an-erro" class="internal xref">Fallback Instead of an Error</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.9">
-                <p id="section-toc.1-1.7.2.9.1"><a href="#section-7.9" class="auto internal xref">7.9</a>.  <a href="#name-grease-2" class="internal xref">GREASE</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.10">
-                <p id="section-toc.1-1.7.2.10.1"><a href="#section-7.10" class="auto internal xref">7.10</a>. <a href="#name-mandatory-to-implement-algo" class="internal xref">Mandatory-to-Implement Algorithms Are Unchanged</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.11">
-                <p id="section-toc.1-1.7.2.11.1"><a href="#section-7.11" class="auto internal xref">7.11</a>. <a href="#name-signing-only" class="internal xref">Signing Only</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.7.2.12">
-                <p id="section-toc.1-1.7.2.12.1"><a href="#section-7.12" class="auto internal xref">7.12</a>. <a href="#name-related-work" class="internal xref">Related Work</a></p>
+                <p id="section-toc.1-1.7.2.1.1"><a href="#section-7.1" class="auto internal xref">7.1</a>.  <a href="#name-key-set-integrity-bindings" class="internal xref">Key Set Integrity Bindings</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8">
-            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
+            <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-design-rationale" class="internal xref">Design Rationale</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-downgrade" class="internal xref">Downgrade</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-a-new-parameter-instead-of-" class="internal xref">A New Parameter Instead of New Rules for jwks_uri</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
-                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-algorithm-confusion" class="internal xref">Algorithm Confusion</a></p>
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-one-key-set-instead-of-one-" class="internal xref">One Key Set Instead of One per Algorithm</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-key-set-integrity" class="internal xref">Key Set Integrity</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-key-members" class="internal xref">Key Members</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
-                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-coexistence-of-two-key-sets" class="internal xref">Coexistence of Two Key Sets</a></p>
+                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-signaling-at-the-token-endp" class="internal xref">Signaling at the Token Endpoint</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.5">
-                <p id="section-toc.1-1.8.2.5.1"><a href="#section-8.5" class="auto internal xref">8.5</a>.  <a href="#name-grease-entries" class="internal xref">GREASE Entries</a></p>
+                <p id="section-toc.1-1.8.2.5.1"><a href="#section-8.5" class="auto internal xref">8.5</a>.  <a href="#name-ordered-preference" class="internal xref">Ordered Preference</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.6">
-                <p id="section-toc.1-1.8.2.6.1"><a href="#section-8.6" class="auto internal xref">8.6</a>.  <a href="#name-document-size" class="internal xref">Document Size</a></p>
+                <p id="section-toc.1-1.8.2.6.1"><a href="#section-8.6" class="auto internal xref">8.6</a>.  <a href="#name-a-new-algorithm-list" class="internal xref">A New Algorithm List</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.7">
-                <p id="section-toc.1-1.8.2.7.1"><a href="#section-8.7" class="auto internal xref">8.7</a>.  <a href="#name-stale-metadata" class="internal xref">Stale Metadata</a></p>
+                <p id="section-toc.1-1.8.2.7.1"><a href="#section-8.7" class="auto internal xref">8.7</a>.  <a href="#name-redirect-uri-binding-2" class="internal xref">Redirect URI Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.8">
+                <p id="section-toc.1-1.8.2.8.1"><a href="#section-8.8" class="auto internal xref">8.8</a>.  <a href="#name-the-parameter-overrides-the" class="internal xref">The Parameter Overrides the Binding</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.9">
+                <p id="section-toc.1-1.8.2.9.1"><a href="#section-8.9" class="auto internal xref">8.9</a>.  <a href="#name-an-error-instead-of-another" class="internal xref">An Error Instead of Another Algorithm</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.10">
+                <p id="section-toc.1-1.8.2.10.1"><a href="#section-8.10" class="auto internal xref">8.10</a>. <a href="#name-the-default-algorithm" class="internal xref">The Default Algorithm</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.11">
+                <p id="section-toc.1-1.8.2.11.1"><a href="#section-8.11" class="auto internal xref">8.11</a>. <a href="#name-grease-2" class="internal xref">GREASE</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.12">
+                <p id="section-toc.1-1.8.2.12.1"><a href="#section-8.12" class="auto internal xref">8.12</a>. <a href="#name-several-required-algorithms" class="internal xref">Several Required Algorithms</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.13">
+                <p id="section-toc.1-1.8.2.13.1"><a href="#section-8.13" class="auto internal xref">8.13</a>. <a href="#name-no-rs256-in-the-key-set" class="internal xref">No RS256 in the Key Set</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.14">
+                <p id="section-toc.1-1.8.2.14.1"><a href="#section-8.14" class="auto internal xref">8.14</a>. <a href="#name-signing-only" class="internal xref">Signing Only</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.15">
+                <p id="section-toc.1-1.8.2.15.1"><a href="#section-8.15" class="auto internal xref">8.15</a>. <a href="#name-related-work" class="internal xref">Related Work</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9">
-            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
+            <p id="section-toc.1-1.9.1"><a href="#section-9" class="auto internal xref">9</a>.  <a href="#name-security-considerations" class="internal xref">Security Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.1">
-                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-oauth-authorization-server-" class="internal xref">OAuth Authorization Server Metadata Registry</a></p>
+                <p id="section-toc.1-1.9.2.1.1"><a href="#section-9.1" class="auto internal xref">9.1</a>.  <a href="#name-downgrade" class="internal xref">Downgrade</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.2">
-                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-oauth-parameters-registry" class="internal xref">OAuth Parameters Registry</a></p>
+                <p id="section-toc.1-1.9.2.2.1"><a href="#section-9.2" class="auto internal xref">9.2</a>.  <a href="#name-algorithm-confusion" class="internal xref">Algorithm Confusion</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.3">
-                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-urn-prefix" class="internal xref">URN Prefix</a></p>
+                <p id="section-toc.1-1.9.2.3.1"><a href="#section-9.3" class="auto internal xref">9.3</a>.  <a href="#name-key-set-integrity" class="internal xref">Key Set Integrity</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.4">
+                <p id="section-toc.1-1.9.2.4.1"><a href="#section-9.4" class="auto internal xref">9.4</a>.  <a href="#name-coexistence-of-two-key-sets" class="internal xref">Coexistence of Two Key Sets</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.5">
+                <p id="section-toc.1-1.9.2.5.1"><a href="#section-9.5" class="auto internal xref">9.5</a>.  <a href="#name-grease-entries" class="internal xref">GREASE Entries</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.6">
+                <p id="section-toc.1-1.9.2.6.1"><a href="#section-9.6" class="auto internal xref">9.6</a>.  <a href="#name-document-size" class="internal xref">Document Size</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.9.2.7">
+                <p id="section-toc.1-1.9.2.7.1"><a href="#section-9.7" class="auto internal xref">9.7</a>.  <a href="#name-stale-metadata" class="internal xref">Stale Metadata</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-references" class="internal xref">References</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#section-10" class="auto internal xref">10</a>. <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.1">
-                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
+                <p id="section-toc.1-1.10.2.1.1"><a href="#section-10.1" class="auto internal xref">10.1</a>.  <a href="#name-oauth-authorization-server-" class="internal xref">OAuth Authorization Server Metadata Registry</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.2">
-                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
+                <p id="section-toc.1-1.10.2.2.1"><a href="#section-10.2" class="auto internal xref">10.2</a>.  <a href="#name-oauth-parameters-registry" class="internal xref">OAuth Parameters Registry</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.3">
+                <p id="section-toc.1-1.10.2.3.1"><a href="#section-10.3" class="auto internal xref">10.3</a>.  <a href="#name-oauth-extensions-error-regi" class="internal xref">OAuth Extensions Error Registry</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10.2.4">
+                <p id="section-toc.1-1.10.2.4.1"><a href="#section-10.4" class="auto internal xref">10.4</a>.  <a href="#name-urn-prefix" class="internal xref">URN Prefix</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#section-11" class="auto internal xref">11</a>. <a href="#name-references" class="internal xref">References</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.1">
-                <p id="section-toc.1-1.11.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-decisions" class="internal xref">Decisions</a></p>
+                <p id="section-toc.1-1.11.2.1.1"><a href="#section-11.1" class="auto internal xref">11.1</a>.  <a href="#name-normative-references" class="internal xref">Normative References</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.2">
-                <p id="section-toc.1-1.11.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-to-verify" class="internal xref">To Verify</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11.2.3">
-                <p id="section-toc.1-1.11.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-to-consider" class="internal xref">To Consider</a></p>
+                <p id="section-toc.1-1.11.2.2.1"><a href="#section-11.2" class="auto internal xref">11.2</a>.  <a href="#name-informative-references" class="internal xref">Informative References</a></p>
 </li>
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
-            <p id="section-toc.1-1.12.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-acknowledgements" class="internal xref">Acknowledgements</a></p>
+            <p id="section-toc.1-1.12.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-open-issues" class="internal xref">Open Issues</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.1">
+                <p id="section-toc.1-1.12.2.1.1"><a href="#appendix-A.1" class="auto internal xref">A.1</a>.  <a href="#name-decisions" class="internal xref">Decisions</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.2">
+                <p id="section-toc.1-1.12.2.2.1"><a href="#appendix-A.2" class="auto internal xref">A.2</a>.  <a href="#name-to-verify" class="internal xref">To Verify</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12.2.3">
+                <p id="section-toc.1-1.12.2.3.1"><a href="#appendix-A.3" class="auto internal xref">A.3</a>.  <a href="#name-to-consider" class="internal xref">To Consider</a></p>
+</li>
+            </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.13">
-            <p id="section-toc.1-1.13.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-notices" class="internal xref">Notices</a></p>
+            <p id="section-toc.1-1.13.1"><a href="#appendix-B" class="auto internal xref">Appendix B</a>.  <a href="#name-acknowledgements" class="internal xref">Acknowledgements</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.14">
-            <p id="section-toc.1-1.14.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-document-history" class="internal xref">Document History</a></p>
+            <p id="section-toc.1-1.14.1"><a href="#appendix-C" class="auto internal xref">Appendix C</a>.  <a href="#name-notices" class="internal xref">Notices</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.15">
-            <p id="section-toc.1-1.15.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
+            <p id="section-toc.1-1.15.1"><a href="#appendix-D" class="auto internal xref">Appendix D</a>.  <a href="#name-document-history" class="internal xref">Document History</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.16">
+            <p id="section-toc.1-1.16.1"><a href="#appendix-E" class="auto internal xref"></a><a href="#name-authors-address" class="internal xref">Author's Address</a></p>
 </li>
         </ul>
 </nav>
@@ -1469,7 +1500,7 @@ li > p:last-of-type:only-child {
           <strong>Key Set.</strong> A new metadata parameter, <code>keys_uri</code>, locates a JWK Set that only upgraded Clients read, under processing rules that are requirements. The <code>jwks_uri</code> document is unchanged for deployed Clients.<a href="#section-1-6.1" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-1-6.2">
-          <strong>Ordered preference.</strong> The OP lists its supported signing algorithms in order of preference, so a Client selects one without ranking algorithms itself.<a href="#section-1-6.2" class="pilcrow">¶</a>
+          <strong>Ordered preference.</strong> A second new metadata parameter, <code>id_token_signing_alg_values_sorted</code>, lists the signing algorithms in the OP's order of preference, so a Client selects one without ranking algorithms itself. The list that deployed Clients read is unchanged.<a href="#section-1-6.2" class="pilcrow">¶</a>
 </li>
         <li class="compact" id="section-1-6.3">
           <strong>Selection per instance.</strong> The Client instance indicates the algorithm it wants, so the OP can use a new algorithm for each instance as soon as that instance supports it.<a href="#section-1-6.3" class="pilcrow">¶</a>
@@ -1485,7 +1516,7 @@ li > p:last-of-type:only-child {
 </li>
       </ul>
 <p id="section-1-9">In the Hybrid Flow, the Token Request parameter applies to the second ID Token, returned from the Token Endpoint. An OP is required to support the Token Request parameter. Redirect URI binding is optional.<a href="#section-1-9" class="pilcrow">¶</a></p>
-<p id="section-1-10">The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Supported Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Supported Algorithm List. An OSKAN Client with stale metadata that still requests it receives an ID Token, not an error (<a href="#rationale-fallback" class="auto internal xref">Section 7.8</a>).<a href="#section-1-10" class="pilcrow">¶</a></p>
+<p id="section-1-10">The same mechanisms serve every later algorithm change. Once an OP and its Clients implement this specification, the next change needs no new parameters and no registration changes. The OP adds a key to its Key Set and lists the algorithm first in its Sorted Algorithm List. Each OSKAN Client moves to the algorithm when it implements it and refreshes OP metadata. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) keep Verifiers from failing on keys they do not recognize, so the Key Set does not become as fragile as the Legacy Key Set is now. If an algorithm is found to be weak, the OP removes it from the Sorted Algorithm List and its keys from the Key Set, and Clients move to another algorithm they already implement (<a href="#rationale-mti" class="auto internal xref">Section 8.12</a>). An OSKAN Client with stale metadata that still requests it receives an error, retrieves the metadata again, and retries with another algorithm (<a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a>).<a href="#section-1-10" class="pilcrow">¶</a></p>
 <div id="scope">
 <section id="section-1.1">
         <h3 id="name-scope">
@@ -1497,7 +1528,7 @@ li > p:last-of-type:only-child {
 </li>
           <li class="compact" id="section-1.1-2.2">Keys published by Clients.<a href="#section-1.1-2.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-1.1-2.3">Mandatory-to-implement algorithms.<a href="#section-1.1-2.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-1.1-2.3">Mandatory-to-implement algorithms for other protocols.<a href="#section-1.1-2.3" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -1542,10 +1573,10 @@ li > p:last-of-type:only-child {
             <strong>Legacy Client:</strong> a Client instance that does not implement this specification.<a href="#section-1.3-2.8" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="section-1.3-2.9">
-            <strong>Supported Algorithm List:</strong> the value of <code>id_token_signing_alg_values_supported</code> in OP metadata.<a href="#section-1.3-2.9" class="pilcrow">¶</a>
+            <strong>Sorted Algorithm List:</strong> the value of <code>id_token_signing_alg_values_sorted</code> in OP metadata (<a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>).<a href="#section-1.3-2.9" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-1.3-3">Signer, Verifier, and Key Set are generic terms, used in <a href="#key-set" class="auto internal xref">Section 3</a> and <a href="#use-by-other-protocols" class="auto internal xref">Section 6</a>. The other terms are specific to OpenID Connect. One <code>client_id</code> can have both OSKAN Client and Legacy Client instances at the same time.<a href="#section-1.3-3" class="pilcrow">¶</a></p>
+<p id="section-1.3-3">Signer, Verifier, and Key Set are generic terms, used in <a href="#key-set" class="auto internal xref">Section 3</a> and <a href="#use-by-other-protocols" class="auto internal xref">Section 7</a>. The other terms are specific to OpenID Connect. One <code>client_id</code> can have both OSKAN Client and Legacy Client instances at the same time.<a href="#section-1.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1555,35 +1586,65 @@ li > p:last-of-type:only-child {
       <h2 id="name-overview">
 <a href="#section-2" class="section-number selfRef">2. </a><a href="#name-overview" class="section-name selfRef">Overview</a>
       </h2>
-<p id="section-2-1"><code>keys_uri</code> in OP metadata is the single signal that an OP implements this specification. It locates the Key Set, declares the Supported Algorithm List ordered, and tells Clients the OP honors <code>id_token_signing_alg</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
-<p id="section-2-2">An OSKAN Client using the Authorization Code Flow:<a href="#section-2-2" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="compact type-1" id="section-2-3">
-<li id="section-2-3.1">Retrieves OP metadata and finds <code>keys_uri</code>.<a href="#section-2-3.1" class="pilcrow">¶</a>
+<p id="section-2-1"><code>keys_uri</code> in OP metadata is the single signal that an OP implements this specification. It locates the Key Set, and tells Clients that the metadata contains a Sorted Algorithm List and that the OP honors <code>id_token_signing_alg</code>.<a href="#section-2-1" class="pilcrow">¶</a></p>
+<p id="section-2-2">The OP and its Clients act independently. The OP adds an algorithm when it is ready. Each Client instance moves to it when that instance implements it. Neither waits for the other, and no registration changes.<a href="#section-2-2" class="pilcrow">¶</a></p>
+<div id="overview-op">
+<section id="section-2.1">
+        <h3 id="name-what-the-op-does">
+<a href="#section-2.1" class="section-number selfRef">2.1. </a><a href="#name-what-the-op-does" class="section-name selfRef">What the OP Does</a>
+        </h3>
+<p id="section-2.1-1">To deploy a new algorithm, an OSKAN OP:<a href="#section-2.1-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-2.1-2">
+<li id="section-2.1-2.1">Publishes a Key Set at <code>keys_uri</code> containing a key for each algorithm it signs with, and GREASE entries.<a href="#section-2.1-2.1" class="pilcrow">¶</a>
 </li>
-        <li id="section-2-3.2">Selects the first algorithm in the Supported Algorithm List that it supports.<a href="#section-2-3.2" class="pilcrow">¶</a>
+          <li id="section-2.1-2.2">Lists the new algorithm first in its Sorted Algorithm List.<a href="#section-2.1-2.2" class="pilcrow">¶</a>
 </li>
-        <li id="section-2-3.3">Sends that value as <code>id_token_signing_alg</code> in the Token Request.<a href="#section-2-3.3" class="pilcrow">¶</a>
+          <li id="section-2.1-2.3">Signs each ID Token with the algorithm the request selects (<a href="#signing-algorithm-selection" class="auto internal xref">Section 6</a>). When nothing selects an algorithm, it signs as it does today, with a key in the Legacy Key Set.<a href="#section-2.1-2.3" class="pilcrow">¶</a>
 </li>
-        <li id="section-2-3.4">Receives an ID Token that the OP signed with a Key Set key for that algorithm.<a href="#section-2-3.4" class="pilcrow">¶</a>
+          <li id="section-2.1-2.4">Once all its Clients are OSKAN Clients, signs with the first algorithm in its Sorted Algorithm List when nothing selects another (<a href="#order-of-precedence" class="auto internal xref">Section 6.4</a>).<a href="#section-2.1-2.4" class="pilcrow">¶</a>
 </li>
-        <li id="section-2-3.5">Retrieves the Key Set, selects the key by <code>kid</code>, confirms the key's <code>alg</code> matches the ID Token's <code>alg</code>, and verifies the signature.<a href="#section-2-3.5" class="pilcrow">¶</a>
+        </ol>
+<p id="section-2.1-3">The OP does not change the Legacy Key Set, <code>id_token_signing_alg_values_supported</code>, or any Client registration. It can compare retrievals of <code>jwks_uri</code> and <code>keys_uri</code> to see how much of its traffic has moved. To retire an algorithm for OSKAN Clients, it removes the algorithm from the Sorted Algorithm List and its keys from the Key Set.<a href="#section-2.1-3" class="pilcrow">¶</a></p>
+<p id="section-2.1-4">RS256 is used only with the Legacy Key Set. An OP that needs to stop using the Key Set removes <code>keys_uri</code> from its metadata, and OSKAN Clients return to the Legacy Key Set (<a href="#client-validation" class="auto internal xref">Section 6.5</a>).<a href="#section-2.1-4" class="pilcrow">¶</a></p>
+<p id="section-2.1-5">The next algorithm change repeats steps 1 and 2, with no new parameters.<a href="#section-2.1-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="overview-client">
+<section id="section-2.2">
+        <h3 id="name-what-a-client-does">
+<a href="#section-2.2" class="section-number selfRef">2.2. </a><a href="#name-what-a-client-does" class="section-name selfRef">What a Client Does</a>
+        </h3>
+<p id="section-2.2-1">An OSKAN Client using the Authorization Code Flow:<a href="#section-2.2-1" class="pilcrow">¶</a></p>
+<ol start="1" type="1" class="compact type-1" id="section-2.2-2">
+<li id="section-2.2-2.1">Retrieves OP metadata and finds <code>keys_uri</code>.<a href="#section-2.2-2.1" class="pilcrow">¶</a>
 </li>
-      </ol>
-<p id="section-2-4">An OSKAN Client using the Implicit Flow or the Hybrid Flow uses a redirect URI bound to the algorithm it wants (<a href="#redirect-uri-binding" class="auto internal xref">Section 5.2</a>). The OP signs the ID Token returned from the Authorization Endpoint with that algorithm.<a href="#section-2-4" class="pilcrow">¶</a></p>
-<p id="section-2-5">A Legacy Client is unaffected. It ignores <code>keys_uri</code>, sends no parameter, and verifies its ID Token, signed as today, with a key from the Legacy Key Set. An OSKAN Client behaves as a Legacy Client toward a Legacy OP.<a href="#section-2-5" class="pilcrow">¶</a></p>
-<p id="section-2-6">Example metadata for an OSKAN OP that prefers ML-DSA-65 and still serves Legacy Clients with RS256:<a href="#section-2-6" class="pilcrow">¶</a></p>
-<div class="lang-json sourcecode" id="section-2-7">
+          <li id="section-2.2-2.2">Selects the first algorithm in the Sorted Algorithm List that it supports.<a href="#section-2.2-2.2" class="pilcrow">¶</a>
+</li>
+          <li id="section-2.2-2.3">Sends that value as <code>id_token_signing_alg</code> in the Token Request.<a href="#section-2.2-2.3" class="pilcrow">¶</a>
+</li>
+          <li id="section-2.2-2.4">Receives an ID Token that the OP signed with a Key Set key for that algorithm.<a href="#section-2.2-2.4" class="pilcrow">¶</a>
+</li>
+          <li id="section-2.2-2.5">Retrieves the Key Set, selects the key by <code>kid</code>, confirms the key's <code>alg</code> matches the ID Token's <code>alg</code>, and verifies the signature.<a href="#section-2.2-2.5" class="pilcrow">¶</a>
+</li>
+        </ol>
+<p id="section-2.2-3">When the OP lists a new algorithm first, every OSKAN Client instance that implements it selects it at its next metadata refresh. No registration changes and the OP takes no action for that Client. An instance that does not implement it keeps selecting the first listed algorithm it does implement, and moves when it is upgraded.<a href="#section-2.2-3" class="pilcrow">¶</a></p>
+<p id="section-2.2-4">An OSKAN Client using the Implicit Flow or the Hybrid Flow uses a redirect URI bound to the algorithm it wants (<a href="#redirect-uri-binding" class="auto internal xref">Section 6.3</a>). The OP signs the ID Token returned from the Authorization Endpoint with that algorithm. If the redirect URI has no bound algorithm, <a href="#order-of-precedence" class="auto internal xref">Section 6.4</a> determines the algorithm.<a href="#section-2.2-4" class="pilcrow">¶</a></p>
+<p id="section-2.2-5">A Legacy Client is unaffected. It ignores <code>keys_uri</code>, sends no parameter, and verifies its ID Token, signed as today, with a key from the Legacy Key Set. An OSKAN Client behaves as a Legacy Client toward a Legacy OP.<a href="#section-2.2-5" class="pilcrow">¶</a></p>
+<p id="section-2.2-6">Example metadata for an OSKAN OP that prefers ML-DSA-65 and still serves Legacy Clients with RS256:<a href="#section-2.2-6" class="pilcrow">¶</a></p>
+<div class="lang-json sourcecode" id="section-2.2-7">
 <pre>{
   "issuer": "https://op.example",
   "jwks_uri": "https://op.example/jwks.json",
   "keys_uri": "https://op.example/keys.json",
-  "id_token_signing_alg_values_supported": [
+  "id_token_signing_alg_values_supported": ["RS256"],
+  "id_token_signing_alg_values_sorted": [
     "ML-DSA-65",
-    "ML-DSA-87",
-    "RS256"
+    "ML-DSA-87"
   ]
 }
-</pre><a href="#section-2-7" class="pilcrow">¶</a>
+</pre><a href="#section-2.2-7" class="pilcrow">¶</a>
+</div>
+</section>
 </div>
 </section>
 </div>
@@ -1592,7 +1653,7 @@ li > p:last-of-type:only-child {
       <h2 id="name-key-set">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-key-set" class="section-name selfRef">Key Set</a>
       </h2>
-<p id="section-3-1">A Key Set is a JWK Set document that a Signer publishes for Verifiers that follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> through <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> do not depend on OpenID Connect, so other specifications can cite them (<a href="#use-by-other-protocols" class="auto internal xref">Section 6</a>).<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">A Key Set is a JWK Set document that a Signer publishes for Verifiers that follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> through <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> do not depend on OpenID Connect, so other specifications can cite them (<a href="#use-by-other-protocols" class="auto internal xref">Section 7</a>).<a href="#section-3-1" class="pilcrow">¶</a></p>
 <div id="keys-uri">
 <section id="section-3.1">
         <h3 id="name-the-keys_uri-metadata-param">
@@ -1601,11 +1662,11 @@ li > p:last-of-type:only-child {
 <p id="section-3.1-1">This specification defines the following OP metadata parameter.<a href="#section-3.1-1" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="section-3.1-2.1">
-            <strong>keys_uri:</strong> OPTIONAL. URL of the OP's Key Set. It MUST use the <code>https</code> scheme. An OP that publishes it MUST conform to this specification.<a href="#section-3.1-2.1" class="pilcrow">¶</a>
+            <strong>keys_uri:</strong> OPTIONAL. URL of the OP's Key Set. It MUST use the <code>https</code> scheme. An OP that publishes it MUST conform to this specification and MUST publish <code>id_token_signing_alg_values_sorted</code> (<a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>).<a href="#section-3.1-2.1" class="pilcrow">¶</a>
 </li>
         </ul>
 <p id="section-3.1-3"><strong>Editor's Note:</strong> The name <code>keys_uri</code> is a placeholder, open to bikeshedding. It only needs to be a name Legacy Clients do not recognize. <a href="#decisions" class="auto internal xref">Appendix A.1</a> lists alternatives.<a href="#section-3.1-3" class="pilcrow">¶</a></p>
-<p id="section-3.1-4">An OSKAN Client MUST obtain an OSKAN OP's keys from the Key Set and MUST NOT use the Legacy Key Set.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
+<p id="section-3.1-4"><a href="#client-validation" class="auto internal xref">Section 6.5</a> states which ID Tokens an OSKAN Client verifies with the Key Set.<a href="#section-3.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="key-set-document">
@@ -1620,21 +1681,27 @@ li > p:last-of-type:only-child {
 </li>
           <li class="compact" id="section-3.2-3.2">MUST include an <code>alg</code> naming the one algorithm the key is used with. The value SHOULD be a fully-specified algorithm identifier <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>.<a href="#section-3.2-3.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-3.2-3.3">MUST NOT include private or symmetric key material.<a href="#section-3.2-3.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-3.2-3.3">MUST include <code>use</code> with the value <code>sig</code>.<a href="#section-3.2-3.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.2-3.4">MUST NOT include <code>key_ops</code>.<a href="#section-3.2-3.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.2-3.5">MUST NOT include <code>x5c</code>, <code>x5t</code>, <code>x5t#S256</code>, or <code>x5u</code>.<a href="#section-3.2-3.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.2-3.6">MUST NOT include private or symmetric key material.<a href="#section-3.2-3.6" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-3.2-4">The Key Set MUST contain every key the Signer signs with for Verifiers of the Key Set. For an OP, that includes any Legacy Key Set key it uses to sign ID Tokens for OSKAN Clients.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
+<p id="section-3.2-4">The Key Set MUST contain every key the Signer signs with for Verifiers of the Key Set.<a href="#section-3.2-4" class="pilcrow">¶</a></p>
 <p id="section-3.2-5">A JWS signed with a Key Set key MUST include the <code>kid</code> header parameter.<a href="#section-3.2-5" class="pilcrow">¶</a></p>
-<p id="section-3.2-6">Example Key Set with an RSA key, a GREASE entry (<a href="#grease" class="auto internal xref">Section 3.5</a>), and an ML-DSA key <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>. Key values are truncated.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
+<p id="section-3.2-6">Example Key Set with two ML-DSA keys <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span> and a GREASE entry (<a href="#grease" class="auto internal xref">Section 3.5</a>). Key values are truncated.<a href="#section-3.2-6" class="pilcrow">¶</a></p>
 <div class="lang-json sourcecode" id="section-3.2-7">
 <pre>{
   "keys": [
     {
-      "kty": "RSA",
-      "kid": "2026-10-rsa",
-      "alg": "RS256",
-      "n": "0vx7agoebGcQSuu...",
-      "e": "AQAB"
+      "kty": "AKP",
+      "kid": "2026-12-mldsa87",
+      "alg": "ML-DSA-87",
+      "use": "sig",
+      "pub": "Vt8pZc1xR5o..."
     },
     {
       "kty": "urn:openid:params:oskan:grease:4c7e",
@@ -1646,6 +1713,7 @@ li > p:last-of-type:only-child {
       "kty": "AKP",
       "kid": "2026-12-mldsa65",
       "alg": "ML-DSA-65",
+      "use": "sig",
       "pub": "kN3mQ0y2Jw8..."
     }
   ]
@@ -1660,7 +1728,8 @@ li > p:last-of-type:only-child {
 <a href="#section-3.3" class="section-number selfRef">3.3. </a><a href="#name-relationship-to-jwks_uri" class="section-name selfRef">Relationship to jwks_uri</a>
         </h3>
 <p id="section-3.3-1">An OP that serves Legacy Clients continues to publish <code>jwks_uri</code>. It SHOULD NOT add to the Legacy Key Set a key whose <code>kty</code>, <code>crv</code>, or <code>alg</code> differs from those it published there before adopting this specification.<a href="#section-3.3-1" class="pilcrow">¶</a></p>
-<p id="section-3.3-2">An OP MUST NOT sign an ID Token with a key that is only in the Key Set unless the Client has signaled support under <a href="#signing-algorithm-selection" class="auto internal xref">Section 5</a>.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+<p id="section-3.3-2">For an OSKAN OP, <code>id_token_signing_alg_values_supported</code> describes the ID Tokens it signs with Legacy Key Set keys. The OP SHOULD NOT add to it an algorithm that it uses only with Key Set keys.<a href="#section-3.3-2" class="pilcrow">¶</a></p>
+<p id="section-3.3-3">An OP MUST NOT sign an ID Token with a key that is only in the Key Set except where <a href="#order-of-precedence" class="auto internal xref">Section 6.4</a> selects the Key Set.<a href="#section-3.3-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="verifier-processing-rules">
@@ -1670,15 +1739,17 @@ li > p:last-of-type:only-child {
         </h3>
 <p id="section-3.4-1">A Verifier MUST apply these rules to a Key Set:<a href="#section-3.4-1" class="pilcrow">¶</a></p>
 <ol start="1" type="1" class="compact type-1" id="section-3.4-2">
-<li id="section-3.4-2.1">Ignore any key that has an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>, or that lacks a member required by this specification or its key type. Do not reject the Key Set because of such a key.<a href="#section-3.4-2.1" class="pilcrow">¶</a>
+<li id="section-3.4-2.1">Ignore any key that has an unrecognized <code>kty</code>, <code>crv</code>, or <code>alg</code>, that has a <code>use</code> other than <code>sig</code>, that has <code>key_ops</code>, or that lacks a member required by this specification or its key type. Do not reject the Key Set because of such a key.<a href="#section-3.4-2.1" class="pilcrow">¶</a>
 </li>
           <li id="section-3.4-2.2">Ignore unrecognized members of a key.<a href="#section-3.4-2.2" class="pilcrow">¶</a>
 </li>
-          <li id="section-3.4-2.3">To verify a JWS, select the key whose <code>kid</code> equals the JWS <code>kid</code> header parameter. If the JWS has no <code>kid</code>, or no key matches, verification fails.<a href="#section-3.4-2.3" class="pilcrow">¶</a>
+          <li id="section-3.4-2.3">Construct the public key only from the members its key type defines. Do not use <code>x5c</code>, <code>x5t</code>, <code>x5t#S256</code>, or <code>x5u</code>.<a href="#section-3.4-2.3" class="pilcrow">¶</a>
 </li>
-          <li id="section-3.4-2.4">Confirm that the selected key's <code>alg</code> equals the JWS <code>alg</code> header parameter. If not, verification fails.<a href="#section-3.4-2.4" class="pilcrow">¶</a>
+          <li id="section-3.4-2.4">To verify a JWS, select the key whose <code>kid</code> equals the JWS <code>kid</code> header parameter. If the JWS has no <code>kid</code>, or no key matches, verification fails.<a href="#section-3.4-2.4" class="pilcrow">¶</a>
 </li>
-          <li id="section-3.4-2.5">Treat the Key Set as invalid if two recognized keys have the same <code>kid</code>.<a href="#section-3.4-2.5" class="pilcrow">¶</a>
+          <li id="section-3.4-2.5">Confirm that the selected key's <code>alg</code> equals the JWS <code>alg</code> header parameter. If not, verification fails.<a href="#section-3.4-2.5" class="pilcrow">¶</a>
+</li>
+          <li id="section-3.4-2.6">Treat the Key Set as invalid if two recognized keys have the same <code>kid</code>.<a href="#section-3.4-2.6" class="pilcrow">¶</a>
 </li>
         </ol>
 </section>
@@ -1689,7 +1760,7 @@ li > p:last-of-type:only-child {
 <a href="#section-3.5" class="section-number selfRef">3.5. </a><a href="#name-grease" class="section-name selfRef">GREASE</a>
         </h3>
 <p id="section-3.5-1">GREASE entries exercise the rules in <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, so that Verifiers that fail on unknown keys are found before a new algorithm is deployed. The approach follows <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span>.<a href="#section-3.5-1" class="pilcrow">¶</a></p>
-<p id="section-3.5-2">A GREASE entry is a member of the <code>keys</code> array that no Verifier can use. A Signer SHOULD include at least one and, across its entries, SHOULD cover each of these cases:<a href="#section-3.5-2" class="pilcrow">¶</a></p>
+<p id="section-3.5-2">A GREASE entry is a member of the <code>keys</code> array that <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> requires every Verifier to ignore. A Signer SHOULD include at least one and, across its entries, SHOULD cover each of these cases:<a href="#section-3.5-2" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="section-3.5-3.1">An unregistered <code>kty</code>.<a href="#section-3.5-3.1" class="pilcrow">¶</a>
 </li>
@@ -1697,10 +1768,17 @@ li > p:last-of-type:only-child {
 </li>
           <li class="compact" id="section-3.5-3.3">A registered <code>kty</code> with an unregistered <code>crv</code>.<a href="#section-3.5-3.3" class="pilcrow">¶</a>
 </li>
+          <li class="compact" id="section-3.5-3.4">A registered <code>kty</code> with a <code>use</code> value other than <code>sig</code>.<a href="#section-3.5-3.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.5-3.5">A registered <code>kty</code> with no <code>alg</code>.<a href="#section-3.5-3.5" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-3.5-3.6">A registered <code>kty</code> with <code>key_ops</code> and no <code>use</code>.<a href="#section-3.5-3.6" class="pilcrow">¶</a>
+</li>
         </ul>
-<p id="section-3.5-4">GREASE values MUST be Collision-Resistant Names, as Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit. This specification reserves the URN prefix <code>urn:openid:params:oskan:grease:</code> for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
-<p id="section-3.5-5">A GREASE entry MUST have a <code>kid</code> that is unique within the Key Set. Its other members are random values and MUST NOT be key material in use anywhere. A Signer SHOULD vary the position of GREASE entries in the <code>keys</code> array and MUST NOT issue a JWS that references one.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
-<p id="section-3.5-6">Verifiers have no GREASE-specific rule. They follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>.<a href="#section-3.5-6" class="pilcrow">¶</a></p>
+<p id="section-3.5-4">A GREASE entry is not a signing key. Of the requirements on signing keys in <a href="#key-set-document" class="auto internal xref">Section 3.2</a>, only the unique <code>kid</code> applies to it.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
+<p id="section-3.5-5">The unregistered <code>kty</code>, <code>alg</code>, and <code>crv</code> values and the <code>use</code> value other than <code>sig</code> in these cases MUST be Collision-Resistant Names, as Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit. This specification reserves the URN prefix <code>urn:openid:params:oskan:grease:</code> for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
+<p id="section-3.5-6">A GREASE entry MUST have a <code>kid</code> that is unique within the Key Set, and MUST NOT contain key material in use anywhere. If its members form a public key that a Verifier could use, such as an RSA key with no <code>alg</code>, the key MUST come from a key pair generated for the entry, and the Signer MUST destroy the private key. Other members are random values. A Signer SHOULD vary the position of GREASE entries in the <code>keys</code> array and MUST NOT issue a JWS that references one.<a href="#section-3.5-6" class="pilcrow">¶</a></p>
+<p id="section-3.5-7">Verifiers have no GREASE-specific rule. They follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>.<a href="#section-3.5-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="retrieval-and-rotation">
@@ -1709,7 +1787,7 @@ li > p:last-of-type:only-child {
 <a href="#section-3.6" class="section-number selfRef">3.6. </a><a href="#name-retrieval-and-rotation" class="section-name selfRef">Retrieval and Rotation</a>
         </h3>
 <p id="section-3.6-1">A Verifier SHOULD honor the HTTP caching headers on the Key Set response. When a JWS names a <code>kid</code> that is not in the Verifier's cached copy, the Verifier SHOULD retrieve the Key Set again before failing, and SHOULD limit how often it does so.<a href="#section-3.6-1" class="pilcrow">¶</a></p>
-<p id="section-3.6-2">A Signer that retires a key SHOULD keep it in the Key Set until every JWS signed with it has expired. A Signer changes its GREASE entries only when it publishes a new version of the Key Set.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
+<p id="section-3.6-2">A Signer that retires a key SHOULD keep it in the Key Set until every JWS signed with it has expired. If the key or its algorithm is compromised, the Signer MUST remove it immediately. A Signer changes its GREASE entries only when it publishes a new version of the Key Set.<a href="#section-3.6-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -1719,67 +1797,101 @@ li > p:last-of-type:only-child {
       <h2 id="name-signing-algorithm-preferenc">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-signing-algorithm-preferenc" class="section-name selfRef">Signing Algorithm Preference</a>
       </h2>
-<p id="section-4-1">When OP metadata contains <code>keys_uri</code>, the Supported Algorithm List is in descending order of the OP's preference. Otherwise it has no defined order, as in OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span>.<a href="#section-4-1" class="pilcrow">¶</a></p>
-<p id="section-4-2">An OSKAN OP:<a href="#section-4-2" class="pilcrow">¶</a></p>
+<p id="section-4-1">This specification defines the following OP metadata parameter.<a href="#section-4-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4-3.1">MUST order the Supported Algorithm List most preferred first.<a href="#section-4-3.1" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-4-3.2">MUST have at least one Key Set key for each listed algorithm other than a GREASE value.<a href="#section-4-3.2" class="pilcrow">¶</a>
-</li>
-        <li class="compact" id="section-4-3.3">MAY list GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>).<a href="#section-4-3.3" class="pilcrow">¶</a>
+<li class="compact" id="section-4-2.1">
+          <strong>id_token_signing_alg_values_sorted:</strong> REQUIRED when the metadata contains <code>keys_uri</code>. JSON array of the JWS <code>alg</code> values the OP can sign ID Tokens with using Key Set keys, in descending order of the OP's preference.<a href="#section-4-2.1" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-4-4">An OSKAN Client:<a href="#section-4-4" class="pilcrow">¶</a></p>
+<p id="section-4-3">An OSKAN OP:<a href="#section-4-3" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-4-5.1">Selects the first algorithm in the Supported Algorithm List that it supports. A Client supports an algorithm when it implements it and its policy permits it.<a href="#section-4-5.1" class="pilcrow">¶</a>
+<li class="compact" id="section-4-4.1">MUST have at least one Key Set key for each listed algorithm other than a GREASE value.<a href="#section-4-4.1" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-4-5.2">MUST skip any value it does not recognize.<a href="#section-4-5.2" class="pilcrow">¶</a>
+        <li class="compact" id="section-4-4.2">MUST NOT list RS256 or <code>none</code>.<a href="#section-4-4.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-4.3">MAY list GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>).<a href="#section-4-4.3" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-4-6">A party that stores, forwards, or transforms OP metadata containing <code>keys_uri</code> MUST preserve the order of the Supported Algorithm List.<a href="#section-4-6" class="pilcrow">¶</a></p>
-<p id="section-4-7">OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> still requires the Supported Algorithm List to include RS256. Position expresses preference only, so an OP that prefers another algorithm lists RS256 after it.<a href="#section-4-7" class="pilcrow">¶</a></p>
+<p id="section-4-5">An OSKAN Client:<a href="#section-4-5" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-4-6.1">Selects the first algorithm in the Sorted Algorithm List that it supports. A Client supports an algorithm when it implements it and its security policy permits it.<a href="#section-4-6.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-6.2">MUST skip RS256, <code>none</code>, and any value it does not recognize.<a href="#section-4-6.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="section-4-6.3">Behaves as a Legacy Client toward the OP if it supports none of the listed algorithms.<a href="#section-4-6.3" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-4-7">A party that stores, forwards, or transforms OP metadata containing <code>keys_uri</code> MUST preserve the order of the Sorted Algorithm List.<a href="#section-4-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="algorithm-requirements">
+<section id="section-5">
+      <h2 id="name-algorithm-requirements">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-algorithm-requirements" class="section-name selfRef">Algorithm Requirements</a>
+      </h2>
+<p id="section-5-1">An OSKAN Client MUST implement signature verification for each of the following algorithms, and accept ID Tokens signed with it, unless the security policy the Client operates under prohibits that algorithm:<a href="#section-5-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-5-2.1">
+          <code>ML-DSA-44</code>, <code>ML-DSA-65</code>, and <code>ML-DSA-87</code> <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>.<a href="#section-5-2.1" class="pilcrow">¶</a>
+</li>
+      </ul>
+<p id="section-5-3">A security policy can be the Client's own, or come from a regulation or a profile. It prohibits an algorithm for a security reason. That the Client's software does not implement an algorithm is not such a policy.<a href="#section-5-3" class="pilcrow">¶</a></p>
+<p id="section-5-4">An OSKAN OP MUST list at least one of these algorithms in its Sorted Algorithm List, unless the security policy it operates under prohibits all of them. An OP and a Client MAY support other algorithms.<a href="#section-5-4" class="pilcrow">¶</a></p>
+<p id="section-5-5">RS256 is not used with the Key Set. An OSKAN OP MUST NOT publish in the Key Set a key it signs RS256 with, under any <code>alg</code> value. An OSKAN Client MUST NOT accept an RS256 ID Token that it verifies with the Key Set.<a href="#section-5-5" class="pilcrow">¶</a></p>
+<p id="section-5-6"><a href="#rationale-mti" class="auto internal xref">Section 8.12</a> and <a href="#rationale-no-rs256" class="auto internal xref">Section 8.13</a> give the reasons.<a href="#section-5-6" class="pilcrow">¶</a></p>
+<p id="section-5-7"><strong>Editor's Note:</strong> FN-DSA and SLH-DSA will be added to this list once their algorithm identifiers are registered for JOSE. The registrations are in progress in draft-ietf-cose-falcon, which depends on the publication of FIPS 206, and in draft-ietf-cose-sphincs-plus. Adding either one also needs an entry in <a href="#token-hash-claims" class="auto internal xref">Section 5.1</a>.<a href="#section-5-7" class="pilcrow">¶</a></p>
+<div id="token-hash-claims">
+<section id="section-5.1">
+        <h3 id="name-token-hash-claims">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-token-hash-claims" class="section-name selfRef">Token Hash Claims</a>
+        </h3>
+<p id="section-5.1-1">OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> computes <code>at_hash</code> and <code>c_hash</code> with the hash algorithm of the ID Token's <code>alg</code>. The ML-DSA identifiers do not name one.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-5.1-2">When an ID Token is signed with <code>ML-DSA-44</code>, <code>ML-DSA-65</code>, or <code>ML-DSA-87</code>, an OSKAN OP that includes <code>at_hash</code> or <code>c_hash</code>, and an OSKAN Client that validates either Claim, MUST use SHAKE256 <span>[<a href="#FIPS202" class="cite xref">FIPS202</a>]</span> with 64 bytes of output as the hash algorithm. The Claim value is the base64url encoding, without padding, of the left-most 32 bytes of that output.<a href="#section-5.1-2" class="pilcrow">¶</a></p>
+<p id="section-5.1-3">This is the computation in the OpenID Connect Token Hash Algorithm Implementer's Guide <span>[<a href="#OpenID.TokenHash" class="cite xref">OpenID.TokenHash</a>]</span>, which has example values and covers other algorithms. It is stated here because the guide is maintained on an ongoing basis and is not intended to become a Final Specification.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
+</section>
+</div>
 </section>
 </div>
 <div id="signing-algorithm-selection">
-<section id="section-5">
+<section id="section-6">
       <h2 id="name-signing-algorithm-selection">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-signing-algorithm-selection" class="section-name selfRef">Signing Algorithm Selection</a>
+<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-signing-algorithm-selection" class="section-name selfRef">Signing Algorithm Selection</a>
       </h2>
-<p id="section-5-1">An OSKAN OP selects the signing algorithm for each ID Token from signals in the request, falling back to the Client's registered configuration. The signals are a Token Request parameter, which every OSKAN OP supports, and a redirect URI binding, which is optional.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<p id="section-6-1">An OSKAN OP selects the signing algorithm for each ID Token from signals in the request. With no signal, it signs as it does for a Legacy Client. The signals are a Token Request parameter, which every OSKAN OP supports, and a redirect URI binding, which is optional.<a href="#section-6-1" class="pilcrow">¶</a></p>
 <div id="token-request-parameter">
-<section id="section-5.1">
+<section id="section-6.1">
         <h3 id="name-token-request-parameter">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-token-request-parameter" class="section-name selfRef">Token Request Parameter</a>
+<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-token-request-parameter" class="section-name selfRef">Token Request Parameter</a>
         </h3>
-<p id="section-5.1-1">This specification defines the following Token Request parameter.<a href="#section-5.1-1" class="pilcrow">¶</a></p>
+<p id="section-6.1-1">This specification defines the following Token Request parameter.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.1-2.1">
-            <strong>id_token_signing_alg:</strong> OPTIONAL. The JWS <code>alg</code> value the Client requests for the signature on the ID Token in the Token Response.<a href="#section-5.1-2.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.1-2.1">
+            <strong>id_token_signing_alg:</strong> OPTIONAL. The JWS <code>alg</code> value the Client requests for the signature on the ID Token in the Token Response.<a href="#section-6.1-2.1" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-5.1-3">The parameter applies to any Token Request whose response contains an ID Token, including the <code>authorization_code</code> and <code>refresh_token</code> grant types.<a href="#section-5.1-3" class="pilcrow">¶</a></p>
-<p id="section-5.1-4">An OSKAN Client:<a href="#section-5.1-4" class="pilcrow">¶</a></p>
+<p id="section-6.1-3">The parameter applies to any Token Request whose response contains an ID Token, including the <code>authorization_code</code> and <code>refresh_token</code> grant types.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
+<p id="section-6.1-4">An OSKAN Client:<a href="#section-6.1-4" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.1-5.1">SHOULD send the parameter in every Token Request to an OSKAN OP.<a href="#section-5.1-5.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.1-5.1">SHOULD send the parameter in every Token Request to an OSKAN OP.<a href="#section-6.1-5.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.1-5.2">MUST use a value from the OP's Supported Algorithm List, selected as in <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>.<a href="#section-5.1-5.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.1-5.2">MUST use a value from the OP's Sorted Algorithm List, selected as in <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>.<a href="#section-6.1-5.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.1-5.3">MUST NOT send the parameter to a Legacy OP.<a href="#section-5.1-5.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.1-5.3">MUST NOT send the parameter to a Legacy OP.<a href="#section-6.1-5.3" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-5.1-6">An OSKAN OP:<a href="#section-5.1-6" class="pilcrow">¶</a></p>
+<p id="section-6.1-6">An OSKAN OP:<a href="#section-6.1-6" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.1-7.1">MUST support the parameter.<a href="#section-5.1-7.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.1-7.1">MUST support the parameter.<a href="#section-6.1-7.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.1-7.2">MUST sign the ID Token with the requested algorithm, using a Key Set key, if the value is in its Supported Algorithm List and its policy permits it for the Client.<a href="#section-5.1-7.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.1-7.2">MUST sign the ID Token with the requested algorithm, using a Key Set key, if the value is in its Sorted Algorithm List and is not a GREASE value.<a href="#section-6.1-7.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.1-7.3">Otherwise MUST ignore the parameter and select the algorithm as if it were absent. It MUST NOT return an error for this reason.<a href="#section-5.1-7.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.1-7.3">Otherwise MUST return the error in <a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a>, and MUST NOT sign with another algorithm.<a href="#section-6.1-7.3" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.1-7.4">MUST reject a request that contains the parameter more than once with the <code>invalid_request</code> error (Section 3.2 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>).<a href="#section-5.1-7.4" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.1-7.4">MUST reject a request that contains the parameter more than once with the <code>invalid_request</code> error (Section 3.2 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>).<a href="#section-6.1-7.4" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-5.1-8">Non-normative example of a Token Request:<a href="#section-5.1-8" class="pilcrow">¶</a></p>
-<div class="lang-text sourcecode" id="section-5.1-9">
+<p id="section-6.1-8">Non-normative example of a Token Request:<a href="#section-6.1-8" class="pilcrow">¶</a></p>
+<div class="lang-text sourcecode" id="section-6.1-9">
 <pre>POST /token HTTP/1.1
 Host: op.example
 Content-Type: application/x-www-form-urlencoded
@@ -1789,149 +1901,245 @@ grant_type=authorization_code
 &amp;code=SplxlOBeZQQYbYS6WxSbIA
 &amp;redirect_uri=https%3A%2F%2Fclient.example%2Fcb
 &amp;id_token_signing_alg=ML-DSA-65
-</pre><a href="#section-5.1-9" class="pilcrow">¶</a>
+</pre><a href="#section-6.1-9" class="pilcrow">¶</a>
+</div>
+</section>
+</div>
+<div id="unsupported-algorithm">
+<section id="section-6.2">
+        <h3 id="name-unsupported-algorithm-error">
+<a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-unsupported-algorithm-error" class="section-name selfRef">Unsupported Algorithm Error</a>
+        </h3>
+<p id="section-6.2-1">This specification defines the following error code for the Token Error Response (Section 5.2 of <span>[<a href="#RFC6749" class="cite xref">RFC6749</a>]</span>).<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.2-2.1">
+            <strong>unsupported_id_token_signing_alg:</strong> The OP does not support the requested <code>id_token_signing_alg</code> value.<a href="#section-6.2-2.1" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-6.2-3">An OP that returns this error MUST NOT treat the authorization code or refresh token in the request as used, so that the Client can retry with it.<a href="#section-6.2-3" class="pilcrow">¶</a></p>
+<p id="section-6.2-4">An OSKAN Client that receives this error:<a href="#section-6.2-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.2-5.1">MUST retrieve the OP metadata again, without using a cached copy.<a href="#section-6.2-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.2-5.2">MUST repeat the Token Request with the algorithm it selects from the new metadata as in <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>, or without the parameter if it now behaves as a Legacy Client toward the OP.<a href="#section-6.2-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.2-5.3">MUST NOT repeat the Token Request if it selects the same algorithm again, and MUST NOT repeat it more than once.<a href="#section-6.2-5.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-6.2-6">Non-normative example of the error response:<a href="#section-6.2-6" class="pilcrow">¶</a></p>
+<div class="lang-text sourcecode" id="section-6.2-7">
+<pre>HTTP/1.1 400 Bad Request
+Content-Type: application/json
+Cache-Control: no-store
+
+{
+  "error": "unsupported_id_token_signing_alg"
+}
+</pre><a href="#section-6.2-7" class="pilcrow">¶</a>
 </div>
 </section>
 </div>
 <div id="redirect-uri-binding">
-<section id="section-5.2">
+<section id="section-6.3">
         <h3 id="name-redirect-uri-binding">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-redirect-uri-binding" class="section-name selfRef">Redirect URI Binding</a>
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-redirect-uri-binding" class="section-name selfRef">Redirect URI Binding</a>
         </h3>
-<p id="section-5.2-1">An OSKAN OP MAY bind a signing algorithm to a registered redirect URI. The binding is configuration at the OP. How it is established is out of scope.<a href="#section-5.2-1" class="pilcrow">¶</a></p>
-<p id="section-5.2-2">The binding is the only signal for an ID Token returned from the Authorization Endpoint, as in the Implicit Flow and the Hybrid Flow. When the request's <code>redirect_uri</code> has a bound algorithm, the OP MUST use it for:<a href="#section-5.2-2" class="pilcrow">¶</a></p>
+<p id="section-6.3-1">An OSKAN OP MAY bind a signing algorithm from its Sorted Algorithm List to a registered redirect URI. The binding is configuration at the OP. How it is established is out of scope.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<p id="section-6.3-2">The binding is the only signal for an ID Token returned from the Authorization Endpoint, as in the Implicit Flow and the Hybrid Flow. When the request's <code>redirect_uri</code> has a bound algorithm, the OP MUST use it, with a Key Set key, for:<a href="#section-6.3-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.2-3.1">An ID Token returned from the Authorization Endpoint.<a href="#section-5.2-3.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.3-3.1">An ID Token returned from the Authorization Endpoint.<a href="#section-6.3-3.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.2-3.2">An ID Token returned from the Token Endpoint, unless <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> selects another algorithm.<a href="#section-5.2-3.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.3-3.2">An ID Token returned from the Token Endpoint, unless <a href="#token-request-parameter" class="auto internal xref">Section 6.1</a> selects another algorithm.<a href="#section-6.3-3.2" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-5.2-4">A Client deployment moves to a new algorithm by registering an additional redirect URI bound to it and using that redirect URI from upgraded instances. Other instances keep the existing redirect URI.<a href="#section-5.2-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-4">If the OP has since removed the bound algorithm from its Sorted Algorithm List, it MUST use the first algorithm in that list.<a href="#section-6.3-4" class="pilcrow">¶</a></p>
+<p id="section-6.3-5">A Client deployment moves to a new algorithm by registering an additional redirect URI bound to it and using that redirect URI from upgraded instances. Other instances keep the existing redirect URI.<a href="#section-6.3-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="order-of-precedence">
-<section id="section-5.3">
+<section id="section-6.4">
         <h3 id="name-order-of-precedence">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-order-of-precedence" class="section-name selfRef">Order of Precedence</a>
+<a href="#section-6.4" class="section-number selfRef">6.4. </a><a href="#name-order-of-precedence" class="section-name selfRef">Order of Precedence</a>
         </h3>
-<p id="section-5.3-1">An OSKAN OP selects the signing algorithm from the first of the following that applies:<a href="#section-5.3-1" class="pilcrow">¶</a></p>
-<ol start="1" type="1" class="compact type-1" id="section-5.3-2">
-<li id="section-5.3-2.1">The <code>id_token_signing_alg</code> parameter, when honored under <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a>.<a href="#section-5.3-2.1" class="pilcrow">¶</a>
-</li>
-          <li id="section-5.3-2.2">The algorithm bound to the request's redirect URI (<a href="#redirect-uri-binding" class="auto internal xref">Section 5.2</a>).<a href="#section-5.3-2.2" class="pilcrow">¶</a>
-</li>
-          <li id="section-5.3-2.3">The Client's registered <code>id_token_signed_response_alg</code>.<a href="#section-5.3-2.3" class="pilcrow">¶</a>
-</li>
-          <li id="section-5.3-2.4">The OP's default.<a href="#section-5.3-2.4" class="pilcrow">¶</a>
-</li>
-        </ol>
-<p id="section-5.3-3">Item 1 applies only to an ID Token returned from the Token Endpoint.<a href="#section-5.3-3" class="pilcrow">¶</a></p>
-<p id="section-5.3-4">OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as the algorithm required for signing the Client's ID Tokens. For an OSKAN OP, it is the Client's default, overridden as described here.<a href="#section-5.3-4" class="pilcrow">¶</a></p>
-<p id="section-5.3-5">When the OP's default applies, the OP MUST sign with a key that is in the Legacy Key Set, so that Legacy Clients are unaffected.<a href="#section-5.3-5" class="pilcrow">¶</a></p>
+<p id="section-6.4-1">An OSKAN OP selects the signing algorithm and key set from the first of the following that applies:<a href="#section-6.4-1" class="pilcrow">¶</a></p>
+<table class="center" id="table-1">
+          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<thead>
+            <tr>
+              <th class="text-left" rowspan="1" colspan="1">Signal</th>
+              <th class="text-left" rowspan="1" colspan="1">Algorithm</th>
+              <th class="text-left" rowspan="1" colspan="1">Key</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The <code>id_token_signing_alg</code> parameter, for an ID Token returned from the Token Endpoint</td>
+              <td class="text-left" rowspan="1" colspan="1">As <a href="#token-request-parameter" class="auto internal xref">Section 6.1</a> states</td>
+              <td class="text-left" rowspan="1" colspan="1">Key Set</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The request's redirect URI has a bound algorithm</td>
+              <td class="text-left" rowspan="1" colspan="1">As <a href="#redirect-uri-binding" class="auto internal xref">Section 6.3</a> states</td>
+              <td class="text-left" rowspan="1" colspan="1">Key Set</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">The Client registered an <code>id_token_signed_response_alg</code>
+</td>
+              <td class="text-left" rowspan="1" colspan="1">The registered value</td>
+              <td class="text-left" rowspan="1" colspan="1">Legacy Key Set</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">None, and all the OP's Clients are OSKAN Clients</td>
+              <td class="text-left" rowspan="1" colspan="1">The first algorithm in the Sorted Algorithm List</td>
+              <td class="text-left" rowspan="1" colspan="1">Key Set</td>
+            </tr>
+            <tr>
+              <td class="text-left" rowspan="1" colspan="1">None, otherwise</td>
+              <td class="text-left" rowspan="1" colspan="1">The OP's default</td>
+              <td class="text-left" rowspan="1" colspan="1">Legacy Key Set</td>
+            </tr>
+          </tbody>
+        </table>
+<p id="section-6.4-3">The first algorithm in the Sorted Algorithm List means the first that is not a GREASE value.<a href="#section-6.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.4-4">The third and fifth rows are the OP's behavior without this specification, so Legacy Clients are unaffected. An OP MUST NOT use the fourth row until it has determined that it has no Legacy Clients that depend on its default. How it determines this is out of scope.<a href="#section-6.4-4" class="pilcrow">¶</a></p>
+<p id="section-6.4-5">A Client that registered no <code>id_token_signed_response_alg</code> has given no signal, although OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> gives that parameter a default of RS256. A Client that needs an algorithm other than the first in the Sorted Algorithm List uses one of the first three signals.<a href="#section-6.4-5" class="pilcrow">¶</a></p>
+<p id="section-6.4-6">OpenID Connect Dynamic Client Registration 1.0 <span>[<a href="#OpenID.Registration" class="cite xref">OpenID.Registration</a>]</span> defines <code>id_token_signed_response_alg</code> as the algorithm required for signing the Client's ID Tokens. For an OSKAN OP, the first two signals override it.<a href="#section-6.4-6" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="client-validation">
-<section id="section-5.4">
+<section id="section-6.5">
         <h3 id="name-client-validation">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-client-validation" class="section-name selfRef">Client Validation</a>
+<a href="#section-6.5" class="section-number selfRef">6.5. </a><a href="#name-client-validation" class="section-name selfRef">Client Validation</a>
         </h3>
-<p id="section-5.4-1">In addition to the ID Token validation rules in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>, an OSKAN Client:<a href="#section-5.4-1" class="pilcrow">¶</a></p>
+<p id="section-6.5-1">An OSKAN Client determines which key set verifies an ID Token as follows:<a href="#section-6.5-1" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-5.4-2.1">MUST use a Key Set key and follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> when it verifies the signature.<a href="#section-5.4-2.1" class="pilcrow">¶</a>
+<li class="compact" id="section-6.5-2.1">For an ID Token returned from the Token Endpoint when the Client sent <code>id_token_signing_alg</code>, and for any ID Token returned for a redirect URI that has a bound algorithm, the Client MUST use the Key Set.<a href="#section-6.5-2.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-5.4-2.2">MUST reject an ID Token whose <code>alg</code> it does not support.<a href="#section-5.4-2.2" class="pilcrow">¶</a>
-</li>
-          <li class="compact" id="section-5.4-2.3">MUST NOT reject an ID Token only because its <code>alg</code> differs from the one requested. <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> lets the OP fall back.<a href="#section-5.4-2.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-6.5-2.2">For any other ID Token, the Client MUST use the Key Set if it has a key whose <code>kid</code> and <code>alg</code> equal those in the ID Token's header, and otherwise MUST use the Legacy Key Set, as a Legacy Client would.<a href="#section-6.5-2.2" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-5.4-3">Section 3.1.3.7 of OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> lets a Client that receives an ID Token directly from the Token Endpoint rely on TLS server validation in place of the signature check. This specification does not change that.<a href="#section-5.4-3" class="pilcrow">¶</a></p>
+<p id="section-6.5-3">The Client MUST NOT try the other key set when verification fails.<a href="#section-6.5-3" class="pilcrow">¶</a></p>
+<p id="section-6.5-4">In addition to the ID Token validation rules in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>, when an OSKAN Client uses the Key Set, it:<a href="#section-6.5-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-6.5-5.1">MUST follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> when it verifies the signature.<a href="#section-6.5-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.5-5.2">MUST reject an ID Token whose <code>alg</code> it does not support.<a href="#section-6.5-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-6.5-5.3">MUST reject an ID Token returned from the Token Endpoint whose <code>alg</code> is not the one it requested, if it sent <code>id_token_signing_alg</code>.<a href="#section-6.5-5.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-6.5-6">An OP can withdraw the Key Set by removing <code>keys_uri</code> from its metadata. It SHOULD then return the error in <a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a> to a Token Request that contains <code>id_token_signing_alg</code>, so that Clients with stale metadata retrieve it again. When the Key Set cannot be retrieved, or still has no key with the ID Token's <code>kid</code> after the Client retrieves it again, the Client SHOULD retrieve the OP metadata again before failing, and SHOULD limit how often it does so. If the metadata no longer contains <code>keys_uri</code>, the OP is a Legacy OP, and the Client MUST discard the Key Set and verify the ID Token as a Legacy Client would.<a href="#section-6.5-6" class="pilcrow">¶</a></p>
+<p id="section-6.5-7">Section 3.1.3.7 of OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> lets a Client that receives an ID Token directly from the Token Endpoint rely on TLS server validation in place of the signature check. This specification does not change that.<a href="#section-6.5-7" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="use-by-other-protocols">
-<section id="section-6">
+<section id="section-7">
       <h2 id="name-use-by-other-protocols">
-<a href="#section-6" class="section-number selfRef">6. </a><a href="#name-use-by-other-protocols" class="section-name selfRef">Use by Other Protocols</a>
+<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-use-by-other-protocols" class="section-name selfRef">Use by Other Protocols</a>
       </h2>
-<p id="section-6-1">A specification whose protocol roles publish signing keys can reference the Key Set in <a href="#key-set" class="auto internal xref">Section 3</a> instead of defining <code>jwks_uri</code> again. AAuth <span>[<a href="#AAuth" class="cite xref">AAuth</a>]</span> is the first intended user.<a href="#section-6-1" class="pilcrow">¶</a></p>
-<p id="section-6-2">A referencing specification:<a href="#section-6-2" class="pilcrow">¶</a></p>
+<p id="section-7-1">A specification whose protocol roles publish signing keys can reference the Key Set in <a href="#key-set" class="auto internal xref">Section 3</a> instead of defining <code>jwks_uri</code> again. AAuth <span>[<a href="#AAuth" class="cite xref">AAuth</a>]</span> is the first intended user.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-7-2">A referencing specification:<a href="#section-7-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-6-3.1">Defines <code>keys_uri</code> in its own metadata documents, applying <a href="#keys-uri" class="auto internal xref">Section 3.1</a> to each role that is a Signer.<a href="#section-6-3.1" class="pilcrow">¶</a>
+<li class="compact" id="section-7-3.1">Defines <code>keys_uri</code> in its own metadata documents, applying <a href="#keys-uri" class="auto internal xref">Section 3.1</a> to each role that is a Signer.<a href="#section-7-3.1" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-6-3.2">Applies <a href="#key-set-document" class="auto internal xref">Section 3.2</a>, <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, <a href="#grease" class="auto internal xref">Section 3.5</a>, and <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> unchanged.<a href="#section-6-3.2" class="pilcrow">¶</a>
+        <li class="compact" id="section-7-3.2">Applies <a href="#key-set-document" class="auto internal xref">Section 3.2</a>, <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, <a href="#grease" class="auto internal xref">Section 3.5</a>, and <a href="#retrieval-and-rotation" class="auto internal xref">Section 3.6</a> unchanged.<a href="#section-7-3.2" class="pilcrow">¶</a>
 </li>
-        <li class="compact" id="section-6-3.3">States its mandatory-to-implement algorithms and how its parties agree on the algorithm for each signature. This specification defines neither for other protocols.<a href="#section-6-3.3" class="pilcrow">¶</a>
+        <li class="compact" id="section-7-3.3">States its mandatory-to-implement algorithms and how its parties agree on the algorithm for each signature. This specification defines neither for other protocols.<a href="#section-7-3.3" class="pilcrow">¶</a>
 </li>
       </ul>
-<p id="section-6-4">A protocol with no deployed base has no Legacy Key Set. Its Signers publish <code>keys_uri</code> only, and <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> does not apply.<a href="#section-6-4" class="pilcrow">¶</a></p>
-<p id="section-6-5"><a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> and <a href="#signing-algorithm-selection" class="auto internal xref">Section 5</a> are specific to OpenID Connect ID Tokens. A referencing specification that wants ordered preference for its own algorithm list defines it in its own text and can cite <a href="#rationale-ordered-preference" class="auto internal xref">Section 7.4</a> for the rationale.<a href="#section-6-5" class="pilcrow">¶</a></p>
+<p id="section-7-4">A protocol with no deployed base has no Legacy Key Set. Its Signers publish <code>keys_uri</code> only, and <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> does not apply.<a href="#section-7-4" class="pilcrow">¶</a></p>
+<p id="section-7-5"><a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a>, <a href="#algorithm-requirements" class="auto internal xref">Section 5</a>, and <a href="#signing-algorithm-selection" class="auto internal xref">Section 6</a> are specific to OpenID Connect ID Tokens. A referencing specification that wants ordered preference for its own algorithm list defines it in its own text and can cite <a href="#rationale-ordered-preference" class="auto internal xref">Section 8.5</a> for the rationale.<a href="#section-7-5" class="pilcrow">¶</a></p>
 <div id="key-set-integrity-bindings">
-<section id="section-6.1">
+<section id="section-7.1">
         <h3 id="name-key-set-integrity-bindings">
-<a href="#section-6.1" class="section-number selfRef">6.1. </a><a href="#name-key-set-integrity-bindings" class="section-name selfRef">Key Set Integrity Bindings</a>
+<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-key-set-integrity-bindings" class="section-name selfRef">Key Set Integrity Bindings</a>
         </h3>
-<p id="section-6.1-1">A mechanism that binds a key document to an identity by signing its digest, such as OpenID Federation Well-Known Binding <span>[<a href="#OpenID.Federation.WKB" class="cite xref">OpenID.Federation.WKB</a>]</span>, covers a Key Set as it covers a JWK Set at <code>jwks_uri</code>. The Key Set is one document so that one digest covers every key. A Signer that publishes both a Legacy Key Set and a Key Set has two documents to bind.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<p id="section-7.1-1">A mechanism that binds a key document to an identity by signing its digest, such as OpenID Federation Well-Known Binding <span>[<a href="#OpenID.Federation.WKB" class="cite xref">OpenID.Federation.WKB</a>]</span>, covers a Key Set as it covers a JWK Set at <code>jwks_uri</code>. The Key Set is one document so that one digest covers every key. A Signer that publishes both a Legacy Key Set and a Key Set has two documents to bind.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="design-rationale">
-<section id="section-7">
+<section id="section-8">
       <h2 id="name-design-rationale">
-<a href="#section-7" class="section-number selfRef">7. </a><a href="#name-design-rationale" class="section-name selfRef">Design Rationale</a>
+<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-design-rationale" class="section-name selfRef">Design Rationale</a>
       </h2>
-<p id="section-7-1">This section is non-normative. It records why each mechanism has its shape and which alternatives were considered.<a href="#section-7-1" class="pilcrow">¶</a></p>
+<p id="section-8-1">This section is non-normative. It records why each mechanism has its shape and which alternatives were considered.<a href="#section-8-1" class="pilcrow">¶</a></p>
 <div id="rationale-new-parameter">
-<section id="section-7.1">
+<section id="section-8.1">
         <h3 id="name-a-new-parameter-instead-of-">
-<a href="#section-7.1" class="section-number selfRef">7.1. </a><a href="#name-a-new-parameter-instead-of-" class="section-name selfRef">A New Parameter Instead of New Rules for jwks_uri</a>
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-a-new-parameter-instead-of-" class="section-name selfRef">A New Parameter Instead of New Rules for jwks_uri</a>
         </h3>
-<p id="section-7.1-1">The failure is in deployed code that cannot be changed on the OP's schedule. Tightening the rules for <code>jwks_uri</code> would not help, because the parsers that reject unknown keys are the ones that will not be updated.<a href="#section-7.1-1" class="pilcrow">¶</a></p>
-<p id="section-7.1-2">A new parameter is invisible to those parsers. OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> permits additional metadata parameters, and a Legacy Client does not use <code>keys_uri</code>, so it never retrieves the Key Set. A new name also prompts implementers to use a parser that follows <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, where reusing <code>jwks_uri</code> would invite reuse of an existing parser.<a href="#section-7.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-1">The failure is in deployed code that cannot be changed on the OP's schedule. Tightening the rules for <code>jwks_uri</code> reaches only the deployments that update their parsers, and the OP cannot tell which of its Clients have.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">A new parameter is invisible to those parsers. OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> permits additional metadata parameters, and a Legacy Client does not use <code>keys_uri</code>, so it never retrieves the Key Set. A new name also prompts implementers to use a parser that follows <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>, where reusing <code>jwks_uri</code> would invite reuse of an existing parser.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3">A separate metadata flag that signals negotiation does not replace <code>keys_uri</code>. With new keys in <code>jwks_uri</code>, Legacy Clients still parse them; with new keys at a new location, the presence of that location is already the signal. GREASE entries (<a href="#grease" class="auto internal xref">Section 3.5</a>) also need a document that Legacy Clients do not retrieve, because some deployed parsers reject the whole JWK Set when one key in it is unrecognized, and would then fail to verify every ID Token.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-one-key-set">
-<section id="section-7.2">
+<section id="section-8.2">
         <h3 id="name-one-key-set-instead-of-one-">
-<a href="#section-7.2" class="section-number selfRef">7.2. </a><a href="#name-one-key-set-instead-of-one-" class="section-name selfRef">One Key Set Instead of One per Algorithm</a>
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-one-key-set-instead-of-one-" class="section-name selfRef">One Key Set Instead of One per Algorithm</a>
         </h3>
-<p id="section-7.2-1">An alternative is a key document per algorithm, located through a map from algorithm to URI. It has real advantages. A Verifier retrieves only keys it understands, so no parsing rule is needed. A key published for one algorithm cannot verify another. Each document is smaller.<a href="#section-7.2-1" class="pilcrow">¶</a></p>
-<p id="section-7.2-2">This specification uses one document for three reasons:<a href="#section-7.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.2-1">An alternative is a key document per algorithm, located through a map from algorithm to URI. It has real advantages. A Verifier retrieves only keys it understands, so no parsing rule is needed. A key published for one algorithm cannot verify another. Each document is smaller.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-2">This specification uses one document for three reasons:<a href="#section-8.2-2" class="pilcrow">¶</a></p>
 <ul class="compact">
-<li class="compact" id="section-7.2-3.1">
-            <strong>Integrity bindings.</strong> A mechanism that signs a digest of the key document covers one document with one digest. Per-algorithm documents each need a digest and a rotation overlap, and adding an algorithm changes the structure of the signed statement.<a href="#section-7.2-3.1" class="pilcrow">¶</a>
+<li class="compact" id="section-8.2-3.1">
+            <strong>Integrity bindings.</strong> A mechanism that signs a digest of the key document covers one document with one digest. Per-algorithm documents each need a digest and a rotation overlap, and adding an algorithm changes the structure of the signed statement.<a href="#section-8.2-3.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-7.2-3.2">
-            <strong>Operations.</strong> One document has one rotation schedule and one cache lifetime.<a href="#section-7.2-3.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-8.2-3.2">
+            <strong>Operations.</strong> One document has one rotation schedule and one cache lifetime.<a href="#section-8.2-3.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-7.2-3.3">
-            <strong>Legacy compatibility.</strong> Clients that assume one algorithm per key document are Legacy Clients. They keep reading <code>jwks_uri</code>, which <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> keeps uniform.<a href="#section-7.2-3.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-8.2-3.3">
+            <strong>Legacy compatibility.</strong> Clients that assume one algorithm per key document are Legacy Clients. They keep reading <code>jwks_uri</code>, which <a href="#relationship-to-jwks-uri" class="auto internal xref">Section 3.3</a> keeps uniform.<a href="#section-8.2-3.3" class="pilcrow">¶</a>
 </li>
         </ul>
-<p id="section-7.2-4">What the per-algorithm design provides by construction is stated here as rules. <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 1 requires Verifiers to skip unknown keys, rules 3 and 4 bind each key to one algorithm, and <a href="#grease" class="auto internal xref">Section 3.5</a> keeps rule 1 exercised.<a href="#section-7.2-4" class="pilcrow">¶</a></p>
+<p id="section-8.2-4">What the per-algorithm design provides by construction is stated here as rules. <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 1 requires Verifiers to skip unknown keys, rules 4 and 5 bind each key to one algorithm, and <a href="#grease" class="auto internal xref">Section 3.5</a> keeps rule 1 exercised.<a href="#section-8.2-4" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-key-members">
+<section id="section-8.3">
+        <h3 id="name-key-members">
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-key-members" class="section-name selfRef">Key Members</a>
+        </h3>
+<p id="section-8.3-1">Each member rule in <a href="#key-set-document" class="auto internal xref">Section 3.2</a> removes a choice that deployed JWK Set parsers make differently.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.3-2.1">
+            <strong><code>use</code>, not <code>key_ops</code>.</strong> Section 4.3 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> permits either and says they SHOULD NOT be used together. Deployed parsers most often check <code>use</code>, and many check only <code>use</code>. They disagree about a key that has both: some ignore <code>key_ops</code>, some reject the whole key set when the two disagree, and some reject the whole key set whenever both are present. Requiring <code>use</code> with the value <code>sig</code>, and forbidding <code>key_ops</code>, gives every Verifier one member to check, the one most parsers already check.<a href="#section-8.3-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.3-2.2">
+            <strong><code>alg</code> on every key.</strong> Without it, a Verifier infers the algorithm from <code>kty</code>, and has no way to skip an unknown key by its algorithm. A required <code>alg</code> lets rule 5 of <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> bind each key to one algorithm.<a href="#section-8.3-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.3-2.3">
+            <strong>A unique <code>kid</code>, and <code>kid</code> in every JWS.</strong> With duplicate <code>kid</code> values, deployed parsers reject the token, take the first match, take the last, or try each. With no <code>kid</code> in the JWS, some cannot verify at all and some try every key. The rules leave one behavior.<a href="#section-8.3-2.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.3-2.4">
+            <strong>No certificate members.</strong> Parsers that select a key from a JWK Set do not validate an <code>x5c</code> chain. Some reject the whole set when <code>x5c</code> does not parse or does not match the key, and some build the key from <code>x5c</code> in preference to the key type members. A Key Set is authenticated as a document (<a href="#key-set-integrity" class="auto internal xref">Section 9.3</a>), so certificate members add size and failure modes and no check.<a href="#section-8.3-2.4" class="pilcrow">¶</a>
+</li>
+        </ul>
 </section>
 </div>
 <div id="rationale-token-endpoint">
-<section id="section-7.3">
+<section id="section-8.4">
         <h3 id="name-signaling-at-the-token-endp">
-<a href="#section-7.3" class="section-number selfRef">7.3. </a><a href="#name-signaling-at-the-token-endp" class="section-name selfRef">Signaling at the Token Endpoint</a>
+<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-signaling-at-the-token-endp" class="section-name selfRef">Signaling at the Token Endpoint</a>
         </h3>
-<p id="section-7.3-1">The unit that upgrades is a Client instance. Registration describes a <code>client_id</code>, which covers many instances, and most Clients are registered by hand at each OP. A request parameter moves the decision to the instance, and an upgraded library sends it with no registration change at any OP.<a href="#section-7.3-1" class="pilcrow">¶</a></p>
-<p id="section-7.3-2">The parameter is on the Token Request and not the Authentication Request because the Token Request is sent over the back channel by the instance that will verify the ID Token, and confidential Clients authenticate it. A parameter on the Authentication Request crosses the front channel, where it can be removed or altered, and the Client would have to bind the requested algorithm to its session to detect that.<a href="#section-7.3-2" class="pilcrow">¶</a></p>
-<p id="section-7.3-3">A single value is enough, because the Client has the OP's Supported Algorithm List from metadata and makes the selection itself.<a href="#section-7.3-3" class="pilcrow">¶</a></p>
+<p id="section-8.4-1">The unit that upgrades is a Client instance. Registration describes a <code>client_id</code>, which covers many instances, and most Clients are registered by hand at each OP. A request parameter moves the decision to the instance, and an upgraded library sends it with no registration change at any OP.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
+<p id="section-8.4-2">The parameter is on the Token Request and not the Authentication Request because the Token Request is sent over the back channel by the instance that will verify the ID Token, and confidential Clients authenticate it. A parameter on the Authentication Request crosses the front channel, where it can be removed or altered, and the Client would have to bind the requested algorithm to its session to detect that.<a href="#section-8.4-2" class="pilcrow">¶</a></p>
+<p id="section-8.4-3">A single value is enough, because the Client has the OP's Sorted Algorithm List from metadata and makes the selection itself.<a href="#section-8.4-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-ordered-preference">
-<section id="section-7.4">
+<section id="section-8.5">
         <h3 id="name-ordered-preference">
-<a href="#section-7.4" class="section-number selfRef">7.4. </a><a href="#name-ordered-preference" class="section-name selfRef">Ordered Preference</a>
+<a href="#section-8.5" class="section-number selfRef">8.5. </a><a href="#name-ordered-preference" class="section-name selfRef">Ordered Preference</a>
         </h3>
-<p id="section-7.4-1">Without an order, a Client that implements several of the OP's algorithms needs its own ranking, and the specification would have to define "strongest" across algorithm families. With an ordered list, the party that publishes the list states its preference, and the party that chooses takes the first entry it supports.<a href="#section-7.4-1" class="pilcrow">¶</a></p>
-<p id="section-7.4-2">Ordering also gives the OP a migration control. Moving an algorithm to the front of the Supported Algorithm List moves every capable Client to it at the next metadata refresh.<a href="#section-7.4-2" class="pilcrow">¶</a></p>
-<p id="section-7.4-3">Ordered preference in an advertised list is established practice:<a href="#section-7.4-3" class="pilcrow">¶</a></p>
-<table class="center" id="table-1">
-          <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
+<p id="section-8.5-1">Without an order, a Client that implements several of the OP's algorithms needs its own ranking, and the specification would have to define "strongest" across algorithm families. With an ordered list, the party that publishes the list states its preference, and the party that chooses takes the first entry it supports.<a href="#section-8.5-1" class="pilcrow">¶</a></p>
+<p id="section-8.5-2">Ordering also gives the OP a migration control. Moving an algorithm to the front of the Sorted Algorithm List moves every capable Client to it at the next metadata refresh.<a href="#section-8.5-2" class="pilcrow">¶</a></p>
+<p id="section-8.5-3">Ordered preference in an advertised list is established practice:<a href="#section-8.5-3" class="pilcrow">¶</a></p>
+<table class="center" id="table-2">
+          <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
             <tr>
               <th class="text-left" rowspan="1" colspan="1">Protocol</th>
@@ -1989,213 +2197,301 @@ grant_type=authorization_code
             </tr>
           </tbody>
         </table>
-<p id="section-7.4-5">The <code>..._alg_values_supported</code> parameters in OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> and <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span> are the counter-example. They define no order, and deployed OPs list values arbitrarily.<a href="#section-7.4-5" class="pilcrow">¶</a></p>
+<p id="section-8.5-5">The <code>..._alg_values_supported</code> parameters in OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> and <span>[<a href="#RFC8414" class="cite xref">RFC8414</a>]</span> are the counter-example. They define no order, and deployed OPs list values arbitrarily.<a href="#section-8.5-5" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="rationale-order-opt-in">
-<section id="section-7.5">
-        <h3 id="name-order-applies-only-when-key">
-<a href="#section-7.5" class="section-number selfRef">7.5. </a><a href="#name-order-applies-only-when-key" class="section-name selfRef">Order Applies Only When keys_uri Is Present</a>
+<div id="rationale-sorted-list">
+<section id="section-8.6">
+        <h3 id="name-a-new-algorithm-list">
+<a href="#section-8.6" class="section-number selfRef">8.6. </a><a href="#name-a-new-algorithm-list" class="section-name selfRef">A New Algorithm List</a>
         </h3>
-<p id="section-7.5-1">Order cannot be given meaning retroactively, because existing OPs did not write their lists with one in mind. Tying order to <code>keys_uri</code> makes it opt-in: an OP that publishes <code>keys_uri</code> declares that its Supported Algorithm List is in preference order. This reuses the existing parameter and avoids a second list that could disagree with the first.<a href="#section-7.5-1" class="pilcrow">¶</a></p>
+<p id="section-8.6-1">The alternative is to give the existing <code>id_token_signing_alg_values_supported</code> an order when <code>keys_uri</code> is present. The reason for a new list is the reason for <code>keys_uri</code>: deployed Clients read the existing one. Some take the algorithms they accept from it, so adding a new algorithm or a GREASE value to it changes what they do.<a href="#section-8.6-1" class="pilcrow">¶</a></p>
+<p id="section-8.6-2">The existing list also cannot describe the Key Set. OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> requires it to include RS256, which is not used with the Key Set (<a href="#rationale-no-rs256" class="auto internal xref">Section 8.13</a>).<a href="#section-8.6-2" class="pilcrow">¶</a></p>
+<p id="section-8.6-3">The two lists do not conflict, because each describes one key set. <code>id_token_signing_alg_values_supported</code> describes signing with the Legacy Key Set, and <code>id_token_signing_alg_values_sorted</code> describes signing with the Key Set.<a href="#section-8.6-3" class="pilcrow">¶</a></p>
+<p id="section-8.6-4">The order of keys in the Key Set could carry the preference instead, as Section 5 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> allows. A retired key stays in the Key Set until the JWSs signed with it expire, so its presence does not say the OP still signs with it. Parsers that index keys by <code>kid</code> also lose the order.<a href="#section-8.6-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-redirect-uri-binding">
-<section id="section-7.6">
+<section id="section-8.7">
         <h3 id="name-redirect-uri-binding-2">
-<a href="#section-7.6" class="section-number selfRef">7.6. </a><a href="#name-redirect-uri-binding-2" class="section-name selfRef">Redirect URI Binding</a>
+<a href="#section-8.7" class="section-number selfRef">8.7. </a><a href="#name-redirect-uri-binding-2" class="section-name selfRef">Redirect URI Binding</a>
         </h3>
-<p id="section-7.6-1">The Token Request parameter cannot affect an ID Token returned from the Authorization Endpoint, which is issued before any Token Request. The redirect URI is in the Authentication Request, is matched exactly by the OP, and is already registered configuration. Binding an algorithm to it adds no protocol element.<a href="#section-7.6-1" class="pilcrow">¶</a></p>
-<p id="section-7.6-2">Binding also suits OPs that want algorithm selection to be registered configuration and not a request parameter. Its cost is operational: someone must add a redirect URI and bind its algorithm at each OP, the per-deployment work the Token Request parameter avoids. Both are specified so that each case has a mechanism.<a href="#section-7.6-2" class="pilcrow">¶</a></p>
+<p id="section-8.7-1">The Token Request parameter cannot affect an ID Token returned from the Authorization Endpoint, which is issued before any Token Request. The redirect URI is in the Authentication Request, is matched exactly by the OP, and is already registered configuration. Binding an algorithm to it adds no protocol element.<a href="#section-8.7-1" class="pilcrow">¶</a></p>
+<p id="section-8.7-2">Binding also suits OPs that want algorithm selection to be registered configuration and not a request parameter. Its cost is operational: someone must add a redirect URI and bind its algorithm at each OP, the per-deployment work the Token Request parameter avoids. Both are specified so that each case has a mechanism.<a href="#section-8.7-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-parameter-overrides">
-<section id="section-7.7">
+<section id="section-8.8">
         <h3 id="name-the-parameter-overrides-the">
-<a href="#section-7.7" class="section-number selfRef">7.7. </a><a href="#name-the-parameter-overrides-the" class="section-name selfRef">The Parameter Overrides the Binding</a>
+<a href="#section-8.8" class="section-number selfRef">8.8. </a><a href="#name-the-parameter-overrides-the" class="section-name selfRef">The Parameter Overrides the Binding</a>
         </h3>
-<p id="section-7.7-1">A signing algorithm floor enforced by the OP protects no one. If an algorithm is broken, an attacker forges a token and never asks the OP to sign. Protection comes from the Client declining to verify the weak algorithm.<a href="#section-7.7-1" class="pilcrow">¶</a></p>
-<p id="section-7.7-2">The Token Request is also the more accurate signal, because it comes from the instance that will verify the ID Token. If the binding took precedence, an upgraded instance still using an older redirect URI would be held to the older algorithm until its registration changed.<a href="#section-7.7-2" class="pilcrow">¶</a></p>
+<p id="section-8.8-1">A signing algorithm floor enforced by the OP protects no one. If an algorithm is broken, an attacker forges a token and never asks the OP to sign. Protection comes from the Client declining to verify the weak algorithm.<a href="#section-8.8-1" class="pilcrow">¶</a></p>
+<p id="section-8.8-2">The Token Request is also the more accurate signal, because it comes from the instance that will verify the ID Token. If the binding took precedence, an upgraded instance still using an older redirect URI would be held to the older algorithm until its registration changed.<a href="#section-8.8-2" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="rationale-fallback">
-<section id="section-7.8">
-        <h3 id="name-fallback-instead-of-an-erro">
-<a href="#section-7.8" class="section-number selfRef">7.8. </a><a href="#name-fallback-instead-of-an-erro" class="section-name selfRef">Fallback Instead of an Error</a>
+<div id="rationale-unsupported-algorithm">
+<section id="section-8.9">
+        <h3 id="name-an-error-instead-of-another">
+<a href="#section-8.9" class="section-number selfRef">8.9. </a><a href="#name-an-error-instead-of-another" class="section-name selfRef">An Error Instead of Another Algorithm</a>
         </h3>
-<p id="section-7.8-1">An OP that cannot honor the requested algorithm ignores the parameter instead of failing the request. A Client with stale metadata may request an algorithm the OP has removed, and an error would turn a metadata refresh delay into an authentication outage. <a href="#client-validation" class="auto internal xref">Section 5.4</a> leaves the decision with the Client, which applies its own policy to the <code>alg</code> it receives.<a href="#section-7.8-1" class="pilcrow">¶</a></p>
+<p id="section-8.9-1">A Client selects from the OP's own list, so a request for an algorithm the OP does not support means that the Client's metadata is stale or the Client has a defect. The error corrects the first and exposes the second. Signing with another algorithm would hide both.<a href="#section-8.9-1" class="pilcrow">¶</a></p>
+<p id="section-8.9-2">The error also lets the Client require the <code>alg</code> it asked for (<a href="#client-validation" class="auto internal xref">Section 6.5</a>). If the OP could substitute an algorithm, the Client would have to accept any algorithm it supports.<a href="#section-8.9-2" class="pilcrow">¶</a></p>
+<p id="section-8.9-3">The cost for a Client with stale metadata is one metadata retrieval and one repeated Token Request. The authorization code stays valid, so the user does not authenticate again.<a href="#section-8.9-3" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-default">
+<section id="section-8.10">
+        <h3 id="name-the-default-algorithm">
+<a href="#section-8.10" class="section-number selfRef">8.10. </a><a href="#name-the-default-algorithm" class="section-name selfRef">The Default Algorithm</a>
+        </h3>
+<p id="section-8.10-1">An ID Token returned from the Authorization Endpoint for a redirect URI with no bound algorithm has no signal from the Client instance. While the OP has Legacy Clients, its default has to be one they can verify. When it has none, its default can be the first algorithm it lists, with no redirect URI to add and no registration to change.<a href="#section-8.10-1" class="pilcrow">¶</a></p>
+<p id="section-8.10-2">An OSKAN Client cannot tell when its OP makes that change. For an ID Token it gave no signal for, it therefore looks for the key in the Key Set first. This adds no exposure: the Client already accepts Legacy Key Set algorithms for such an ID Token.<a href="#section-8.10-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-grease">
-<section id="section-7.9">
+<section id="section-8.11">
         <h3 id="name-grease-2">
-<a href="#section-7.9" class="section-number selfRef">7.9. </a><a href="#name-grease-2" class="section-name selfRef">GREASE</a>
+<a href="#section-8.11" class="section-number selfRef">8.11. </a><a href="#name-grease-2" class="section-name selfRef">GREASE</a>
         </h3>
-<p id="section-7.9-1">A rule to ignore unknown values holds in deployed code only if implementations regularly meet unknown values. Otherwise it goes untested until the next algorithm arrives, which is where <code>jwks_uri</code> is now. TLS adopted GREASE <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span> for the same reason.<a href="#section-7.9-1" class="pilcrow">¶</a></p>
-<p id="section-7.9-2">GREASE values are Collision-Resistant Names, so they need no registration and cannot collide with a future registered value. They vary so that an implementation cannot pass by recognizing one fixed string.<a href="#section-7.9-2" class="pilcrow">¶</a></p>
+<p id="section-8.11-1">A rule to ignore unknown values holds in deployed code only if implementations regularly meet unknown values. Otherwise it goes untested until the next algorithm arrives, which is where <code>jwks_uri</code> is now. TLS adopted GREASE <span>[<a href="#RFC8701" class="cite xref">RFC8701</a>]</span> for the same reason.<a href="#section-8.11-1" class="pilcrow">¶</a></p>
+<p id="section-8.11-2">The GREASE cases in <a href="#grease" class="auto internal xref">Section 3.5</a> cover the members over which deployed parsers have rejected whole key sets: an unrecognized <code>kty</code>, <code>crv</code>, <code>alg</code>, or <code>use</code>, and a missing <code>alg</code>. The <code>key_ops</code> case exercises a rule this specification adds.<a href="#section-8.11-2" class="pilcrow">¶</a></p>
+<p id="section-8.11-3">GREASE finds a parser that rejects the Key Set. It does not find a Verifier that accepts a key it should ignore, because no JWS references a GREASE entry. A conformance test can, by signing a JWS with such a key.<a href="#section-8.11-3" class="pilcrow">¶</a></p>
+<p id="section-8.11-4">GREASE values are Collision-Resistant Names, so they need no registration and cannot collide with a future registered value. They vary so that an implementation cannot pass by recognizing one fixed string.<a href="#section-8.11-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-mti">
-<section id="section-7.10">
-        <h3 id="name-mandatory-to-implement-algo">
-<a href="#section-7.10" class="section-number selfRef">7.10. </a><a href="#name-mandatory-to-implement-algo" class="section-name selfRef">Mandatory-to-Implement Algorithms Are Unchanged</a>
+<section id="section-8.12">
+        <h3 id="name-several-required-algorithms">
+<a href="#section-8.12" class="section-number selfRef">8.12. </a><a href="#name-several-required-algorithms" class="section-name selfRef">Several Required Algorithms</a>
         </h3>
-<p id="section-7.10-1"><span>[<a href="#RFC7696" class="cite xref">RFC7696</a>]</span> recommends keeping mandatory-to-implement algorithm requirements where they can be updated without revising the protocol. This specification follows that separation. It provides the means to deploy and select a new algorithm, and leaves the required algorithms, including the RS256 requirements in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> and Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span>, to those specifications and to profiles.<a href="#section-7.10-1" class="pilcrow">¶</a></p>
+<p id="section-8.12-1">An algorithm can be retired quickly only if its replacement is already deployed. Clients are the slowest part to change, because other parties operate them. When every Client already verifies several algorithms, retiring one is an OP change: the OP removes it from the Sorted Algorithm List and its keys from the Key Set, and each Client moves when it refreshes the metadata, at the latest when its next request returns an error (<a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a>). When Clients implement only the algorithm in use, retiring it waits for every Client to be upgraded.<a href="#section-8.12-1" class="pilcrow">¶</a></p>
+<p id="section-8.12-2">The need is not hypothetical. Rainbow was one of three finalist signature schemes in the NIST post-quantum standardization process when an attack recovered a secret key, for its lowest security parameters, in a weekend on a laptop <span>[<a href="#Rainbow" class="cite xref">Rainbow</a>]</span>.<a href="#section-8.12-2" class="pilcrow">¶</a></p>
+<p id="section-8.12-3">This is why the algorithms in <a href="#algorithm-requirements" class="auto internal xref">Section 5</a> are a MUST. An OP cannot move to an algorithm that only some Clients implement. The exception is a security policy that prohibits an algorithm, because such policies differ in which algorithms they prohibit and when.<a href="#section-8.12-3" class="pilcrow">¶</a></p>
+<p id="section-8.12-4">The required algorithms also need to fail independently:<a href="#section-8.12-4" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.12-5.1">The three ML-DSA parameter sets are one algorithm. Requiring all three lets the OP choose any of them, at little extra cost to a Client, but a flaw in ML-DSA affects them all.<a href="#section-8.12-5.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.12-5.2">FN-DSA is a different algorithm, but is also based on lattices, so an advance against lattices could affect both.<a href="#section-8.12-5.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.12-5.3">SLH-DSA is based on hash functions. Its signatures are larger, a cost that is paid only if an OP uses it.<a href="#section-8.12-5.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-8.12-6">Until FN-DSA or SLH-DSA is added, the alternative to ML-DSA is to withdraw the Key Set, which returns Clients to RS256 (<a href="#client-validation" class="auto internal xref">Section 6.5</a>).<a href="#section-8.12-6" class="pilcrow">¶</a></p>
+<p id="section-8.12-7"><span>[<a href="#RFC7696" class="cite xref">RFC7696</a>]</span> recommends keeping mandatory-to-implement algorithm requirements where they can be updated without revising the protocol. They are in one section, <a href="#algorithm-requirements" class="auto internal xref">Section 5</a>, so that a revision can change the list without changing the mechanisms.<a href="#section-8.12-7" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="rationale-no-rs256">
+<section id="section-8.13">
+        <h3 id="name-no-rs256-in-the-key-set">
+<a href="#section-8.13" class="section-number selfRef">8.13. </a><a href="#name-no-rs256-in-the-key-set" class="section-name selfRef">No RS256 in the Key Set</a>
+        </h3>
+<p id="section-8.13-1">An OSKAN Client would not use RS256 if the Key Set had it. Every OSKAN Client implements ML-DSA, and an OP that publishes a Key Set prefers ML-DSA to RS256, so the Client selects ML-DSA first. The cases that need RS256 are already served by the Legacy Key Set:<a href="#section-8.13-1" class="pilcrow">¶</a></p>
+<ul class="compact">
+<li class="compact" id="section-8.13-2.1">A Client that implements only RS256, or whose deployment cannot carry a larger ID Token, sends no parameter and is a Legacy Client.<a href="#section-8.13-2.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.13-2.2">An OP with no post-quantum key has no need to publish a Key Set.<a href="#section-8.13-2.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-8.13-2.3">If no algorithm in the Key Set can be trusted, the OP removes <code>keys_uri</code> from its metadata, and Clients return to the Legacy Key Set.<a href="#section-8.13-2.3" class="pilcrow">¶</a>
+</li>
+        </ul>
+<p id="section-8.13-3">Leaving RS256 out has a security benefit. An attacker who recovers an OP's RS256 key cannot use it to forge an ID Token that a Client verifies with the Key Set. It also leaves the RS256 requirements in OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> and Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> unchanged, because they describe the Legacy Key Set.<a href="#section-8.13-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="rationale-signing-only">
-<section id="section-7.11">
+<section id="section-8.14">
         <h3 id="name-signing-only">
-<a href="#section-7.11" class="section-number selfRef">7.11. </a><a href="#name-signing-only" class="section-name selfRef">Signing Only</a>
+<a href="#section-8.14" class="section-number selfRef">8.14. </a><a href="#name-signing-only" class="section-name selfRef">Signing Only</a>
         </h3>
-<p id="section-7.11-1">ML-DSA signature algorithm identifiers are final in <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>. Post-quantum key establishment for JWE is still being specified. These mechanisms do not prevent a later extension to encryption, where the direction reverses: the OP encrypts to a key the Client publishes or supplies.<a href="#section-7.11-1" class="pilcrow">¶</a></p>
+<p id="section-8.14-1">ML-DSA signature algorithm identifiers are final in <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>. Post-quantum key establishment for JWE is still being specified. These mechanisms do not prevent a later extension to encryption, where the direction reverses: the OP encrypts to a key the Client publishes or supplies.<a href="#section-8.14-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="related-work">
-<section id="section-7.12">
+<section id="section-8.15">
         <h3 id="name-related-work">
-<a href="#section-7.12" class="section-number selfRef">7.12. </a><a href="#name-related-work" class="section-name selfRef">Related Work</a>
+<a href="#section-8.15" class="section-number selfRef">8.15. </a><a href="#name-related-work" class="section-name selfRef">Related Work</a>
         </h3>
-<p id="section-7.12-1">draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> addresses the same problem and shares two goals with this specification: per-request selection of the signing algorithm, and no disruption to deployed Clients. It defines an ordered list of supported algorithms, a <code>jwt_signing_algorithm</code> parameter on the Authentication Request, and the same parameter as a query on <code>jwks_uri</code> to filter the returned keys. A later proposal from its author replaces the list with a map from algorithm to key document URI. <a href="#rationale-one-key-set" class="auto internal xref">Section 7.2</a> and <a href="#rationale-token-endpoint" class="auto internal xref">Section 7.3</a> explain where this specification chose differently.<a href="#section-7.12-1" class="pilcrow">¶</a></p>
-<p id="section-7.12-2">Discussion of that draft on the <a href="http://www.mail-archive.com/oauth@ietf.org/msg27206.html">OAuth WG mailing list</a> raised the position that OpenID Connect already has algorithm agility and that the defect is in Client software. This specification is consistent with that position. It leaves existing mechanisms working, makes the ignore rule a requirement for Verifiers, and adds GREASE so the requirement stays true.<a href="#section-7.12-2" class="pilcrow">¶</a></p>
-<p id="section-7.12-3">The AB/Connect WG tracks post-quantum transition issues in openid/connect issue 2153 <span>[<a href="#Connect.2153" class="cite xref">Connect.2153</a>]</span>, including the concern that per-request algorithm selection enables downgrade. <a href="#downgrade" class="auto internal xref">Section 8.1</a> addresses it.<a href="#section-7.12-3" class="pilcrow">¶</a></p>
+<p id="section-8.15-1">draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> addresses the same problem and shares two goals with this specification: per-request selection of the signing algorithm, and no disruption to deployed Clients. It defines an ordered list of supported algorithms, a <code>jwt_signing_algorithm</code> parameter on the Authentication Request, and the same parameter as a query on <code>jwks_uri</code> to filter the returned keys. A later proposal from its author replaces the list with a map from algorithm to key document URI. <a href="#rationale-one-key-set" class="auto internal xref">Section 8.2</a> and <a href="#rationale-token-endpoint" class="auto internal xref">Section 8.4</a> explain where this specification chose differently.<a href="#section-8.15-1" class="pilcrow">¶</a></p>
+<p id="section-8.15-2">Discussion of that draft on the <a href="http://www.mail-archive.com/oauth@ietf.org/msg27206.html">OAuth WG mailing list</a> raised the position that OpenID Connect already has algorithm agility and that the defect is in Client software. This specification is consistent with that position. It leaves existing mechanisms working, makes the ignore rule a requirement for Verifiers, and adds GREASE so the requirement stays true.<a href="#section-8.15-2" class="pilcrow">¶</a></p>
+<p id="section-8.15-3">The AB/Connect WG tracks post-quantum transition issues in openid/connect issue 2153 <span>[<a href="#Connect.2153" class="cite xref">Connect.2153</a>]</span>, including the concern that per-request algorithm selection enables downgrade. <a href="#downgrade" class="auto internal xref">Section 9.1</a> addresses it.<a href="#section-8.15-3" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="security-considerations">
-<section id="section-8">
+<section id="section-9">
       <h2 id="name-security-considerations">
-<a href="#section-8" class="section-number selfRef">8. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
+<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-security-considerations" class="section-name selfRef">Security Considerations</a>
       </h2>
 <div id="downgrade">
-<section id="section-8.1">
+<section id="section-9.1">
         <h3 id="name-downgrade">
-<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-downgrade" class="section-name selfRef">Downgrade</a>
+<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-downgrade" class="section-name selfRef">Downgrade</a>
         </h3>
-<p id="section-8.1-1">The algorithm an OP signs with is not a security control for the Client. An attacker who can forge signatures for a weak algorithm does not need the OP to sign with it. The control is the Client's policy on which <code>alg</code> values it accepts (<a href="#client-validation" class="auto internal xref">Section 5.4</a>).<a href="#section-8.1-1" class="pilcrow">¶</a></p>
-<p id="section-8.1-2">A Client that still accepts a weak algorithm is exposed to forgery under it whether or not this specification is in use. A Client has migrated only when it stops accepting the old algorithm. An OP completes its side by removing the old algorithm from its Supported Algorithm List and the old keys from the Legacy Key Set and the Key Set.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
-<p id="section-8.1-3">Removing or altering <code>id_token_signing_alg</code> requires access to the Token Request, which is protected by TLS and, for confidential Clients, Client authentication. Removal yields an ID Token signed as it would be without this specification.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
-<p id="section-8.1-4">An attacker who can alter an Authentication Request can substitute a redirect URI bound to an older algorithm. The response then goes to that redirect URI, which belongs to the same Client, signed with the older algorithm. A Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to the redirect URI it arrived on. A deployment removes the exposure by removing the older redirect URI.<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+<p id="section-9.1-1">The algorithm an OP signs with is not a security control for the Client. An attacker who can forge signatures for a weak algorithm does not need the OP to sign with it. The controls are the keys the Client verifies with and its policy on which <code>alg</code> values it accepts (<a href="#client-validation" class="auto internal xref">Section 6.5</a>).<a href="#section-9.1-1" class="pilcrow">¶</a></p>
+<p id="section-9.1-2">A Client that still accepts a weak algorithm is exposed to forgery under it whether or not this specification is in use. A Client has migrated only when it stops accepting the old algorithm. For an ID Token that it verifies with the Key Set, a Client does not accept RS256. For any later algorithm, the OP completes the change by removing the algorithm from its Sorted Algorithm List and its keys from the Key Set. A Client then rejects ID Tokens under that algorithm once it refreshes the Key Set.<a href="#section-9.1-2" class="pilcrow">¶</a></p>
+<p id="section-9.1-3">An ID Token for which the Client gave no signal, such as one returned from the Authorization Endpoint for a redirect URI with no bound algorithm, is as exposed as it is without this specification, because the Client accepts the Legacy Key Set for it. That remains true after the OP's default moves to the Key Set. It ends when the Client stops accepting the Legacy Key Set.<a href="#section-9.1-3" class="pilcrow">¶</a></p>
+<p id="section-9.1-4">Removing or altering <code>id_token_signing_alg</code> requires access to the Token Request, which is protected by TLS and, for confidential Clients, Client authentication. Removal yields an ID Token signed with the algorithm the OP uses without the parameter. The Client rejects it unless that is the algorithm it requested.<a href="#section-9.1-4" class="pilcrow">¶</a></p>
+<p id="section-9.1-5">An attacker who can alter an Authentication Request can substitute a redirect URI bound to an older algorithm, or one with no bound algorithm. The response then goes to that redirect URI, which belongs to the same Client, signed with the older algorithm. A Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to the redirect URI it arrived on. A deployment removes the exposure by removing the older redirect URI.<a href="#section-9.1-5" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="algorithm-confusion">
-<section id="section-8.2">
+<section id="section-9.2">
         <h3 id="name-algorithm-confusion">
-<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-algorithm-confusion" class="section-name selfRef">Algorithm Confusion</a>
+<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-algorithm-confusion" class="section-name selfRef">Algorithm Confusion</a>
         </h3>
-<p id="section-8.2-1">A Verifier that selects a key by <code>kid</code> alone and takes the algorithm from the JWS header can be led to use a key with an algorithm its owner did not intend. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> requires every signing key to name one algorithm, and <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 4 requires the Verifier to compare it with the JWS header. See also Section 3.1 of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-9.2-1">A Verifier that selects a key by <code>kid</code> alone and takes the algorithm from the JWS header can be led to use a key with an algorithm its owner did not intend. <a href="#key-set-document" class="auto internal xref">Section 3.2</a> requires every signing key to name one algorithm, and <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> rule 5 requires the Verifier to compare it with the JWS header. See also Section 3.1 of <span>[<a href="#RFC8725" class="cite xref">RFC8725</a>]</span>.<a href="#section-9.2-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="key-set-integrity">
-<section id="section-8.3">
+<section id="section-9.3">
         <h3 id="name-key-set-integrity">
-<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-key-set-integrity" class="section-name selfRef">Key Set Integrity</a>
+<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-key-set-integrity" class="section-name selfRef">Key Set Integrity</a>
         </h3>
-<p id="section-8.3-1">The Key Set is authenticated by TLS to the <code>keys_uri</code> host, as the Legacy Key Set is today. That authentication is as strong as the TLS certificate chain and key exchange, which are outside this specification. Deployments that need keys bound to an identity independently of TLS can use a digest binding (<a href="#key-set-integrity-bindings" class="auto internal xref">Section 6.1</a>).<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-9.3-1">The Key Set is authenticated by TLS to the <code>keys_uri</code> host, as the Legacy Key Set is today. That authentication is as strong as the TLS certificate chain and key exchange, which are outside this specification. Deployments that need keys bound to an identity independently of TLS can use a digest binding (<a href="#key-set-integrity-bindings" class="auto internal xref">Section 7.1</a>).<a href="#section-9.3-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="coexistence">
-<section id="section-8.4">
+<section id="section-9.4">
         <h3 id="name-coexistence-of-two-key-sets">
-<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-coexistence-of-two-key-sets" class="section-name selfRef">Coexistence of Two Key Sets</a>
+<a href="#section-9.4" class="section-number selfRef">9.4. </a><a href="#name-coexistence-of-two-key-sets" class="section-name selfRef">Coexistence of Two Key Sets</a>
         </h3>
-<p id="section-8.4-1">While an OP publishes both a Legacy Key Set and a Key Set, Legacy Clients trust the keys in the Legacy Key Set, and publishing a Key Set does not improve their security. The Legacy Key Set and its algorithms remain part of the OP's attack surface until the OP withdraws them.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
+<p id="section-9.4-1">While an OP publishes both a Legacy Key Set and a Key Set, Legacy Clients trust the keys in the Legacy Key Set, and publishing a Key Set does not improve their security. The Legacy Key Set and its algorithms remain part of the OP's attack surface until the OP withdraws them.<a href="#section-9.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="grease-entries">
-<section id="section-8.5">
+<section id="section-9.5">
         <h3 id="name-grease-entries">
-<a href="#section-8.5" class="section-number selfRef">8.5. </a><a href="#name-grease-entries" class="section-name selfRef">GREASE Entries</a>
+<a href="#section-9.5" class="section-number selfRef">9.5. </a><a href="#name-grease-entries" class="section-name selfRef">GREASE Entries</a>
         </h3>
-<p id="section-8.5-1">A GREASE entry carries random values and is never referenced by a JWS, so a Verifier that tried to use one would fail verification. <a href="#grease" class="auto internal xref">Section 3.5</a> requires that its values not be key material in use anywhere.<a href="#section-8.5-1" class="pilcrow">¶</a></p>
+<p id="section-9.5-1">A Verifier that does not follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a> may accept a GREASE entry as a verification key. Anyone who can compute the entry's private key can then forge a JWS that names its <code>kid</code>. A random RSA modulus is not safe: some are easily factored. <a href="#grease" class="auto internal xref">Section 3.5</a> therefore requires a generated key pair with the private key destroyed.<a href="#section-9.5-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="document-size">
-<section id="section-8.6">
+<section id="section-9.6">
         <h3 id="name-document-size">
-<a href="#section-8.6" class="section-number selfRef">8.6. </a><a href="#name-document-size" class="section-name selfRef">Document Size</a>
+<a href="#section-9.6" class="section-number selfRef">9.6. </a><a href="#name-document-size" class="section-name selfRef">Document Size</a>
         </h3>
-<p id="section-8.6-1">Post-quantum public keys are large. An ML-DSA-87 public key is 2,592 bytes before encoding. A Verifier SHOULD limit the size of the Key Set it will retrieve, and a Signer SHOULD keep the number of published keys small.<a href="#section-8.6-1" class="pilcrow">¶</a></p>
+<p id="section-9.6-1">Post-quantum public keys are large. An ML-DSA-87 public key is 2,592 bytes before encoding. A Verifier SHOULD limit the size of the Key Set it will retrieve, and a Signer SHOULD keep the number of published keys small.<a href="#section-9.6-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="stale-metadata">
-<section id="section-8.7">
+<section id="section-9.7">
         <h3 id="name-stale-metadata">
-<a href="#section-8.7" class="section-number selfRef">8.7. </a><a href="#name-stale-metadata" class="section-name selfRef">Stale Metadata</a>
+<a href="#section-9.7" class="section-number selfRef">9.7. </a><a href="#name-stale-metadata" class="section-name selfRef">Stale Metadata</a>
         </h3>
-<p id="section-8.7-1">Changes to the Supported Algorithm List take effect at a Client only when it refreshes OP metadata. A Client that never refreshes keeps requesting the algorithm it selected first. Clients SHOULD honor the HTTP caching headers on the metadata response.<a href="#section-8.7-1" class="pilcrow">¶</a></p>
+<p id="section-9.7-1">Changes to the Sorted Algorithm List take effect at a Client only when it refreshes OP metadata. A Client that does not refresh keeps requesting the algorithm it selected first, until the OP stops supporting that algorithm and returns an error (<a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a>). Clients SHOULD honor the HTTP caching headers on the metadata response.<a href="#section-9.7-1" class="pilcrow">¶</a></p>
+<p id="section-9.7-2">A Client that holds a cached Key Set keeps accepting a compromised algorithm until it refreshes the Key Set. An OP SHOULD choose the cache lifetime of its metadata and Key Set with that delay in mind.<a href="#section-9.7-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
 <div id="iana-considerations">
-<section id="section-9">
+<section id="section-10">
       <h2 id="name-iana-considerations">
-<a href="#section-9" class="section-number selfRef">9. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
+<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<p id="section-9-1">This specification registers one metadata parameter and one request parameter in existing IANA registries, and reserves one URN prefix.<a href="#section-9-1" class="pilcrow">¶</a></p>
+<p id="section-10-1">This specification registers two metadata parameters, one request parameter, and one error code in existing IANA registries, and reserves one URN prefix.<a href="#section-10-1" class="pilcrow">¶</a></p>
 <div id="iana-as-metadata">
-<section id="section-9.1">
+<section id="section-10.1">
         <h3 id="name-oauth-authorization-server-">
-<a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-oauth-authorization-server-" class="section-name selfRef">OAuth Authorization Server Metadata Registry</a>
+<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-oauth-authorization-server-" class="section-name selfRef">OAuth Authorization Server Metadata Registry</a>
         </h3>
-<ul class="compact">
-<li class="compact" id="section-9.1-1.1">
-            <strong>Metadata Name:</strong> <code>keys_uri</code><a href="#section-9.1-1.1" class="pilcrow">¶</a>
+<ul class="normal">
+<li class="normal" id="section-10.1-1.1">
+            <strong>Metadata Name:</strong> <code>keys_uri</code><a href="#section-10.1-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.1-1.2">
-            <strong>Metadata Description:</strong> URL of the OP's Key Set document<a href="#section-9.1-1.2" class="pilcrow">¶</a>
+          <li class="normal" id="section-10.1-1.2">
+            <strong>Metadata Description:</strong> URL of the OP's Key Set document<a href="#section-10.1-1.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.1-1.3">
-            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-9.1-1.3" class="pilcrow">¶</a>
+          <li class="normal" id="section-10.1-1.3">
+            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-10.1-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.1-1.4">
-            <strong>Specification Document:</strong> <a href="#keys-uri" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-9.1-1.4" class="pilcrow">¶</a>
+          <li class="normal" id="section-10.1-1.4">
+            <p id="section-10.1-1.4.1"><strong>Specification Document:</strong> <a href="#keys-uri" class="auto internal xref">Section 3.1</a> of this specification<a href="#section-10.1-1.4.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-10.1-1.5">
+            <p id="section-10.1-1.5.1"><strong>Metadata Name:</strong> <code>id_token_signing_alg_values_sorted</code><a href="#section-10.1-1.5.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-10.1-1.6">
+            <p id="section-10.1-1.6.1"><strong>Metadata Description:</strong> JSON array of the JWS <code>alg</code> values the OP can sign ID Tokens with using Key Set keys, in descending order of preference<a href="#section-10.1-1.6.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-10.1-1.7">
+            <p id="section-10.1-1.7.1"><strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-10.1-1.7.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-10.1-1.8">
+            <p id="section-10.1-1.8.1"><strong>Specification Document:</strong> <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> of this specification<a href="#section-10.1-1.8.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 <div id="iana-oauth-parameters">
-<section id="section-9.2">
+<section id="section-10.2">
         <h3 id="name-oauth-parameters-registry">
-<a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-oauth-parameters-registry" class="section-name selfRef">OAuth Parameters Registry</a>
+<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-oauth-parameters-registry" class="section-name selfRef">OAuth Parameters Registry</a>
         </h3>
 <ul class="compact">
-<li class="compact" id="section-9.2-1.1">
-            <strong>Name:</strong> <code>id_token_signing_alg</code><a href="#section-9.2-1.1" class="pilcrow">¶</a>
+<li class="compact" id="section-10.2-1.1">
+            <strong>Name:</strong> <code>id_token_signing_alg</code><a href="#section-10.2-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.2-1.2">
-            <strong>Parameter Usage Location:</strong> token request<a href="#section-9.2-1.2" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.2-1.2">
+            <strong>Parameter Usage Location:</strong> token request<a href="#section-10.2-1.2" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.2-1.3">
-            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-9.2-1.3" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.2-1.3">
+            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-10.2-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="section-9.2-1.4">
-            <strong>Specification Document:</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> of this specification<a href="#section-9.2-1.4" class="pilcrow">¶</a>
+          <li class="compact" id="section-10.2-1.4">
+            <strong>Specification Document:</strong> <a href="#token-request-parameter" class="auto internal xref">Section 6.1</a> of this specification<a href="#section-10.2-1.4" class="pilcrow">¶</a>
+</li>
+        </ul>
+</section>
+</div>
+<div id="iana-oauth-errors">
+<section id="section-10.3">
+        <h3 id="name-oauth-extensions-error-regi">
+<a href="#section-10.3" class="section-number selfRef">10.3. </a><a href="#name-oauth-extensions-error-regi" class="section-name selfRef">OAuth Extensions Error Registry</a>
+        </h3>
+<ul class="compact">
+<li class="compact" id="section-10.3-1.1">
+            <strong>Name:</strong> <code>unsupported_id_token_signing_alg</code><a href="#section-10.3-1.1" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.3-1.2">
+            <strong>Usage Location:</strong> token endpoint<a href="#section-10.3-1.2" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.3-1.3">
+            <strong>Protocol Extension:</strong> OpenID Signing Key and Algorithm Negotiation<a href="#section-10.3-1.3" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.3-1.4">
+            <strong>Change Controller:</strong> OpenID Foundation AB/Connect Working Group<a href="#section-10.3-1.4" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="section-10.3-1.5">
+            <strong>Specification Document:</strong> <a href="#unsupported-algorithm" class="auto internal xref">Section 6.2</a> of this specification<a href="#section-10.3-1.5" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
 </div>
 <div id="iana-urn-prefix">
-<section id="section-9.3">
+<section id="section-10.4">
         <h3 id="name-urn-prefix">
-<a href="#section-9.3" class="section-number selfRef">9.3. </a><a href="#name-urn-prefix" class="section-name selfRef">URN Prefix</a>
+<a href="#section-10.4" class="section-number selfRef">10.4. </a><a href="#name-urn-prefix" class="section-name selfRef">URN Prefix</a>
         </h3>
-<p id="section-9.3-1">This specification reserves the prefix <code>urn:openid:params:oskan:grease:</code> for GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>). No value under it is ever assigned a meaning.<a href="#section-9.3-1" class="pilcrow">¶</a></p>
+<p id="section-10.4-1">This specification reserves the prefix <code>urn:openid:params:oskan:grease:</code> for GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>). No value under it is ever assigned a meaning.<a href="#section-10.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
 </div>
-<section id="section-10">
+<section id="section-11">
       <h2 id="name-references">
-<a href="#section-10" class="section-number selfRef">10. </a><a href="#name-references" class="section-name selfRef">References</a>
+<a href="#section-11" class="section-number selfRef">11. </a><a href="#name-references" class="section-name selfRef">References</a>
       </h2>
-<section id="section-10.1">
+<section id="section-11.1">
         <h3 id="name-normative-references">
-<a href="#section-10.1" class="section-number selfRef">10.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
+<a href="#section-11.1" class="section-number selfRef">11.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="FIPS202">[FIPS202]</dt>
+        <dd>
+<span class="refAuthor">National Institute of Standards and Technology</span>, <span class="refTitle">"SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"</span>, <span class="seriesInfo">FIPS PUB 202</span>, <time datetime="2015-08" class="refDate">August 2015</time>, <span>&lt;<a href="https://doi.org/10.6028/NIST.FIPS.202">https://doi.org/10.6028/NIST.FIPS.202</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="OpenID.Core">[OpenID.Core]</dt>
         <dd>
 <span class="refAuthor">Sakimura, N.</span>, <span class="refAuthor">Bradley, J.</span>, <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">de Medeiros, B.</span>, and <span class="refAuthor">C. Mortimore</span>, <span class="refTitle">"OpenID Connect Core 1.0 (incorporating errata set 2)"</span>, <time datetime="2023-12-15" class="refDate">15 December 2023</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-core-1_0.html">https://openid.net/specs/openid-connect-core-1_0.html</a>&gt;</span>. </dd>
@@ -2233,14 +2529,18 @@ grant_type=authorization_code
 <span class="refAuthor">Jones, M.</span>, <span class="refAuthor">Sakimura, N.</span>, and <span class="refAuthor">J. Bradley</span>, <span class="refTitle">"OAuth 2.0 Authorization Server Metadata"</span>, <span class="seriesInfo">RFC 8414</span>, <span class="seriesInfo">DOI 10.17487/RFC8414</span>, <time datetime="2018-06" class="refDate">June 2018</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc8414">https://www.rfc-editor.org/info/rfc8414</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC9864">[RFC9864]</dt>
-      <dd>
+        <dd>
 <span class="refAuthor">Jones, M.B.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"Fully-Specified Algorithms for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9864</span>, <span class="seriesInfo">DOI 10.17487/RFC9864</span>, <time datetime="2025-10" class="refDate">October 2025</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9864">https://www.rfc-editor.org/info/rfc9864</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC9964">[RFC9964]</dt>
+      <dd>
+<span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9964">https://www.rfc-editor.org/info/rfc9964</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 </dl>
 </section>
-<section id="section-10.2">
+<section id="section-11.2">
         <h3 id="name-informative-references">
-<a href="#section-10.2" class="section-number selfRef">10.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
+<a href="#section-11.2" class="section-number selfRef">11.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
 <dt id="AAuth">[AAuth]</dt>
@@ -2258,6 +2558,10 @@ grant_type=authorization_code
 <dt id="OpenID.Federation.WKB">[OpenID.Federation.WKB]</dt>
         <dd>
 <span class="refAuthor">Hardt, D.</span>, <span class="refTitle">"OpenID Federation Well-Known Binding"</span>, <span class="refContent">Work in Progress</span>. </dd>
+<dd class="break"></dd>
+<dt id="OpenID.TokenHash">[OpenID.TokenHash]</dt>
+        <dd>
+<span class="refAuthor">Skokan, F.</span>, <span class="refTitle">"OpenID Connect Token Hash Algorithm Implementer's Guide 1.0"</span>, <time datetime="2026-09-04" class="refDate">4 September 2026</time>, <span>&lt;<a href="https://openid.net/specs/openid-connect-token-hash-algorithms-1_0.html">https://openid.net/specs/openid-connect-token-hash-algorithms-1_0.html</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC4253">[RFC4253]</dt>
         <dd>
@@ -2291,9 +2595,9 @@ grant_type=authorization_code
         <dd>
 <span class="refAuthor">Fielding, R., Ed.</span>, <span class="refAuthor">Nottingham, M., Ed.</span>, and <span class="refAuthor">J. Reschke, Ed.</span>, <span class="refTitle">"HTTP Semantics"</span>, <span class="seriesInfo">STD 97</span>, <span class="seriesInfo">RFC 9110</span>, <span class="seriesInfo">DOI 10.17487/RFC9110</span>, <time datetime="2022-06" class="refDate">June 2022</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9110">https://www.rfc-editor.org/info/rfc9110</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC9964">[RFC9964]</dt>
+<dt id="Rainbow">[Rainbow]</dt>
         <dd>
-<span class="refAuthor">Prorock, M.</span> and <span class="refAuthor">O. Steele</span>, <span class="refTitle">"ML-DSA for JSON Object Signing and Encryption (JOSE) and CBOR Object Signing and Encryption (COSE)"</span>, <span class="seriesInfo">RFC 9964</span>, <span class="seriesInfo">DOI 10.17487/RFC9964</span>, <time datetime="2026-05" class="refDate">May 2026</time>, <span>&lt;<a href="https://www.rfc-editor.org/info/rfc9964">https://www.rfc-editor.org/info/rfc9964</a>&gt;</span>. </dd>
+<span class="refAuthor">Beullens, W.</span>, <span class="refTitle">"Breaking Rainbow Takes a Weekend on a Laptop"</span>, <span class="refContent">Cryptology ePrint Archive, Paper 2022/214</span>, <time datetime="2022" class="refDate">2022</time>, <span>&lt;<a href="https://eprint.iacr.org/2022/214">https://eprint.iacr.org/2022/214</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="WebAuthn">[WebAuthn]</dt>
       <dd>
@@ -2318,31 +2622,37 @@ grant_type=authorization_code
             <strong>[Decision] Metadata parameter name.</strong> <code>keys_uri</code>. Alternatives discussed: <code>jwk_set_uri</code>, <code>extended_jwks_uri</code>, <code>jwks2_uri</code>.<a href="#appendix-A.1-1.1" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.2">
-            <strong>[Decision] Token Request parameter name.</strong> <code>id_token_signing_alg</code>.<a href="#appendix-A.1-1.2" class="pilcrow">¶</a>
+            <strong>[Decision] Algorithm list name.</strong> <code>id_token_signing_alg_values_sorted</code>. Alternative discussed: <code>id_token_signing_alg_values_preferred</code>.<a href="#appendix-A.1-1.2" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.3">
-            <strong>[Decision] Fallback or error.</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> has the OP ignore a parameter it cannot honor. An error response is stricter and breaks Clients with stale metadata.<a href="#appendix-A.1-1.3" class="pilcrow">¶</a>
+            <strong>[Decision] Token Request parameter name.</strong> <code>id_token_signing_alg</code>.<a href="#appendix-A.1-1.3" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.4">
-            <strong>[Decision] GREASE requirement level.</strong> <a href="#grease" class="auto internal xref">Section 3.5</a> says a Signer SHOULD include a GREASE entry. MUST would make Signer conformance testable.<a href="#appendix-A.1-1.4" class="pilcrow">¶</a>
+            <strong>[Decision] Error code name.</strong> <code>unsupported_id_token_signing_alg</code>, the form of <code>unsupported_grant_type</code> applied to the parameter name. Alternative: <code>unsupported_alg</code>.<a href="#appendix-A.1-1.4" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.5">
-            <strong>[Decision] GREASE URN prefix.</strong> <code>urn:openid:params:oskan:grease:</code> depends on the <code>openid</code> URN namespace registration. Confirm the prefix and its structure.<a href="#appendix-A.1-1.5" class="pilcrow">¶</a>
+            <strong>[Decision] GREASE requirement level.</strong> <a href="#grease" class="auto internal xref">Section 3.5</a> says a Signer SHOULD include a GREASE entry. MUST would make Signer conformance testable.<a href="#appendix-A.1-1.5" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.6">
-            <strong>[Decision] Fully-specified algorithms.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> says a key's <code>alg</code> SHOULD be fully specified <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>. MUST would exclude <code>EdDSA</code> and other polymorphic identifiers from the Key Set.<a href="#appendix-A.1-1.6" class="pilcrow">¶</a>
+            <strong>[Decision] GREASE URN prefix.</strong> <code>urn:openid:params:oskan:grease:</code> depends on the <code>openid</code> URN namespace registration. Confirm the prefix and its structure.<a href="#appendix-A.1-1.6" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.7">
-            <strong>[Decision] Omitting jwks_uri.</strong> OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> makes <code>jwks_uri</code> REQUIRED. Decide whether an OSKAN OP with no Legacy Clients may omit it, which would update Discovery.<a href="#appendix-A.1-1.7" class="pilcrow">¶</a>
+            <strong>[Decision] use or key_ops.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> requires <code>use</code> with the value <code>sig</code> and forbids <code>key_ops</code> (<a href="#rationale-key-members" class="auto internal xref">Section 8.3</a>). The alternative is to require <code>key_ops</code> with the value <code>["verify"]</code> and forbid <code>use</code>.<a href="#appendix-A.1-1.7" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.8">
-            <strong>[Decision] Refresh Token grant.</strong> <a href="#token-request-parameter" class="auto internal xref">Section 5.1</a> applies the parameter to any Token Request that returns an ID Token. Confirm the refresh case is wanted.<a href="#appendix-A.1-1.8" class="pilcrow">¶</a>
+            <strong>[Decision] Certificate members.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> forbids <code>x5c</code>, <code>x5t</code>, <code>x5t#S256</code>, and <code>x5u</code> in the Key Set. The alternative is to permit them and require Verifiers to ignore them.<a href="#appendix-A.1-1.8" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.9">
-            <strong>[Decision] at_hash and c_hash.</strong> OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span> derives the hash function for these Claims from the ID Token's <code>alg</code>. ML-DSA identifiers name no hash. Decide whether this specification defines one or leaves it to a profile.<a href="#appendix-A.1-1.9" class="pilcrow">¶</a>
+            <strong>[Decision] Fully-specified algorithms.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> says a key's <code>alg</code> SHOULD be fully specified <span>[<a href="#RFC9864" class="cite xref">RFC9864</a>]</span>. MUST would exclude <code>EdDSA</code> and other polymorphic identifiers from the Key Set.<a href="#appendix-A.1-1.9" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.10">
-            <strong>[Decision] Redirect URI check.</strong> <a href="#downgrade" class="auto internal xref">Section 8.1</a> says a Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to its redirect URI. Decide whether this belongs in <a href="#client-validation" class="auto internal xref">Section 5.4</a> as a requirement.<a href="#appendix-A.1-1.10" class="pilcrow">¶</a>
+            <strong>[Decision] Omitting jwks_uri.</strong> OpenID Connect Discovery 1.0 <span>[<a href="#OpenID.Discovery" class="cite xref">OpenID.Discovery</a>]</span> makes <code>jwks_uri</code> REQUIRED. Decide whether an OSKAN OP with no Legacy Clients may omit it, which would update Discovery. Such an OP could not withdraw its Key Set (<a href="#client-validation" class="auto internal xref">Section 6.5</a>).<a href="#appendix-A.1-1.10" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.11">
+            <strong>[Decision] Refresh Token grant.</strong> <a href="#token-request-parameter" class="auto internal xref">Section 6.1</a> applies the parameter to any Token Request that returns an ID Token. Confirm the refresh case is wanted.<a href="#appendix-A.1-1.11" class="pilcrow">¶</a>
+</li>
+          <li class="compact" id="appendix-A.1-1.12">
+            <strong>[Decision] Redirect URI check.</strong> <a href="#downgrade" class="auto internal xref">Section 9.1</a> says a Client endpoint SHOULD reject an ID Token whose <code>alg</code> is not the one bound to its redirect URI. Decide whether this belongs in <a href="#client-validation" class="auto internal xref">Section 6.5</a> as a requirement.<a href="#appendix-A.1-1.12" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -2353,13 +2663,13 @@ grant_type=authorization_code
 <a href="#appendix-A.2" class="section-number selfRef">A.2. </a><a href="#name-to-verify" class="section-name selfRef">To Verify</a>
         </h3>
 <ul class="compact">
-<li class="compact" id="appendix-A.2-1.1">Section numbers cited in <a href="#rationale-ordered-preference" class="auto internal xref">Section 7.4</a> for <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, <span>[<a href="#RFC7301" class="cite xref">RFC7301</a>]</span>, <span>[<a href="#RFC4253" class="cite xref">RFC4253</a>]</span>, <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, <span>[<a href="#RFC7296" class="cite xref">RFC7296</a>]</span>, and OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>.<a href="#appendix-A.2-1.1" class="pilcrow">¶</a>
+<li class="compact" id="appendix-A.2-1.1">Section numbers cited in <a href="#rationale-ordered-preference" class="auto internal xref">Section 8.5</a> for <span>[<a href="#RFC8446" class="cite xref">RFC8446</a>]</span>, <span>[<a href="#RFC7301" class="cite xref">RFC7301</a>]</span>, <span>[<a href="#RFC4253" class="cite xref">RFC4253</a>]</span>, <span>[<a href="#RFC9110" class="cite xref">RFC9110</a>]</span>, <span>[<a href="#RFC7296" class="cite xref">RFC7296</a>]</span>, and OpenID Connect Core 1.0 <span>[<a href="#OpenID.Core" class="cite xref">OpenID.Core</a>]</span>.<a href="#appendix-A.2-1.1" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.2-1.2">That Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit Collision-Resistant Names for <code>kty</code> and <code>alg</code>, and the corresponding allowance for <code>crv</code>.<a href="#appendix-A.2-1.2" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.2-1.3">The <code>AKP</code> JWK member names in the <a href="#key-set-document" class="auto internal xref">Section 3.2</a> example against <span>[<a href="#RFC9964" class="cite xref">RFC9964</a>]</span>.<a href="#appendix-A.2-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="appendix-A.2-1.4">The current text of draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> against the summary in <a href="#related-work" class="auto internal xref">Section 7.12</a>.<a href="#appendix-A.2-1.4" class="pilcrow">¶</a>
+          <li class="compact" id="appendix-A.2-1.4">The current text of draft-demedeiros-oidc-crypto-agility <span>[<a href="#I-D.demedeiros-oidc-crypto-agility" class="cite xref">I-D.demedeiros-oidc-crypto-agility</a>]</span> against the summary in <a href="#related-work" class="auto internal xref">Section 8.15</a>.<a href="#appendix-A.2-1.4" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -2372,11 +2682,11 @@ grant_type=authorization_code
 <ul class="compact">
 <li class="compact" id="appendix-A.3-1.1">Overlap with OpenID Connect Relying Party Metadata Choices 1.0, which lets a Client register several supported algorithms.<a href="#appendix-A.3-1.1" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="appendix-A.3-1.2">Whether OpenID Federation metadata policy operators preserve the order of the Supported Algorithm List, as <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> requires of intermediaries.<a href="#appendix-A.3-1.2" class="pilcrow">¶</a>
+          <li class="compact" id="appendix-A.3-1.2">Whether OpenID Federation metadata policy operators preserve the order of the Sorted Algorithm List, as <a href="#signing-algorithm-preference" class="auto internal xref">Section 4</a> requires of intermediaries.<a href="#appendix-A.3-1.2" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.3-1.3">Keys published by Clients for <code>private_key_jwt</code> and Request Objects, which have the same parser problem in the other direction.<a href="#appendix-A.3-1.3" class="pilcrow">¶</a>
 </li>
-          <li class="compact" id="appendix-A.3-1.4">A conformance test plan: unknown keys in the Key Set, <code>kid</code> and <code>alg</code> matching, parameter handling, and fallback.<a href="#appendix-A.3-1.4" class="pilcrow">¶</a>
+          <li class="compact" id="appendix-A.3-1.4">A conformance test plan: unknown keys in the Key Set, JWSs signed with keys a Verifier must ignore, <code>kid</code> and <code>alg</code> matching, parameter handling, the unsupported algorithm error and retry, the OP's default, and withdrawal of the Key Set.<a href="#appendix-A.3-1.4" class="pilcrow">¶</a>
 </li>
         </ul>
 </section>
@@ -2442,6 +2752,23 @@ specification.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
 <p id="appendix-D-2">-00<a href="#appendix-D-2" class="pilcrow">¶</a></p>
 <ul class="compact">
 <li class="compact" id="appendix-D-3.1">Initial draft.<a href="#appendix-D-3.1" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.2">Key Set signing keys carry <code>use</code> with the value <code>sig</code>, and no <code>key_ops</code> or certificate members. GREASE adds an unregistered <code>use</code>. Overview separates what the OP does from what a Client does. Rationale explains the Key Set member rules.<a href="#appendix-D-3.2" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.3">GREASE adds a key with no <code>alg</code> and a key with <code>key_ops</code>. GREASE entries that form a usable key come from a generated key pair whose private key is destroyed.<a href="#appendix-D-3.3" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.4">New metadata parameter <code>id_token_signing_alg_values_sorted</code>. <code>id_token_signing_alg_values_supported</code> is unchanged.<a href="#appendix-D-3.4" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.5">Clients implement all ML-DSA parameter sets. An editor's note plans FN-DSA and SLH-DSA. RS256 is used only with <code>jwks_uri</code>.<a href="#appendix-D-3.5" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.6">An OP returns <code>unsupported_id_token_signing_alg</code> for an algorithm it does not support, and the Client refreshes metadata and retries.<a href="#appendix-D-3.6" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.7">Once all its Clients are OSKAN Clients, an OP with no other signal signs with the first algorithm in its Sorted Algorithm List.<a href="#appendix-D-3.7" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.8">An ID Token the Client gave a signal for is verified only with the Key Set. An OP withdraws its Key Set by removing <code>keys_uri</code>.<a href="#appendix-D-3.8" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.9">
+          <code>at_hash</code> and <code>c_hash</code> use SHAKE256 with 64 bytes of output for ML-DSA.<a href="#appendix-D-3.9" class="pilcrow">¶</a>
 </li>
       </ul>
 </section>
