@@ -1,0 +1,59 @@
+PASS S1-before                                ok
+PASS S1-after                                 ok
+FAIL S1-before-nokid                          builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL S1-after-nokid                           builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS S2-before                                ok
+PASS S2-after                                 ok
+FAIL S2-before-nokid                          builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL S2-after-nokid                           builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL S3-after-nokid                           builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS S4-before                                ok
+PASS S4-after                                 ok
+FAIL S4-before-nokid                          builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL S4-after-nokid                           builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL X:extra-unknown-kty-no-kid               builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:171 retrieve_matching_jwk
+PASS X:extra-use-unknown                      ok
+PASS X:extra-keyops-unknown                   ok
+PASS X:extra-use-sig+keyops-encrypt           ok
+PASS X:extra-rsa-missing-n                    ok
+PASS X:extra-rsa-even-n                       ok
+PASS X:extra-okp-unknown-crv                  ok
+PASS X:extra-ec-p256-off-curve                ok
+PASS X:extra-ec-p256-valid                    ok
+PASS X:extra-kty-non-string                   ok
+PASS P:baseline                               ok
+FAIL P:baseline-nokid-token                   builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL P:nokid-token-2rsa                       builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL P:nokid-token-2rsa-rev                   builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL P:key-without-kid                        builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:171 retrieve_matching_jwk
+FAIL P:key-without-kid+other                  builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:171 retrieve_matching_jwk
+FAIL P:nokid-token-key-without-kid+other      builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS P:dup-kid-wrong-first                    ok
+FAIL P:dup-kid-right-first                    django.core.exceptions.SuspiciousOperation: JWS token verification failed. @ mozilla_django_oidc/auth.py:149 _verify_jws
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              django.core.exceptions.SuspiciousOperation: Could not find a valid JWKS. @ mozilla_django_oidc/auth.py:179 retrieve_matching_jwk
+FAIL P:alg-PS256                              django.core.exceptions.SuspiciousOperation: Could not find a valid JWKS. @ mozilla_django_oidc/auth.py:179 retrieve_matching_jwk
+FAIL P:alg-unknown                            django.core.exceptions.SuspiciousOperation: Could not find a valid JWKS. @ mozilla_django_oidc/auth.py:179 retrieve_matching_jwk
+PASS P:use-absent                             ok
+PASS P:use-enc                                ok
+PASS P:use-unknown                            ok
+PASS P:keyops-only-verify                     ok
+PASS P:keyops-only-sign                       ok
+PASS P:keyops-only-encrypt                    ok
+PASS P:keyops-only-unknown                    ok
+PASS P:keyops-verify+unknown                  ok
+PASS P:use-sig+keyops-verify                  ok
+PASS P:use-sig+keyops-encrypt                 ok
+PASS P:use-enc+keyops-verify                  ok
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+PASS P:use-enc-other-first-samekid            ok
+FAIL P:nokid-token-single-use-enc             builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL P:nokid-token-single-alg-RS384           builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL P:nokid-token-single-keyops-sign         builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS P:kty-EC-kid-rsa1-first                  ok

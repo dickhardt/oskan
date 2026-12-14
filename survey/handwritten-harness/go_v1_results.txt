@@ -1,0 +1,5 @@
+rsa_only jwx v1 jwk.Parse: OK len 1
+akp_first jwx v1 jwk.Parse: ERR failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (AKP)
+akp_last jwx v1 jwk.Parse: ERR failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (AKP)
+grease_kty_last jwx v1 jwk.Parse: ERR failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (GREASE-7a1f)
+grease_crv_last jwx v1 jwk.Parse: OK len 2

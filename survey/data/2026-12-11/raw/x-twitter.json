@@ -1,0 +1,11 @@
+{
+  "discovery": {
+    "url": "https://x.com/.well-known/openid-configuration",
+    "finalUrl": "https://x.com/.well-known/openid-configuration",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "no-cache, private, must-revalidate, pre-check=0, post-check=0",
+    "bytes": 315268,
+    "json": null
+  }
+}

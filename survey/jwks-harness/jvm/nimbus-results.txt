@@ -1,0 +1,126 @@
+### nimbus-jose-jwt 10.11.1
+P-alg-RS384	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-RS384	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-absent	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-alg-absent	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-dup-kid-wrong-first	token-kid.jwt	parsed=[RSA:rsa-1, RSA:rsa-1]	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:rsa-1]	PASS
+P-kid-absent	token-kid.jwt	parsed=[RSA:null]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-absent	token-nokid.jwt	parsed=[RSA:null]	PASS
+P-kid-other	token-kid.jwt	parsed=[RSA:other]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-other	token-nokid.jwt	parsed=[RSA:other]	PASS
+P-kty-oct-first	token-kid.jwt	parsed=[oct:hs, RSA:rsa-1]	PASS
+P-kty-oct-first	token-nokid.jwt	parsed=[oct:hs, RSA:rsa-1]	PASS
+P-no-use-no-ops	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-no-use-no-ops	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-encrypt-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-encrypt-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-sign-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-sign-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-unknown-only	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid JWK operation: urn:x:grease
+P-ops-verify-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-verify-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-unreg-members	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-unreg-members	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-enc-ops-verify	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-enc	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-enc	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-sig-ops-encrypt	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-sig-ops-verify	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-sig-ops-verify	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-unknown	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-unknown	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-x5c-garbage	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid X.509 certificate chain "x5c": Invalid X.509 certificate at position 0: Could not parse certificate: java.io.IOException: Empty input
+S0-baseline	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S0-baseline	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-kid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-first	token-nokid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-last	token-kid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S3-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S4-crv-first	token-kid.jwt	parsed=[EC:grease-3, RSA:rsa-1]	PASS
+S4-crv-first	token-nokid.jwt	parsed=[EC:grease-3, RSA:rsa-1]	PASS
+S4-crv-last	token-kid.jwt	parsed=[RSA:rsa-1, EC:grease-3]	PASS
+S4-crv-last	token-nokid.jwt	parsed=[RSA:rsa-1, EC:grease-3]	PASS
+### nimbus-jose-jwt 10.10
+P-alg-RS384	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-RS384	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-absent	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-alg-absent	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-dup-kid-wrong-first	token-kid.jwt	parsed=[RSA:rsa-1, RSA:rsa-1]	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:rsa-1]	PASS
+P-kid-absent	token-kid.jwt	parsed=[RSA:null]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-absent	token-nokid.jwt	parsed=[RSA:null]	PASS
+P-kid-other	token-kid.jwt	parsed=[RSA:other]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-other	token-nokid.jwt	parsed=[RSA:other]	PASS
+P-kty-oct-first	token-kid.jwt	parsed=[oct:hs, RSA:rsa-1]	PASS
+P-kty-oct-first	token-nokid.jwt	parsed=[oct:hs, RSA:rsa-1]	PASS
+P-no-use-no-ops	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-no-use-no-ops	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-encrypt-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-encrypt-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-sign-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-sign-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-unknown-only	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid JWK operation: urn:x:grease
+P-ops-verify-only	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-ops-verify-only	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-unreg-members	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-unreg-members	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-enc-ops-verify	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-enc	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-enc	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-sig-ops-encrypt	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-sig-ops-verify	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-sig-ops-verify	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+P-use-unknown	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-unknown	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-x5c-garbage	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid X.509 certificate chain "x5c": Invalid X.509 certificate at position 0: Could not parse certificate: java.io.IOException: Empty input
+S0-baseline	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S0-baseline	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-kid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-first	token-nokid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-last	token-kid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S3-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S4-crv-first	SET-PARSE-FAIL	Invalid JWK at position 0: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+S4-crv-last	SET-PARSE-FAIL	Invalid JWK at position 1: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+### 10.9.1
+S0-baseline	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-nokid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S4-crv-first	SET-PARSE-FAIL	Invalid JWK at position 0: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+S4-crv-last	SET-PARSE-FAIL	Invalid JWK at position 1: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+S1-akp-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-kid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+### 10.4
+S0-baseline	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S1-akp-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-last	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-nokid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS
+S3-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-2]	PASS
+S4-crv-first	SET-PARSE-FAIL	Invalid JWK at position 0: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+S4-crv-last	SET-PARSE-FAIL	Invalid JWK at position 1: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+S1-akp-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S2-kty-first	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S3-alg-first	token-kid.jwt	parsed=[RSA:grease-2, RSA:rsa-1]	PASS

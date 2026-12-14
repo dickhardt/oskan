@@ -1,0 +1,13 @@
+{
+  "discovery": {
+    "url": "https://mastodon.social/.well-known/openid-configuration",
+    "finalUrl": "https://mastodon.social/.well-known/openid-configuration",
+    "status": 404,
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "private, no-store",
+    "bytes": 21,
+    "json": {
+      "error": "Not Found"
+    }
+  }
+}

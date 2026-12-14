@@ -1,0 +1,7 @@
+=== helpers GOTOOLCHAIN=go1.26.12
+package h/helpers
+	imports github.com/lestrrat-go/jwx/v4/jwk
+	imports encoding/json/jsontext: build constraints exclude all Go files in ~/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.darwin-arm64/src/encoding/json/jsontext
+package h/helpers
+	imports github.com/lestrrat-go/jwx/v4/jwk
+	imports encoding/json/v2: build constraints exclude all Go files in ~/go/pkg/mod/golang.org/toolchain@v0.0.1-go1.26.12.darwin-arm64/src/encoding/json/v2

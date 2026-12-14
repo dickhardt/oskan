@@ -1,0 +1,34 @@
+# ruby-jwt 3.4.0
+k2048/K3-3072-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/K3-3072-first	JWK::Set.new kids	OK ["rsa-3k", "rsa-1"]
+k2048/K3-3072-first	JWK.import loop, then rsa-1	OK verified
+k2048/K3-3072-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/K3-3072-last	JWK::Set.new kids	OK ["rsa-1", "rsa-3k"]
+k2048/K3-3072-last	JWK.import loop, then rsa-1	OK verified
+k2048/O-oskan-rsa-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/O-oskan-rsa-first	JWK::Set.new kids	OK ["rsa-1", "grease-2", "grease-3", "grease-4"]
+k2048/O-oskan-rsa-first	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048/O-oskan-rsa-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/O-oskan-rsa-last	JWK::Set.new kids	OK ["grease-2", "grease-4", "grease-3", "rsa-1"]
+k2048/O-oskan-rsa-last	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048/S0	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/S0	JWK::Set.new kids	OK ["rsa-1"]
+k2048/S0	JWK.import loop, then rsa-1	OK verified
+k2048/U-use-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/U-use-first	JWK::Set.new kids	OK ["grease-4", "rsa-1"]
+k2048/U-use-first	JWK.import loop, then rsa-1	OK verified
+k2048/U-use-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048/U-use-last	JWK::Set.new kids	OK ["rsa-1", "grease-4"]
+k2048/U-use-last	JWK.import loop, then rsa-1	OK verified
+k2048-ualg/U-use-alg-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-ualg/U-use-alg-first	JWK::Set.new kids	OK ["grease-4", "rsa-1"]
+k2048-ualg/U-use-alg-first	JWK.import loop, then rsa-1	OK verified
+k2048-ualg/U-use-alg-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-ualg/U-use-alg-last	JWK::Set.new kids	OK ["rsa-1", "grease-4"]
+k2048-ualg/U-use-alg-last	JWK.import loop, then rsa-1	OK verified
+k3072/S0	JWT.decode(jwks: JWK::Set)	OK verified
+k3072/S0	JWK::Set.new kids	OK ["rsa-1"]
+k3072/S0	JWK.import loop, then rsa-1	OK verified
+k4096/S0	JWT.decode(jwks: JWK::Set)	OK verified
+k4096/S0	JWK::Set.new kids	OK ["rsa-1"]
+k4096/S0	JWK.import loop, then rsa-1	OK verified

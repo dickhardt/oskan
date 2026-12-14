@@ -1,0 +1,12 @@
+### mldsa44 openjdk version "27.0.1.1" 2026-11-17
+            JWKSource<SecurityContext> src = new ImmutableJWKSet<>(JWKSet.load(new URL(uri)));
+M-pq-first	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-pq-first	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+### mldsa44-badsig openjdk version "27.0.1.1" 2026-11-17
+            JWKSource<SecurityContext> src = new ImmutableJWKSet<>(JWKSet.load(new URL(uri)));
+M-pq-first	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-pq-first	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found

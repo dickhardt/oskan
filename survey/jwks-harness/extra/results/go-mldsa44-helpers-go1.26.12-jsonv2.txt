@@ -1,0 +1,20 @@
+=== helpers/mldsa GOTOOLCHAIN=go1.26.12 GOEXPERIMENT=jsonv2
+# runtime go1.26.12-X:jsonv2
+M-pq-first.json    id_token.jwt         jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-pq-first.json    id_token.jwt         keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-pq-first.json    id_token_badsig.jwt  jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-pq-first.json    id_token_badsig.jwt  keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-pq-first.json    id_token_nokid.jwt   jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-pq-first.json    id_token_nokid.jwt   keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token.jwt         jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-rsa-first.json   id_token.jwt         keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token_badsig.jwt  jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-rsa-first.json   id_token_badsig.jwt  keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token_nokid.jwt   jwx v4.7.2               FAIL: jws.Verify: failed to parse jws: jws.Parse: failed to parse compact format: failed to parse JOSE headers: json: cannot unmarshal JSON object into Go jws.stdHeaders: failed to decode value for key alg: json: cannot unmarshal JSON string into Go jwa.SignatureAlgorithm within "/alg": unknown SignatureAlgorithm: "ML-DSA-44"
+M-rsa-first.json   id_token_nokid.jwt   keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage

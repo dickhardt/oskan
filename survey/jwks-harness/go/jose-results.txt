@@ -1,0 +1,189 @@
+# dep github.com/go-jose/go-jose/v4 v4.1.4 go1.27.4
+X-OKP-Ed448.json                     set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-badlen.json                     set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S2-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S3-noalg-badn.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S4-alg-ES256.json                  set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3') ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-dup-kid-badfirst.json              set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: error in cryptographic primitive
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-keyops-string.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-two-nokid-badfirst.json            set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="",use="") ; ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+X-x5c-match-other.json               set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="other",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-x5c-mismatch-on-signing-key.json   set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match)
+X-x5c-mismatch-other.json            set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-alg-PS256.json                     set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="PS256",use="sig")
+P-keyops-encrypt-only.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-keyops-verify-only.json            set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-kid-other.json                     set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="other",alg="RS256",use="sig")
+P-no-alg.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="",use="sig")
+P-no-kid.json                        set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+P-no-use.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-unregistered-member.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-use-enc.json                       set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="enc")
+P-use-sig-keyops-encrypt.json        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S0.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S1-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported key type/format)
+S1.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S2-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported key type/format)
+S2.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S3-last.json                         set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="")
+S3.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S4-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3')
+S4.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3') ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+# dep github.com/go-jose/go-jose/v4 v4.1.8 go1.27.4
+X-OKP-Ed448.json                     set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-badlen.json                     set-unmarshal FAIL: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length | -
+    keys: ERR(go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S2-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S3-noalg-badn.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S4-alg-ES256.json                  set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3') ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-dup-kid-badfirst.json              set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: error in cryptographic primitive
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-keyops-string.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-two-nokid-badfirst.json            set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="",use="") ; ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+X-x5c-match-other.json               set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="other",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-x5c-mismatch-on-signing-key.json   set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match)
+X-x5c-mismatch-other.json            set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-alg-PS256.json                     set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="PS256",use="sig")
+P-keyops-encrypt-only.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-keyops-verify-only.json            set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-kid-other.json                     set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="other",alg="RS256",use="sig")
+P-no-alg.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="",use="sig")
+P-no-kid.json                        set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+P-no-use.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-unregistered-member.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-use-enc.json                       set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="enc")
+P-use-sig-keyops-encrypt.json        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S0.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S1-last.json                         set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*mldsa.PublicKey,kid="pq-1",alg="ML-DSA-65",use="sig")
+S1.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*mldsa.PublicKey,kid="pq-1",alg="ML-DSA-65",use="sig") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S2-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported key type/format)
+S2.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported key type/format | -
+    keys: ERR(go-jose/go-jose: unsupported key type/format) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S3-last.json                         set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="")
+S3.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S4-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3')
+S4.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' | -
+    keys: ERR(go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3') ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.27.4
+X-OKP-Ed448.json                     set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-badlen.json                     set-unmarshal FAIL: go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length | -
+    keys: ERR(go-jose/go-jose: invalid ML-DSA public key: mldsa: invalid public key length) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S1-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S2-noalg.json                      set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S3-noalg-badn.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-S4-alg-ES256.json                  set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-dup-kid-badfirst.json              set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: error in cryptographic primitive
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-keyops-string.json                 set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-two-nokid-badfirst.json            set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="",use="") ; ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+X-x5c-match-other.json               set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="other",alg="",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+X-x5c-mismatch-on-signing-key.json   set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match)
+X-x5c-mismatch-other.json            set-unmarshal FAIL: go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match | -
+    keys: ERR(go-jose/go-jose: invalid JWK, public keys in key and x5c fields do not match) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-alg-PS256.json                     set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="PS256",use="sig")
+P-keyops-encrypt-only.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-keyops-verify-only.json            set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-kid-other.json                     set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="other",alg="RS256",use="sig")
+P-no-alg.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="",use="sig")
+P-no-kid.json                        set-unmarshal OK | Verify(JSONWebKeySet) FAIL: go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="",alg="RS256",use="sig")
+P-no-use.json                        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="")
+P-unregistered-member.json           set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+P-use-enc.json                       set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="enc")
+P-use-sig-keyops-encrypt.json        set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S0.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S1-last.json                         set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*mldsa.PublicKey,kid="pq-1",alg="ML-DSA-65",use="sig")
+S1.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*mldsa.PublicKey,kid="pq-1",alg="ML-DSA-65",use="sig") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S2-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+S2.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S3-last.json                         set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="")
+S3.json                              set-unmarshal OK | Verify(JSONWebKeySet) PASS
+    keys: ok(*rsa.PublicKey,kid="grease-2",alg="urn:openid:params:oskan:grease:77f1",use="") ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")
+S4-last.json                         set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+S4.json                              set-unmarshal FAIL: go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size | -
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1",alg="RS256",use="sig")

@@ -1,0 +1,3 @@
+### rust
+### rust badsig
+rust openidconnect 4.1.0: CoreIdToken::from_str panicked in harness (unwrap) with: Error("Failed to parse header JSON: Error(\"unrecognized JSON Web Algorithm `ML-DSA-44`\", line: 1, column: 18)") — same for id_token_badsig.jwt and id_token_nokid.jwt; the set parsed (S0 control).

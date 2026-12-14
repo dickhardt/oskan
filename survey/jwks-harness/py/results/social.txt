@@ -1,0 +1,59 @@
+PASS S1-before                                ok
+PASS S1-after                                 ok
+FAIL S1-before-nokid                          social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+PASS S1-after-nokid                           ok
+PASS S2-before                                ok
+PASS S2-after                                 ok
+FAIL S2-before-nokid                          social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+PASS S2-after-nokid                           ok
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+PASS S3-after-nokid                           ok
+PASS S4-before                                ok
+PASS S4-after                                 ok
+FAIL S4-before-nokid                          social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+PASS S4-after-nokid                           ok
+PASS X:extra-unknown-kty-no-kid               ok
+PASS X:extra-use-unknown                      ok
+PASS X:extra-keyops-unknown                   ok
+PASS X:extra-use-sig+keyops-encrypt           ok
+PASS X:extra-rsa-missing-n                    ok
+PASS X:extra-rsa-even-n                       ok
+PASS X:extra-okp-unknown-crv                  ok
+PASS X:extra-ec-p256-off-curve                ok
+PASS X:extra-ec-p256-valid                    ok
+PASS X:extra-kty-non-string                   ok
+PASS P:baseline                               ok
+PASS P:baseline-nokid-token                   ok
+PASS P:nokid-token-2rsa                       ok
+PASS P:nokid-token-2rsa-rev                   ok
+FAIL P:key-without-kid                        social_core.exceptions.AuthResponseError: The authentication response signature could not be verified. @ social_core/backends/open_id_connect.py:694 decode_and_validate_id_token
+FAIL P:key-without-kid+other                  social_core.exceptions.AuthResponseError: The authentication response signature could not be verified. @ social_core/backends/open_id_connect.py:694 decode_and_validate_id_token
+PASS P:nokid-token-key-without-kid+other      ok
+PASS P:dup-kid-wrong-first                    ok
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              social_core.exceptions.AuthResponseError: The authentication response signature could not be verified. @ social_core/backends/open_id_connect.py:694 decode_and_validate_id_token
+FAIL P:alg-PS256                              social_core.exceptions.AuthResponseError: The authentication response signature could not be verified. @ social_core/backends/open_id_connect.py:694 decode_and_validate_id_token
+FAIL P:alg-unknown                            social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+PASS P:use-absent                             ok
+PASS P:use-enc                                ok
+PASS P:use-unknown                            ok
+PASS P:keyops-only-verify                     ok
+PASS P:keyops-only-sign                       ok
+PASS P:keyops-only-encrypt                    ok
+PASS P:keyops-only-unknown                    ok
+PASS P:keyops-verify+unknown                  ok
+PASS P:use-sig+keyops-verify                  ok
+PASS P:use-sig+keyops-encrypt                 ok
+PASS P:use-enc+keyops-verify                  ok
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+PASS P:use-enc-other-first-samekid            ok
+PASS P:nokid-token-single-use-enc             ok
+FAIL P:nokid-token-single-alg-RS384           social_core.exceptions.AuthResponseError: The authentication response signature could not be verified. @ social_core/backends/open_id_connect.py:694 decode_and_validate_id_token
+PASS P:nokid-token-single-keyops-sign         ok
+FAIL P:kty-EC-kid-rsa1-first                  social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token

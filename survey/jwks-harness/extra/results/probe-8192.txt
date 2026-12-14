@@ -1,0 +1,52 @@
+## rust
+S0.json: kept=["rsa-1/RSA"]
+    kid-token: Err("SignatureVerification(InvalidKey(\"modulus too large\"))")
+    nokid-token: Err("SignatureVerification(InvalidKey(\"modulus too large\"))")
+## js
+k8192	S0	kid	jose@4.15.9 createLocalJWKSet	PASS
+k8192	S0	kid	jose@6.3.1 createLocalJWKSet	PASS
+k8192	S0	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k8192	S0	kid	openid-client@5.7.1 callback(id_token)	PASS
+k8192	S0	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k8192	S0	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k8192	S0	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k8192	S0	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k8192	S0	kid	REPLICA okta-auth-js@8.0.1	PASS
+k8192	S0	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+## py
+authlib110: FAIL S0                                       joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+cryptojwt: PASS S0                                       ok
+idpy: PASS S0                                       ok
+mdo: PASS S0                                       ok
+pyoidc: PASS S0                                       ok
+pyjwt_client: PASS S0                                       ok
+pyjwt_set: PASS S0                                       ok
+social: PASS S0                                       ok
+## rb
+S0                         parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+## helpers node
+k8192/S0	jwk-to-pem loop over keys, then rsa-1	OK verified
+k8192/S0	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k8192/S0	jwk-to-pem(keys[0])	OK verified
+k8192/S0	jwk-to-pem on kid match only	OK verified
+k8192/S0	rsa-pem-from-mod-exp loop	OK verified
+k8192/S0	node-jose JWK.asKeyStore + JWS verify	OK verified (1 keys)
+k8192/S0	jwks-rsa getSigningKey(rsa-1)	OK verified
+k8192/S0	jwks-rsa getSigningKeys	OK rsa-1
+## helpers py
+/private/tmp/claude-501/s/691812193821/scratchpad/extra/helpers/py_extra.py:12: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey, jwt as ajwt
+# PyJWT 2.15.1 authlib 1.9.11
+k8192/S0	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k8192/S0	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k8192/S0	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k8192/S0	jwcrypto JWKSet.from_json + verify	OK verified
+k8192/S0	python-jose jwk.construct loop	OK verified
+k8192/S0	authlib JsonWebKey.import_key_set + jwt.decode	OK verified
+k8192/S0	joserfc KeySet.import_key_set + jws	THROW ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes.
+## helpers rb
+# ruby-jwt 3.4.0
+k8192/S0	JWT.decode(jwks: JWK::Set)	OK verified
+k8192/S0	JWK::Set.new kids	OK ["rsa-1"]
+k8192/S0	JWK.import loop, then rsa-1	OK verified

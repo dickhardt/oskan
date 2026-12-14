@@ -1,0 +1,11 @@
+{
+  "discovery": {
+    "url": "https://api.instagram.com/.well-known/openid-configuration",
+    "finalUrl": "https://api.instagram.com/.well-known/openid-configuration",
+    "status": 404,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "private, no-cache, no-store, must-revalidate",
+    "bytes": 20445,
+    "json": null
+  }
+}

@@ -1,0 +1,12 @@
+json-jwt 1.17.2 openid_connect 2.5.0 omniauth_openid_connect 0.8.2
+A-noalg-first              parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+A-noalg-last               parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+B-both-first               parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+B-both-last                parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+K-keyops-first             parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+K-keyops-last              parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O6-first                   parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O6-last                    parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O6B-first                  parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O6B-last                   parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+S0                         parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound

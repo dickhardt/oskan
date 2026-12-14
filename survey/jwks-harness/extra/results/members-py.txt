@@ -1,0 +1,96 @@
+### authlib110
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+FAIL O6-first                                 builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:84 import_public_key
+FAIL O6-last                                  joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL O6B-first                                builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:84 import_public_key
+FAIL O6B-last                                 joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+### cryptojwt
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+FAIL B-both-first                             builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL B-both-last                              builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL O6-first                                 builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6-last                                  builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6B-first                                builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6B-last                                 builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+### idpy
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+FAIL B-both-first                             builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL B-both-last                              builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL O6-first                                 builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6-last                                  builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6B-first                                builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O6B-last                                 builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+### mdo
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+PASS O6-first                                 ok
+PASS O6-last                                  ok
+PASS O6B-first                                ok
+PASS O6B-last                                 ok
+### pyoidc
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+PASS O6-first                                 ok
+PASS O6-last                                  ok
+PASS O6B-first                                ok
+PASS O6B-last                                 ok
+### pyjwt_client
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+PASS O6-first                                 ok
+PASS O6-last                                  ok
+PASS O6B-first                                ok
+PASS O6B-last                                 ok
+### pyjwt_set
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+PASS O6-first                                 ok
+PASS O6-last                                  ok
+PASS O6B-first                                ok
+PASS O6B-last                                 ok
+### social
+PASS S0                                       ok
+PASS A-noalg-first                            ok
+PASS A-noalg-last                             ok
+PASS K-keyops-first                           ok
+PASS K-keyops-last                            ok
+PASS B-both-first                             ok
+PASS B-both-last                              ok
+PASS O6-first                                 ok
+PASS O6-last                                  ok
+PASS O6B-first                                ok
+PASS O6B-last                                 ok

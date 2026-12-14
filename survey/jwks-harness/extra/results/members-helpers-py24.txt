@@ -1,0 +1,34 @@
+# PyJWT 2.4.0 
+k2048-members/A-noalg-first	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/A-noalg-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidSignatureError: Signature verification failed
+k2048-members/A-noalg-first	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/A-noalg-last	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/A-noalg-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/A-noalg-last	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/B-both-first	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/B-both-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidSignatureError: Signature verification failed
+k2048-members/B-both-first	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/B-both-last	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/B-both-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/B-both-last	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/K-keyops-first	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/K-keyops-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidSignatureError: Signature verification failed
+k2048-members/K-keyops-first	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/K-keyops-last	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/K-keyops-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/K-keyops-last	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048-members/O6-first	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/O6-first	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048-members/O6-last	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6-last	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048-members/O6B-first	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6B-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/O6B-first	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048-members/O6B-last	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6B-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidKeyError: Not an RSA key
+k2048-members/O6B-last	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048-members/S0	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048-members/S0	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048-members/S0	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified

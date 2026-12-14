@@ -1,0 +1,38 @@
+### k2048 inline
+/private/tmp/claude-501/s/691812193821/scratchpad/harness-jvm/KeycloakRun.java:21: warning: [deprecation] Use in JWK has been deprecated
+          w = JWKSUtils.getKeyWrappersForUse(jwks, JWK.Use.SIG, useWhenNull);
+                                                      ^
+1 warning
+K3-3072-first	token-kid.jwt	loaded=[RSA:rsa-3k:alg=RS256, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+K3-3072-first	token-nokid.jwt	loaded=[RSA:rsa-3k:alg=RS256, RSA:rsa-1:alg=RS256]	FAIL org.keycloak.common.VerificationException: Signing failed
+K3-3072-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-3k:alg=RS256]	PASS (kid=rsa-1)
+K3-3072-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-3k:alg=RS256]	PASS (kid=rsa-1)
+O-oskan-rsa-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+O-oskan-rsa-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+O-oskan-rsa-last	token-kid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+O-oskan-rsa-last	token-nokid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+### k3072 inline
+/private/tmp/claude-501/s/691812193821/scratchpad/harness-jvm/KeycloakRun.java:21: warning: [deprecation] Use in JWK has been deprecated
+          w = JWKSUtils.getKeyWrappersForUse(jwks, JWK.Use.SIG, useWhenNull);
+                                                      ^
+1 warning
+S0	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+### k4096 inline
+/private/tmp/claude-501/s/691812193821/scratchpad/harness-jvm/KeycloakRun.java:21: warning: [deprecation] Use in JWK has been deprecated
+          w = JWKSUtils.getKeyWrappersForUse(jwks, JWK.Use.SIG, useWhenNull);
+                                                      ^
+1 warning
+S0	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+### k2048-ualg inline
+U-use-alg-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-alg-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-alg-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+U-use-alg-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)

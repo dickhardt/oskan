@@ -1,0 +1,16 @@
+### mldsa44 openjdk version "27.0.1.1" 2026-11-17
+M-pq-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+Exception in thread "main" org.jose4j.lang.InvalidAlgorithmException: ML-DSA-44 is an unknown, unsupported or unavailable alg algorithm (not one of [none, HS256, HS384, HS512, EdDSA, ES256, ES384, ES512, RS256, RS384, RS512, PS256, PS384, PS512]).
+	at org.jose4j.jwa.AlgorithmFactory.getAlgorithm(AlgorithmFactory.java:52)
+	at org.jose4j.jws.JsonWebSignature.getAlgorithm(JsonWebSignature.java:285)
+	at org.jose4j.jws.JsonWebSignature.getAlgorithmNoConstraintCheck(JsonWebSignature.java:267)
+	at org.jose4j.jws.JsonWebSignature.getKeyType(JsonWebSignature.java:389)
+	at Jose4jRun.main(Jose4jRun.java:32)
+### mldsa44-badsig openjdk version "27.0.1.1" 2026-11-17
+M-pq-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+Exception in thread "main" org.jose4j.lang.InvalidAlgorithmException: ML-DSA-44 is an unknown, unsupported or unavailable alg algorithm (not one of [none, HS256, HS384, HS512, EdDSA, ES256, ES384, ES512, RS256, RS384, RS512, PS256, PS384, PS512]).
+	at org.jose4j.jwa.AlgorithmFactory.getAlgorithm(AlgorithmFactory.java:52)
+	at org.jose4j.jws.JsonWebSignature.getAlgorithm(JsonWebSignature.java:285)
+	at org.jose4j.jws.JsonWebSignature.getAlgorithmNoConstraintCheck(JsonWebSignature.java:267)
+	at org.jose4j.jws.JsonWebSignature.getKeyType(JsonWebSignature.java:389)
+	at Jose4jRun.main(Jose4jRun.java:32)

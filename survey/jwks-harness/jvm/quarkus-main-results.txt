@@ -1,0 +1,54 @@
+P-alg-RS384	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+P-alg-RS384	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-alg-absent	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+P-alg-absent	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-dup-kid-wrong-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-1:use=sig]	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-kid-absent	token-kid.jwt	parsed=[RSA:null:use=sig]	FAIL unresolvable (tryAll=false)
+P-kid-absent	token-nokid.jwt	parsed=[RSA:null:use=sig]	PASS
+P-kid-other	token-kid.jwt	parsed=[RSA:other:use=sig]	FAIL unresolvable (tryAll=false)
+P-kid-other	token-nokid.jwt	parsed=[RSA:other:use=sig]	FAIL unresolvable (tryAll=false)
+P-kty-oct-first	token-kid.jwt	parsed=[oct:hs:use=null, RSA:rsa-1:use=sig]	PASS
+P-kty-oct-first	token-nokid.jwt	parsed=[oct:hs:use=null, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-no-use-no-ops	token-kid.jwt	parsed=[RSA:rsa-1:use=null]	PASS
+P-no-use-no-ops	token-nokid.jwt	parsed=[RSA:rsa-1:use=null]	FAIL unresolvable (tryAll=false)
+P-ops-encrypt-only	token-kid.jwt	parsed=[RSA:rsa-1:use=null]	PASS
+P-ops-encrypt-only	token-nokid.jwt	parsed=[RSA:rsa-1:use=null]	FAIL unresolvable (tryAll=false)
+P-ops-sign-only	token-kid.jwt	parsed=[RSA:rsa-1:use=null]	PASS
+P-ops-sign-only	token-nokid.jwt	parsed=[RSA:rsa-1:use=null]	FAIL unresolvable (tryAll=false)
+P-ops-unknown-only	token-kid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-ops-unknown-only	token-nokid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-ops-verify-only	token-kid.jwt	parsed=[RSA:rsa-1:use=null]	PASS
+P-ops-verify-only	token-nokid.jwt	parsed=[RSA:rsa-1:use=null]	FAIL unresolvable (tryAll=false)
+P-unreg-members	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+P-unreg-members	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-use-enc-ops-verify	token-kid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-use-enc-ops-verify	token-nokid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-use-enc	token-kid.jwt	parsed=[RSA:rsa-1:use=enc]	FAIL unresolvable (tryAll=false)
+P-use-enc	token-nokid.jwt	parsed=[RSA:rsa-1:use=enc]	FAIL unresolvable (tryAll=false)
+P-use-sig-ops-encrypt	token-kid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-use-sig-ops-encrypt	token-nokid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-use-sig-ops-verify	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+P-use-sig-ops-verify	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+P-use-unknown	token-kid.jwt	parsed=[RSA:rsa-1:use=urn:x:grease]	FAIL unresolvable (tryAll=false)
+P-use-unknown	token-nokid.jwt	parsed=[RSA:rsa-1:use=urn:x:grease]	FAIL unresolvable (tryAll=false)
+P-x5c-garbage	token-kid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+P-x5c-garbage	token-nokid.jwt	parsed=[]	FAIL unresolvable (tryAll=false)
+S0-baseline	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0-baseline	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S1-akp-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S1-akp-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S1-akp-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S1-akp-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S2-kty-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S2-kty-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S2-kty-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S2-kty-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S3-alg-first	token-kid.jwt	parsed=[RSA:grease-2:use=null, RSA:rsa-1:use=sig]	PASS
+S3-alg-first	token-nokid.jwt	parsed=[RSA:grease-2:use=null, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S3-alg-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null]	PASS
+S3-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null]	FAIL unresolvable (tryAll=false)
+S4-crv-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S4-crv-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S4-crv-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S4-crv-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)

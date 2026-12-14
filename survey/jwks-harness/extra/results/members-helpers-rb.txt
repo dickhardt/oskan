@@ -1,0 +1,34 @@
+# ruby-jwt 3.4.0
+k2048-members/A-noalg-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/A-noalg-first	JWK::Set.new kids	OK ["grease-5", "rsa-1"]
+k2048-members/A-noalg-first	JWK.import loop, then rsa-1	OK verified
+k2048-members/A-noalg-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/A-noalg-last	JWK::Set.new kids	OK ["rsa-1", "grease-5"]
+k2048-members/A-noalg-last	JWK.import loop, then rsa-1	OK verified
+k2048-members/B-both-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/B-both-first	JWK::Set.new kids	OK ["grease-6", "rsa-1"]
+k2048-members/B-both-first	JWK.import loop, then rsa-1	OK verified
+k2048-members/B-both-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/B-both-last	JWK::Set.new kids	OK ["rsa-1", "grease-6"]
+k2048-members/B-both-last	JWK.import loop, then rsa-1	OK verified
+k2048-members/K-keyops-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/K-keyops-first	JWK::Set.new kids	OK ["grease-6", "rsa-1"]
+k2048-members/K-keyops-first	JWK.import loop, then rsa-1	OK verified
+k2048-members/K-keyops-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/K-keyops-last	JWK::Set.new kids	OK ["rsa-1", "grease-6"]
+k2048-members/K-keyops-last	JWK.import loop, then rsa-1	OK verified
+k2048-members/O6-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/O6-first	JWK::Set.new kids	OK ["rsa-1", "grease-2", "grease-3", "grease-4", "grease-5", "grease-6"]
+k2048-members/O6-first	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048-members/O6-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/O6-last	JWK::Set.new kids	OK ["grease-2", "grease-6", "grease-4", "grease-5", "grease-3", "rsa-1"]
+k2048-members/O6-last	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048-members/O6B-first	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/O6B-first	JWK::Set.new kids	OK ["rsa-1", "grease-2", "grease-3", "grease-4", "grease-5", "grease-6"]
+k2048-members/O6B-first	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048-members/O6B-last	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/O6B-last	JWK::Set.new kids	OK ["grease-2", "grease-6", "grease-4", "grease-5", "grease-3", "rsa-1"]
+k2048-members/O6B-last	JWK.import loop, then rsa-1	THROW JWT::UnsupportedKeyType: Key type urn:openid:params:oskan:grease:4c7e not supported
+k2048-members/S0	JWT.decode(jwks: JWK::Set)	OK verified
+k2048-members/S0	JWK::Set.new kids	OK ["rsa-1"]
+k2048-members/S0	JWK.import loop, then rsa-1	OK verified

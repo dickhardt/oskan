@@ -1,0 +1,59 @@
+FAIL S1-before                                builtins.KeyError: 'AKP' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S1-after                                 builtins.KeyError: 'AKP' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S1-before-nokid                          builtins.KeyError: 'AKP' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S1-after-nokid                           builtins.KeyError: 'AKP' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S2-before                                builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S2-after                                 builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S2-before-nokid                          builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL S2-after-nokid                           builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL S3-after-nokid                           builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS S4-before                                ok
+PASS S4-after                                 ok
+FAIL S4-before-nokid                          builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL S4-after-nokid                           builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL X:extra-unknown-kty-no-kid               builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+PASS X:extra-use-unknown                      ok
+PASS X:extra-keyops-unknown                   ok
+PASS X:extra-use-sig+keyops-encrypt           ok
+FAIL X:extra-rsa-missing-n                    builtins.ValueError: Missing required field: "n" @ authlib/jose/rfc7517/base_key.py:116 check_required_fields
+PASS X:extra-rsa-even-n                       ok
+PASS X:extra-okp-unknown-crv                  ok
+PASS X:extra-ec-p256-off-curve                ok
+PASS X:extra-ec-p256-valid                    ok
+FAIL X:extra-kty-non-string                   builtins.KeyError: 7 @ authlib/jose/rfc7517/jwk.py:43 import_key
+PASS P:baseline                               ok
+PASS P:baseline-nokid-token                   ok
+FAIL P:nokid-token-2rsa                       builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:nokid-token-2rsa-rev                   builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:key-without-kid                        builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:key-without-kid+other                  builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS P:nokid-token-key-without-kid+other      ok
+FAIL P:dup-kid-wrong-first                    authlib.jose.errors.BadSignatureError: bad_signature:  @ authlib/jose/rfc7515/jws.py:117 deserialize_compact
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:alg-PS256                              builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:alg-unknown                            builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS P:use-absent                             ok
+FAIL P:use-enc                                builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL P:use-unknown                            builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS P:keyops-only-verify                     ok
+FAIL P:keyops-only-sign                       builtins.ValueError: Unsupported key_op "verify" @ authlib/jose/rfc7517/base_key.py:76 check_key_op
+FAIL P:keyops-only-encrypt                    builtins.ValueError: Unsupported key_op "verify" @ authlib/jose/rfc7517/base_key.py:76 check_key_op
+FAIL P:keyops-only-unknown                    builtins.ValueError: Unsupported key_op "verify" @ authlib/jose/rfc7517/base_key.py:76 check_key_op
+PASS P:keyops-verify+unknown                  ok
+PASS P:use-sig+keyops-verify                  ok
+FAIL P:use-sig+keyops-encrypt                 builtins.ValueError: Unsupported key_op "verify" @ authlib/jose/rfc7517/base_key.py:76 check_key_op
+FAIL P:use-enc+keyops-verify                  builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+PASS P:use-enc-other-first-samekid            ok
+FAIL P:nokid-token-single-use-enc             authlib.jose.errors.InvalidUseError: invalid_use: Key 'use' is not valid for your usage @ authlib/jose/rfc7517/base_key.py:85 check_key_op
+PASS P:nokid-token-single-alg-RS384           ok
+FAIL P:nokid-token-single-keyops-sign         builtins.ValueError: Unsupported key_op "verify" @ authlib/jose/rfc7517/base_key.py:76 check_key_op
+FAIL P:kty-EC-kid-rsa1-first                  builtins.KeyError: 0 @ authlib/jose/rfc7517/base_key.py:56 __getitem__

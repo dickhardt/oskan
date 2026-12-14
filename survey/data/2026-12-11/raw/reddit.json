@@ -1,0 +1,11 @@
+{
+  "discovery": {
+    "url": "https://www.reddit.com/.well-known/openid-configuration",
+    "finalUrl": "https://www.reddit.com/.well-known/openid-configuration",
+    "status": 404,
+    "contentType": "text/html; charset=UTF-8",
+    "cacheControl": "private, max-age=3600",
+    "bytes": 32714,
+    "json": null
+  }
+}

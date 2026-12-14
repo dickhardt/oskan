@@ -1,0 +1,59 @@
+PASS S1-before                                ok
+PASS S1-after                                 ok
+FAIL S1-before-nokid                          builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL S1-after-nokid                           builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS S2-before                                ok
+PASS S2-after                                 ok
+FAIL S2-before-nokid                          builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL S2-after-nokid                           builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL S3-after-nokid                           builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS S4-before                                ok
+PASS S4-after                                 ok
+FAIL S4-before-nokid                          builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL S4-after-nokid                           builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS X:extra-unknown-kty-no-kid               ok
+PASS X:extra-use-unknown                      ok
+PASS X:extra-keyops-unknown                   ok
+PASS X:extra-use-sig+keyops-encrypt           ok
+PASS X:extra-rsa-missing-n                    ok
+PASS X:extra-rsa-even-n                       ok
+PASS X:extra-okp-unknown-crv                  ok
+PASS X:extra-ec-p256-off-curve                ok
+PASS X:extra-ec-p256-valid                    ok
+PASS X:extra-kty-non-string                   ok
+PASS P:baseline                               ok
+FAIL P:baseline-nokid-token                   builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:nokid-token-2rsa                       builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:nokid-token-2rsa-rev                   builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:key-without-kid                        builtins.KeyError: 'keyset has no key for kid: rsa-1' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:key-without-kid+other                  builtins.KeyError: 'keyset has no key for kid: rsa-1' @ jwt/api_jwk.py:181 __getitem__
+PASS P:nokid-token-key-without-kid+other      ok
+FAIL P:dup-kid-wrong-first                    jwt.exceptions.InvalidSignatureError: Signature verification failed @ jwt/api_jws.py:446 _verify_signature
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              jwt.exceptions.InvalidAlgorithmError: Token algorithm 'RS256' does not match the key's algorithm 'RS384' @ jwt/api_jws.py:425 _verify_signature
+FAIL P:alg-PS256                              jwt.exceptions.InvalidAlgorithmError: Token algorithm 'RS256' does not match the key's algorithm 'PS256' @ jwt/api_jws.py:425 _verify_signature
+FAIL P:alg-unknown                            jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed? @ jwt/api_jwk.py:163 __init__
+PASS P:use-absent                             ok
+PASS P:use-enc                                ok
+PASS P:use-unknown                            ok
+PASS P:keyops-only-verify                     ok
+PASS P:keyops-only-sign                       ok
+PASS P:keyops-only-encrypt                    ok
+PASS P:keyops-only-unknown                    ok
+PASS P:keyops-verify+unknown                  ok
+PASS P:use-sig+keyops-verify                  ok
+PASS P:use-sig+keyops-encrypt                 ok
+PASS P:use-enc+keyops-verify                  ok
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+FAIL P:use-enc-other-first-samekid            jwt.exceptions.InvalidSignatureError: Signature verification failed @ jwt/api_jws.py:446 _verify_signature
+FAIL P:nokid-token-single-use-enc             builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:nokid-token-single-alg-RS384           builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:nokid-token-single-keyops-sign         builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL P:kty-EC-kid-rsa1-first                  jwt.exceptions.InvalidAlgorithmError: Token algorithm 'RS256' does not match the key's algorithm 'ES256' @ jwt/api_jws.py:425 _verify_signature

@@ -1,0 +1,35 @@
+### k2048 
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+K3-3072-first	token-kid.jwt	parsed=[RSA:rsa-3k:use=sig, RSA:rsa-1:use=sig]	PASS
+K3-3072-first	token-nokid.jwt	parsed=[RSA:rsa-3k:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+K3-3072-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-3k:use=sig]	PASS
+K3-3072-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-3k:use=sig]	FAIL unresolvable (tryAll=false)
+O-oskan-rsa-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+O-oskan-rsa-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)
+O-oskan-rsa-last	token-kid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+O-oskan-rsa-last	token-nokid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-first	token-kid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+U-use-first	token-nokid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+U-use-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)
+### k3072 
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+### k4096 
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+### k2048-ualg 
+U-use-alg-first	token-kid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+U-use-alg-first	token-nokid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-alg-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+U-use-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)

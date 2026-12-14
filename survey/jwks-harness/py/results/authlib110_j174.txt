@@ -1,0 +1,59 @@
+FAIL S1-before                                joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'AKP' @ joserfc/_keys.py:71 import_key
+FAIL S1-after                                 joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'AKP' @ joserfc/_keys.py:71 import_key
+FAIL S1-before-nokid                          joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'AKP' @ joserfc/_keys.py:71 import_key
+FAIL S1-after-nokid                           joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'AKP' @ joserfc/_keys.py:71 import_key
+FAIL S2-before                                joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'urn:openid:params:oskan:grease:4c7e' @ joserfc/_keys.py:71 import_key
+FAIL S2-after                                 joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'urn:openid:params:oskan:grease:4c7e' @ joserfc/_keys.py:71 import_key
+FAIL S2-before-nokid                          joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'urn:openid:params:oskan:grease:4c7e' @ joserfc/_keys.py:71 import_key
+FAIL S2-after-nokid                           joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'urn:openid:params:oskan:grease:4c7e' @ joserfc/_keys.py:71 import_key
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:149 get_by_kid
+FAIL S3-after-nokid                           joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:149 get_by_kid
+FAIL S4-before                                builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:86 import_public_key
+FAIL S4-after                                 builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:86 import_public_key
+FAIL S4-before-nokid                          builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:86 import_public_key
+FAIL S4-after-nokid                           builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:86 import_public_key
+FAIL X:extra-unknown-kty-no-kid               joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: 'urn:openid:params:oskan:grease:4c7e' @ joserfc/_keys.py:71 import_key
+FAIL X:extra-use-unknown                      joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL X:extra-keyops-unknown                   joserfc.errors.KeyParameterError: key_parameter: 'key_ops' must be one of ['sign', 'verify', 'encrypt', 'decrypt', 'wrapKey', 'unwrapKey', 'deriveKey', 'deriveBits'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL X:extra-use-sig+keyops-encrypt           joserfc.errors.KeyParameterError: key_parameter: 'use' and 'key_ops' does not match @ joserfc/_rfc7517/models.py:76 validate_dict_key_use_operations
+FAIL X:extra-rsa-missing-n                    joserfc.errors.KeyParameterError: key_parameter: 'n' is required @ joserfc/_rfc7517/models.py:61 validate_dict_key_registry
+PASS X:extra-rsa-even-n                       ok
+FAIL X:extra-okp-unknown-crv                  builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc8037/okp_key.py:85 from_public_bytes
+FAIL X:extra-ec-p256-off-curve                builtins.ValueError: Invalid EC key. Point is not on the curve specified. @ joserfc/_rfc7518/ec_key.py:92 import_public_key
+PASS X:extra-ec-p256-valid                    ok
+FAIL X:extra-kty-non-string                   joserfc.errors.InvalidKeyTypeError: invalid_key_type: Invalid key type: '7' @ joserfc/_keys.py:71 import_key
+PASS P:baseline                               ok
+PASS P:baseline-nokid-token                   ok
+FAIL P:nokid-token-2rsa                       joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:nokid-token-2rsa-rev                   joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:key-without-kid                        joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:key-without-kid+other                  joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:nokid-token-key-without-kid+other      joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:dup-kid-wrong-first                    joserfc.errors.BadSignatureError: bad_signature:  @ joserfc/jws.py:186 deserialize_compact
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:alg-PS256                              joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:alg-unknown                            joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+PASS P:use-absent                             ok
+FAIL P:use-enc                                joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'rsa-1' @ joserfc/_keys.py:149 get_by_kid
+FAIL P:use-unknown                            joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+PASS P:keyops-only-verify                     ok
+FAIL P:keyops-only-sign                       joserfc.errors.UnsupportedKeyOperationError: unsupported_key_operation: Unsupported key_op 'verify' @ joserfc/_rfc7517/models.py:242 check_key_op
+FAIL P:keyops-only-encrypt                    joserfc.errors.UnsupportedKeyOperationError: unsupported_key_operation: Unsupported key_op 'verify' @ joserfc/_rfc7517/models.py:242 check_key_op
+FAIL P:keyops-only-unknown                    joserfc.errors.KeyParameterError: key_parameter: 'key_ops' must be one of ['sign', 'verify', 'encrypt', 'decrypt', 'wrapKey', 'unwrapKey', 'deriveKey', 'deriveBits'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL P:keyops-verify+unknown                  joserfc.errors.KeyParameterError: key_parameter: 'key_ops' must be one of ['sign', 'verify', 'encrypt', 'decrypt', 'wrapKey', 'unwrapKey', 'deriveKey', 'deriveBits'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+PASS P:use-sig+keyops-verify                  ok
+FAIL P:use-sig+keyops-encrypt                 joserfc.errors.KeyParameterError: key_parameter: 'use' and 'key_ops' does not match @ joserfc/_rfc7517/models.py:76 validate_dict_key_use_operations
+FAIL P:use-enc+keyops-verify                  joserfc.errors.KeyParameterError: key_parameter: 'use' and 'key_ops' does not match @ joserfc/_rfc7517/models.py:76 validate_dict_key_use_operations
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+PASS P:use-enc-other-first-samekid            ok
+FAIL P:nokid-token-single-use-enc             joserfc.errors.UnsupportedKeyUseError: unsupported_key_use: This key is designed to be used for 'enc' @ joserfc/_rfc7517/models.py:222 check_use
+FAIL P:nokid-token-single-alg-RS384           joserfc.errors.UnsupportedKeyAlgorithmError: unsupported_key_alg: This key is designed for algorithm 'RS384' @ joserfc/_rfc7517/models.py:232 check_alg
+FAIL P:nokid-token-single-keyops-sign         joserfc.errors.UnsupportedKeyOperationError: unsupported_key_operation: Unsupported key_op 'verify' @ joserfc/_rfc7517/models.py:242 check_key_op
+FAIL P:kty-EC-kid-rsa1-first                  joserfc.errors.InvalidKeyTypeError: invalid_key_type: Algorithm 'RS256' requires 'RSA' key @ joserfc/_rfc7515/model.py:121 check_key

@@ -1,0 +1,26 @@
+PyJWT 2.4.0
+
+## rsa_only
+ PyJWT RSAAlgorithm.from_jwk loop   : OK 
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+
+## akp_first
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): THROW InvalidKeyError: Not an RSA key
+ PyJWT PyJWKSet.from_dict           : THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'AKP', 'alg': 'ML-DSA-44', 'kid': 'm
+
+## akp_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'AKP', 'alg': 'ML-DSA-44', 'kid': 'm
+
+## grease_kty_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'GREASE-7a1f', 'alg': 'GREASE-3c9d',
+
+## grease_crv_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : THROW InvalidKeyError: Invalid curve: GREASE-crv-5e

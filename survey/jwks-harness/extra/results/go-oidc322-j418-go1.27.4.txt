@@ -1,0 +1,73 @@
+=== oidc322-j418 GOTOOLCHAIN=go1.27.4
+# dep github.com/coreos/go-oidc/v3 v3.22.0 go1.27.4
+# dep github.com/go-jose/go-jose/v4 v4.1.8 go1.27.4
+k2048        K3-3072-first.json           kid   PASS
+k2048        K3-3072-first.json           nokid PASS
+k2048        K3-3072-last.json            kid   PASS
+k2048        K3-3072-last.json            nokid PASS
+k2048        O-oskan-rsa-first.json       kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "qpRk-JpZHcGS6l4iWTjwU3RbsymwRMEHQ8uTybfUB3lHSrjbGpsfLwY...
+k2048        O-oskan-rsa-first.json       nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "qpRk-JpZHcGS6l4iWTjwU3RbsymwRMEHQ8uTybfUB3lHSrjbGpsfLwY...
+k2048        O-oskan-rsa-last.json        kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "kty": "urn:openid:params:oskan:grease:4c7e",       "kid": "grease-1",       "alg": "urn:openid:params:oskan:grease:a05d",       "x": "q83vEjRWeJ...
+k2048        O-oskan-rsa-last.json        nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "kty": "urn:openid:params:oskan:grease:4c7e",       "kid": "grease-1",       "alg": "urn:openid:params:oskan:grease:a05d",       "x": "q83vEjRWeJ...
+k2048        S0.json                      kid   PASS
+k2048        S0.json                      nokid PASS
+k2048        U-use-first.json             kid   PASS
+k2048        U-use-first.json             nokid PASS
+k2048        U-use-last.json              kid   PASS
+k2048        U-use-last.json              nokid PASS
+k2048-ualg   S0.json                      kid   PASS
+k2048-ualg   S0.json                      nokid PASS
+k2048-ualg   U-use-alg-first.json         kid   PASS
+k2048-ualg   U-use-alg-first.json         nokid PASS
+k2048-ualg   U-use-alg-last.json          kid   PASS
+k2048-ualg   U-use-alg-last.json          nokid PASS
+k3072        S0.json                      kid   PASS
+k3072        S0.json                      nokid PASS
+k4096        S0.json                      kid   PASS
+k4096        S0.json                      nokid PASS
+fixtures     P-alg-PS256.json             kid   PASS
+fixtures     P-alg-PS256.json             nokid PASS
+fixtures     P-keyops-encrypt-only.json   kid   PASS
+fixtures     P-keyops-encrypt-only.json   nokid PASS
+fixtures     P-keyops-verify-only.json    kid   PASS
+fixtures     P-keyops-verify-only.json    nokid PASS
+fixtures     P-kid-other.json             kid   FAIL: failed to verify signature: failed to verify id token signature
+fixtures     P-kid-other.json             nokid PASS
+fixtures     P-no-alg.json                kid   PASS
+fixtures     P-no-alg.json                nokid PASS
+fixtures     P-no-kid.json                kid   FAIL: failed to verify signature: failed to verify id token signature
+fixtures     P-no-kid.json                nokid PASS
+fixtures     P-no-use.json                kid   PASS
+fixtures     P-no-use.json                nokid PASS
+fixtures     P-unregistered-member.json   kid   PASS
+fixtures     P-unregistered-member.json   nokid PASS
+fixtures     P-use-enc.json               kid   PASS
+fixtures     P-use-enc.json               nokid PASS
+fixtures     P-use-sig-keyops-encrypt.json kid   PASS
+fixtures     P-use-sig-keyops-encrypt.json nokid PASS
+fixtures     S0.json                      kid   PASS
+fixtures     S0.json                      nokid PASS
+fixtures     S1-last.json                 kid   PASS
+fixtures     S1-last.json                 nokid PASS
+fixtures     S1.json                      kid   PASS
+fixtures     S1.json                      nokid PASS
+fixtures     S2-last.json                 kid   PASS
+fixtures     S2-last.json                 nokid PASS
+fixtures     S2.json                      kid   PASS
+fixtures     S2.json                      nokid PASS
+fixtures     S3-last.json                 kid   PASS
+fixtures     S3-last.json                 nokid PASS
+fixtures     S3.json                      kid   PASS
+fixtures     S3.json                      nokid PASS
+fixtures     S4-last.json                 kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "alg": "RS256",       "e": "AQAB",       "kid": "rsa-1",       "kty": "RSA",       "n": "3LCp2eA6JmssROdqj3IZp38dAnu97QJWxN-waucUWq7G3GVxepiol2Sk...
+fixtures     S4-last.json                 nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "alg": "RS256",       "e": "AQAB",       "kid": "rsa-1",       "kty": "RSA",       "n": "3LCp2eA6JmssROdqj3IZp38dAnu97QJWxN-waucUWq7G3GVxepiol2Sk...
+fixtures     S4.json                      kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "crv": "urn:openid:params:oskan:grease:19c3",       "kid": "grease-3",       "kty": "EC",       "x": "6LVWGQ4ECqmqBi76CIAIBRCR_IYEns7g-TH5drEKbZ0...
+fixtures     S4.json                      nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:openid:params:oskan:grease:19c3' {   "keys": [     {       "crv": "urn:openid:params:oskan:grease:19c3",       "kid": "grease-3",       "kty": "EC",       "x": "6LVWGQ4ECqmqBi76CIAIBRCR_IYEns7g-TH5drEKbZ0...
+k2048        L-8192-first.json            kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-8k",       "alg": "RS256",       "use": "sig",       "n": "pqH0O6U6cQh0JxgWGSgaxzy6rlaykstU5veu4Ow1cmT5pVp6fKHFu4gJGSHDjAxPeRQVJhtDUIYZPap3P2AQ...
+k2048        L-8192-first.json            nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-8k",       "alg": "RS256",       "use": "sig",       "n": "pqH0O6U6cQh0JxgWGSgaxzy6rlaykstU5veu4Ow1cmT5pVp6fKHFu4gJGSHDjAxPeRQVJhtDUIYZPap3P2AQ...
+k2048        L-8192-last.json             kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "qpRk-JpZHcGS6l4iWTjwU3RbsymwRMEHQ8uTybfUB3lHSrjbGpsfLwYKYQseEfLDkq2JdT98cOEcgcbF4eSog...
+k2048        L-8192-last.json             nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "qpRk-JpZHcGS6l4iWTjwU3RbsymwRMEHQ8uTybfUB3lHSrjbGpsfLwYKYQseEfLDkq2JdT98cOEcgcbF4eSog...
+k2048        S0.json                      kid   PASS
+k2048        S0.json                      nokid PASS
+k8192        S0.json                      kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "pqH0O6U6cQh0JxgWGSgaxzy6rlaykstU5veu4Ow1cmT5pVp6fKHFu4gJGSHDjAxPeRQVJhtDUIYZPap3P2AQ_...
+k8192        S0.json                      nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid RSA key, modulus too large {   "keys": [     {       "kty": "RSA",       "kid": "rsa-1",       "alg": "RS256",       "use": "sig",       "n": "pqH0O6U6cQh0JxgWGSgaxzy6rlaykstU5veu4Ow1cmT5pVp6fKHFu4gJGSHDjAxPeRQVJhtDUIYZPap3P2AQ_...

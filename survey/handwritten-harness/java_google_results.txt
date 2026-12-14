@@ -1,0 +1,4 @@
+rsa_only: VerificationException(Invalid signature) <- 
+akp_first: VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: mldsa1=null) <- NullPointerException(null value in entry: mldsa1=null) <- 
+grease_kty_last: VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease1=null) <- NullPointerException(null value in entry: grease1=null) <- 
+grease_crv_last: VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.IllegalArgumentException) <- IllegalArgumentException(null) <- 

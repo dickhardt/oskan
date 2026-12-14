@@ -1,0 +1,20 @@
+
+## rsa_only
+ keyfunc v3 NewDefaultCtx (HTTP): stored 1 <nil>
+ go-oidc RemoteKeySet.VerifySignature: failed to verify id token signature
+ jwx v3 Parse(WithIgnoreParseError): OK len 1
+
+## akp_first
+ keyfunc v3 NewDefaultCtx (HTTP): stored 1 <nil>
+ go-oidc RemoteKeySet.VerifySignature: failed to verify id token signature
+ jwx v3 Parse(WithIgnoreParseError): OK len 1
+
+## grease_kty_last
+ keyfunc v3 NewDefaultCtx (HTTP): stored 1 <nil>
+ go-oidc RemoteKeySet.VerifySignature: failed to verify id token signature
+ jwx v3 Parse(WithIgnoreParseError): OK len 1
+
+## grease_crv_last
+ keyfunc v3 NewDefaultCtx (HTTP): stored 1 <nil>
+ go-oidc RemoteKeySet.VerifySignature: failed to verify id token signature
+ jwx v3 Parse(WithIgnoreParseError): OK len 1

@@ -1,0 +1,15 @@
+=== oidc322-j419/mldsa GOTOOLCHAIN=go1.27.5
+# dep github.com/coreos/go-oidc/v3 v3.22.0 go1.27.5
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.27.5
+algs=RS256              M-pq-first.json    id_token.jwt         FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256              M-pq-first.json    id_token_badsig.jwt  FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256              M-pq-first.json    id_token_nokid.jwt   FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256              M-rsa-first.json   id_token.jwt         FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256              M-rsa-first.json   id_token_badsig.jwt  FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256              M-rsa-first.json   id_token_nokid.jwt   FAIL: oidc: malformed jwt: unexpected signature algorithm "ML-DSA-44"; expected ["RS256"]
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token.jwt         PASS
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token_badsig.jwt  FAIL: failed to verify signature: failed to verify id token signature
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token_nokid.jwt   PASS
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token.jwt         PASS
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token_badsig.jwt  FAIL: failed to verify signature: failed to verify id token signature
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token_nokid.jwt   PASS

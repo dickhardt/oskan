@@ -1,0 +1,50 @@
+P-alg-RS384	token-kid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-RS384	token-nokid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-absent	token-kid.jwt	PASS
+P-alg-absent	token-nokid.jwt	PASS
+P-dup-kid-wrong-first	token-kid.jwt	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	PASS
+P-kid-absent	token-kid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-absent	token-nokid.jwt	PASS
+P-kid-other	token-kid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-other	token-nokid.jwt	PASS
+P-kty-oct-first	token-kid.jwt	PASS
+P-kty-oct-first	token-nokid.jwt	PASS
+P-no-use-no-ops	token-kid.jwt	PASS
+P-no-use-no-ops	token-nokid.jwt	PASS
+P-ops-encrypt-only	token-kid.jwt	PASS
+P-ops-encrypt-only	token-nokid.jwt	PASS
+P-ops-sign-only	token-kid.jwt	PASS
+P-ops-sign-only	token-nokid.jwt	PASS
+P-ops-unknown-only	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid JWK operation: urn:x:grease
+P-ops-verify-only	token-kid.jwt	PASS
+P-ops-verify-only	token-nokid.jwt	PASS
+P-unreg-members	token-kid.jwt	PASS
+P-unreg-members	token-nokid.jwt	PASS
+P-use-enc-ops-verify	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-enc	token-kid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-enc	token-nokid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-sig-ops-encrypt	SET-PARSE-FAIL	Invalid JWK at position 0: The key use "use" and key options "key_ops" parameters are not consistent, see RFC 7517, section 4.3
+P-use-sig-ops-verify	token-kid.jwt	PASS
+P-use-sig-ops-verify	token-nokid.jwt	PASS
+P-use-unknown	token-kid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-unknown	token-nokid.jwt	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-x5c-garbage	SET-PARSE-FAIL	Invalid JWK at position 0: Invalid X.509 certificate chain "x5c": Invalid X.509 certificate at position 0: Could not parse certificate: java.io.IOException: Empty input
+S0-baseline	token-kid.jwt	PASS
+S0-baseline	token-nokid.jwt	PASS
+S1-akp-first	token-kid.jwt	PASS
+S1-akp-first	token-nokid.jwt	PASS
+S1-akp-last	token-kid.jwt	PASS
+S1-akp-last	token-nokid.jwt	PASS
+S2-kty-first	token-kid.jwt	PASS
+S2-kty-first	token-nokid.jwt	PASS
+S2-kty-last	token-kid.jwt	PASS
+S2-kty-last	token-nokid.jwt	PASS
+S3-alg-first	token-kid.jwt	PASS
+S3-alg-first	token-nokid.jwt	PASS
+S3-alg-last	token-kid.jwt	PASS
+S3-alg-last	token-nokid.jwt	PASS
+S4-crv-first	token-kid.jwt	PASS
+S4-crv-first	token-nokid.jwt	PASS
+S4-crv-last	token-kid.jwt	PASS
+S4-crv-last	token-nokid.jwt	PASS

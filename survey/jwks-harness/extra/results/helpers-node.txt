@@ -1,0 +1,88 @@
+k2048/K3-3072-first	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048/K3-3072-first	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048/K3-3072-first	jwk-to-pem(keys[0])	THROW signature invalid
+k2048/K3-3072-first	jwk-to-pem on kid match only	OK verified
+k2048/K3-3072-first	rsa-pem-from-mod-exp loop	OK verified
+k2048/K3-3072-first	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048/K3-3072-first	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/K3-3072-first	jwks-rsa getSigningKeys	OK rsa-3k,rsa-1
+k2048/K3-3072-last	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048/K3-3072-last	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048/K3-3072-last	jwk-to-pem(keys[0])	OK verified
+k2048/K3-3072-last	jwk-to-pem on kid match only	OK verified
+k2048/K3-3072-last	rsa-pem-from-mod-exp loop	OK verified
+k2048/K3-3072-last	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048/K3-3072-last	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/K3-3072-last	jwks-rsa getSigningKeys	OK rsa-1,rsa-3k
+k2048/O-oskan-rsa-first	jwk-to-pem loop over keys, then rsa-1	THROW Unsupported key type "urn:openid:params:oskan:grease:4c7e"
+k2048/O-oskan-rsa-first	jwk-to-pem({kty,n,e}) loop (AWS form)	THROW Unsupported key type "urn:openid:params:oskan:grease:4c7e"
+k2048/O-oskan-rsa-first	jwk-to-pem(keys[0])	OK verified
+k2048/O-oskan-rsa-first	jwk-to-pem on kid match only	OK verified
+k2048/O-oskan-rsa-first	rsa-pem-from-mod-exp loop	THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Obj
+k2048/O-oskan-rsa-first	node-jose JWK.asKeyStore + JWS verify	THROW unsupported key type
+k2048/O-oskan-rsa-first	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/O-oskan-rsa-first	jwks-rsa getSigningKeys	OK rsa-1
+k2048/O-oskan-rsa-last	jwk-to-pem loop over keys, then rsa-1	THROW Unsupported key type "urn:openid:params:oskan:grease:4c7e"
+k2048/O-oskan-rsa-last	jwk-to-pem({kty,n,e}) loop (AWS form)	THROW Unsupported key type "urn:openid:params:oskan:grease:4c7e"
+k2048/O-oskan-rsa-last	jwk-to-pem(keys[0])	THROW Unsupported key type "urn:openid:params:oskan:grease:4c7e"
+k2048/O-oskan-rsa-last	jwk-to-pem on kid match only	OK verified
+k2048/O-oskan-rsa-last	rsa-pem-from-mod-exp loop	THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array or an Array-like Obj
+k2048/O-oskan-rsa-last	node-jose JWK.asKeyStore + JWS verify	THROW unsupported key type
+k2048/O-oskan-rsa-last	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/O-oskan-rsa-last	jwks-rsa getSigningKeys	OK rsa-1
+k2048/S0	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048/S0	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048/S0	jwk-to-pem(keys[0])	OK verified
+k2048/S0	jwk-to-pem on kid match only	OK verified
+k2048/S0	rsa-pem-from-mod-exp loop	OK verified
+k2048/S0	node-jose JWK.asKeyStore + JWS verify	OK verified (1 keys)
+k2048/S0	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/S0	jwks-rsa getSigningKeys	OK rsa-1
+k2048/U-use-first	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048/U-use-first	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048/U-use-first	jwk-to-pem(keys[0])	THROW signature invalid
+k2048/U-use-first	jwk-to-pem on kid match only	OK verified
+k2048/U-use-first	rsa-pem-from-mod-exp loop	OK verified
+k2048/U-use-first	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048/U-use-first	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/U-use-first	jwks-rsa getSigningKeys	OK rsa-1
+k2048/U-use-last	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048/U-use-last	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048/U-use-last	jwk-to-pem(keys[0])	OK verified
+k2048/U-use-last	jwk-to-pem on kid match only	OK verified
+k2048/U-use-last	rsa-pem-from-mod-exp loop	OK verified
+k2048/U-use-last	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048/U-use-last	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048/U-use-last	jwks-rsa getSigningKeys	OK rsa-1
+k3072/S0	jwk-to-pem loop over keys, then rsa-1	OK verified
+k3072/S0	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k3072/S0	jwk-to-pem(keys[0])	OK verified
+k3072/S0	jwk-to-pem on kid match only	OK verified
+k3072/S0	rsa-pem-from-mod-exp loop	OK verified
+k3072/S0	node-jose JWK.asKeyStore + JWS verify	OK verified (1 keys)
+k3072/S0	jwks-rsa getSigningKey(rsa-1)	OK verified
+k3072/S0	jwks-rsa getSigningKeys	OK rsa-1
+k4096/S0	jwk-to-pem loop over keys, then rsa-1	OK verified
+k4096/S0	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k4096/S0	jwk-to-pem(keys[0])	OK verified
+k4096/S0	jwk-to-pem on kid match only	OK verified
+k4096/S0	rsa-pem-from-mod-exp loop	OK verified
+k4096/S0	node-jose JWK.asKeyStore + JWS verify	OK verified (1 keys)
+k4096/S0	jwks-rsa getSigningKey(rsa-1)	OK verified
+k4096/S0	jwks-rsa getSigningKeys	OK rsa-1
+k2048-ualg/U-use-alg-first	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048-ualg/U-use-alg-first	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048-ualg/U-use-alg-first	jwk-to-pem(keys[0])	THROW signature invalid
+k2048-ualg/U-use-alg-first	jwk-to-pem on kid match only	OK verified
+k2048-ualg/U-use-alg-first	rsa-pem-from-mod-exp loop	OK verified
+k2048-ualg/U-use-alg-first	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048-ualg/U-use-alg-first	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048-ualg/U-use-alg-first	jwks-rsa getSigningKeys	OK rsa-1
+k2048-ualg/U-use-alg-last	jwk-to-pem loop over keys, then rsa-1	OK verified
+k2048-ualg/U-use-alg-last	jwk-to-pem({kty,n,e}) loop (AWS form)	OK verified
+k2048-ualg/U-use-alg-last	jwk-to-pem(keys[0])	OK verified
+k2048-ualg/U-use-alg-last	jwk-to-pem on kid match only	OK verified
+k2048-ualg/U-use-alg-last	rsa-pem-from-mod-exp loop	OK verified
+k2048-ualg/U-use-alg-last	node-jose JWK.asKeyStore + JWS verify	OK verified (2 keys)
+k2048-ualg/U-use-alg-last	jwks-rsa getSigningKey(rsa-1)	OK verified
+k2048-ualg/U-use-alg-last	jwks-rsa getSigningKeys	OK rsa-1

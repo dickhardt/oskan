@@ -1,0 +1,11 @@
+{
+  "discovery": {
+    "url": "https://www.tumblr.com/.well-known/openid-configuration",
+    "finalUrl": "https://www.tumblr.com/privacy/consent/begin?redirect=https%3A%2F%2Fwww.tumblr.com%2F.well-known%2Fopenid-configuration&v=2",
+    "status": 200,
+    "contentType": "text/html; charset=utf-8",
+    "cacheControl": "public, max-age=0, s-maxage=60, must-revalidate",
+    "bytes": 45256,
+    "json": null
+  }
+}

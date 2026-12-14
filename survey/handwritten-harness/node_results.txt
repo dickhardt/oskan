@@ -1,0 +1,50 @@
+
+## rsa_only
+ jwk-to-pem loop over keys        : OK 
+ jwk-to-pem({kty,n,e}) loop (AWS) : OK 
+ jwk-to-pem(keys[0])              : OK 
+ rsa-pem-from-mod-exp loop        : OK 
+ node-jose JWK.asKeyStore         : OK 1 keys
+ jose createLocalJWKSet(kid=rsa1) : OK 
+ jwks-rsa getSigningKeys          : OK rsa1
+ jwks-rsa getSigningKey(rsa1)     : OK rsa1
+
+## akp_first
+ jwk-to-pem loop over keys        : THROW Unsupported key type "AKP"
+ jwk-to-pem({kty,n,e}) loop (AWS) : THROW Unsupported key type "AKP"
+ jwk-to-pem(keys[0])              : THROW Unsupported key type "AKP"
+ rsa-pem-from-mod-exp loop        : THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array 
+ node-jose JWK.asKeyStore         : THROW unsupported key type
+ jose createLocalJWKSet(kid=rsa1) : OK 
+ jwks-rsa getSigningKeys          : OK rsa1
+ jwks-rsa getSigningKey(rsa1)     : OK rsa1
+
+## akp_last
+ jwk-to-pem loop over keys        : THROW Unsupported key type "AKP"
+ jwk-to-pem({kty,n,e}) loop (AWS) : THROW Unsupported key type "AKP"
+ jwk-to-pem(keys[0])              : OK 
+ rsa-pem-from-mod-exp loop        : THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array 
+ node-jose JWK.asKeyStore         : THROW unsupported key type
+ jose createLocalJWKSet(kid=rsa1) : OK 
+ jwks-rsa getSigningKeys          : OK rsa1
+ jwks-rsa getSigningKey(rsa1)     : OK rsa1
+
+## grease_kty_last
+ jwk-to-pem loop over keys        : THROW Unsupported key type "GREASE-7a1f"
+ jwk-to-pem({kty,n,e}) loop (AWS) : THROW Unsupported key type "GREASE-7a1f"
+ jwk-to-pem(keys[0])              : OK 
+ rsa-pem-from-mod-exp loop        : THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array 
+ node-jose JWK.asKeyStore         : THROW unsupported key type
+ jose createLocalJWKSet(kid=rsa1) : OK 
+ jwks-rsa getSigningKeys          : OK rsa1
+ jwks-rsa getSigningKey(rsa1)     : OK rsa1
+
+## grease_crv_last
+ jwk-to-pem loop over keys        : THROW Unsupported curve "GREASE-crv-5e"
+ jwk-to-pem({kty,n,e}) loop (AWS) : THROW Expected "jwk.crv" to be a String
+ jwk-to-pem(keys[0])              : OK 
+ rsa-pem-from-mod-exp loop        : THROW The first argument must be of type string or an instance of Buffer, ArrayBuffer, or Array 
+ node-jose JWK.asKeyStore         : OK 2 keys
+ jose createLocalJWKSet(kid=rsa1) : OK 
+ jwks-rsa getSigningKeys          : OK rsa1
+ jwks-rsa getSigningKey(rsa1)     : OK rsa1

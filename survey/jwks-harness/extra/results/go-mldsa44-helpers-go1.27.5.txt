@@ -1,0 +1,24 @@
+=== helpers/mldsa GOTOOLCHAIN=go1.27.5
+# runtime go1.27.5
+M-pq-first.json    id_token.jwt         jwx v4.7.2               PASS
+M-pq-first.json    id_token.jwt         keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-pq-first.json    id_token_badsig.jwt  jwx v4.7.2               FAIL: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys
+M-pq-first.json    id_token_badsig.jwt  keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-pq-first.json    id_token_nokid.jwt   jwx v4.7.2               FAIL: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find matching key: no key ID ("kid") specified in token
+jws.Verify: signature #1 could not be verified with any of the keys
+M-pq-first.json    id_token_nokid.jwt   keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token.jwt         jwx v4.7.2               PASS
+M-rsa-first.json   id_token.jwt         keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token_badsig.jwt  jwx v4.7.2               FAIL: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: failed to verify signature #1 with key *jwk.akpPublicKey: mldsa: invalid signature
+jws.Verify: signature #1 could not be verified with any of the keys
+M-rsa-first.json   id_token_badsig.jwt  keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage
+M-rsa-first.json   id_token_nokid.jwt   jwx v4.7.2               FAIL: jws.Verify: could not verify message using any of the signatures or keys: jws.Verify: signature #1: key provider 0 failed: failed to find matching key: no key ID ("kid") specified in token
+jws.Verify: signature #1 could not be verified with any of the keys
+M-rsa-first.json   id_token_nokid.jwt   keyfunc NewJWKSetJSON    FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed keyfunc: could not create JWK Set storage

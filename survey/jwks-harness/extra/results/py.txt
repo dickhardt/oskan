@@ -1,0 +1,219 @@
+### authlib110 (v-authlib110-j180) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:153 get_by_kid
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      joserfc.errors.InvalidKeyIdError: invalid_key_id: No key for kid: 'None' @ joserfc/_keys.py:153 get_by_kid
+FAIL U-use-first                              joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-first-nokid                        joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-last                               joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-last-nokid                         joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL O-oskan-rsa-first                        builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:84 import_public_key
+FAIL O-oskan-rsa-first-nokid                  builtins.KeyError: 'urn:openid:params:oskan:grease:19c3' @ joserfc/_rfc7518/ec_key.py:84 import_public_key
+FAIL O-oskan-rsa-last                         joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL O-oskan-rsa-last-nokid                   joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+### authlib110 (v-authlib110-j180) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### authlib110 (v-authlib110-j180) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### authlib16 (v-authlib16) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS U-use-first                              ok
+FAIL U-use-first-nokid                        builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+PASS U-use-last                               ok
+FAIL U-use-last-nokid                         builtins.ValueError: Key not found @ authlib/jose/rfc7517/key_set.py:37 find_by_kid
+FAIL O-oskan-rsa-first                        builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL O-oskan-rsa-first-nokid                  builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL O-oskan-rsa-last                         builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+FAIL O-oskan-rsa-last-nokid                   builtins.KeyError: 'urn:openid:params:oskan:grease:4c7e' @ authlib/jose/rfc7517/jwk.py:43 import_key
+### authlib16 (v-authlib16) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### authlib16 (v-authlib16) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### cryptojwt (v-cryptojwt) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       cryptojwt.jws.exception.NoSuitableSigningKeys: No key for algorithm: RS256 @ cryptojwt/jws/jws.py:207 verify_compact_verbose
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      cryptojwt.jws.exception.NoSuitableSigningKeys: No key for algorithm: RS256 @ cryptojwt/jws/jws.py:207 verify_compact_verbose
+FAIL U-use-first                              builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-first-nokid                        builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-last                               builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-last-nokid                         builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-first                        builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-first-nokid                  builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-last                         builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-last-nokid                   builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+### cryptojwt (v-cryptojwt) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### cryptojwt (v-cryptojwt) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### idpy (v-cryptojwt) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL U-use-first                              builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-first-nokid                        builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-last                               builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-last-nokid                         builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-first                        builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-first-nokid                  builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-last                         builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL O-oskan-rsa-last-nokid                   builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+### idpy (v-cryptojwt) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### idpy (v-cryptojwt) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### mdo (v-mdo) k2048
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS U-use-first                              ok
+FAIL U-use-first-nokid                        builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS U-use-last                               ok
+FAIL U-use-last-nokid                         builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS O-oskan-rsa-first                        ok
+FAIL O-oskan-rsa-first-nokid                  builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS O-oskan-rsa-last                         ok
+FAIL O-oskan-rsa-last-nokid                   builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+### mdo (v-mdo) k3072
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+### mdo (v-mdo) k4096
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+### pyoidc (v-oic) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+PASS U-use-first                              ok
+PASS U-use-first-nokid                        ok
+PASS U-use-last                               ok
+PASS U-use-last-nokid                         ok
+PASS O-oskan-rsa-first                        ok
+FAIL O-oskan-rsa-first-nokid                  oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+PASS O-oskan-rsa-last                         ok
+FAIL O-oskan-rsa-last-nokid                   oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+### pyoidc (v-oic) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### pyoidc (v-oic) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### pyjwt_client (v-pyjwt) k2048
+PASS S0                                       ok
+FAIL S0-nokid                                 jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS U-use-first                              ok
+FAIL U-use-first-nokid                        jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS U-use-last                               ok
+FAIL U-use-last-nokid                         jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS O-oskan-rsa-first                        ok
+FAIL O-oskan-rsa-first-nokid                  jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS O-oskan-rsa-last                         ok
+FAIL O-oskan-rsa-last-nokid                   jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+### pyjwt_client (v-pyjwt) k3072
+PASS S0                                       ok
+FAIL S0-nokid                                 jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+### pyjwt_client (v-pyjwt) k4096
+PASS S0                                       ok
+FAIL S0-nokid                                 jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+### pyjwt_set (v-pyjwt) k2048
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS K3-3072-last                             ok
+FAIL K3-3072-last-nokid                       builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS K3-3072-first                            ok
+FAIL K3-3072-first-nokid                      builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS U-use-first                              ok
+FAIL U-use-first-nokid                        builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS U-use-last                               ok
+FAIL U-use-last-nokid                         builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS O-oskan-rsa-first                        ok
+FAIL O-oskan-rsa-first-nokid                  builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+PASS O-oskan-rsa-last                         ok
+FAIL O-oskan-rsa-last-nokid                   builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+### pyjwt_set (v-pyjwt) k3072
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+### pyjwt_set (v-pyjwt) k4096
+PASS S0                                       ok
+FAIL S0-nokid                                 builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+### social (v-social) k2048
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+PASS K3-3072-last                             ok
+PASS K3-3072-last-nokid                       ok
+PASS K3-3072-first                            ok
+PASS K3-3072-first-nokid                      ok
+PASS U-use-first                              ok
+PASS U-use-first-nokid                        ok
+PASS U-use-last                               ok
+PASS U-use-last-nokid                         ok
+PASS O-oskan-rsa-first                        ok
+PASS O-oskan-rsa-first-nokid                  ok
+PASS O-oskan-rsa-last                         ok
+FAIL O-oskan-rsa-last-nokid                   social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+### social (v-social) k3072
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### social (v-social) k4096
+PASS S0                                       ok
+PASS S0-nokid                                 ok
+### authlib110 (v-authlib110-j180) k2048-ualg
+FAIL U-use-alg-first                          joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-alg-first-nokid                    joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-alg-last                           joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+FAIL U-use-alg-last-nokid                     joserfc.errors.KeyParameterError: key_parameter: 'use' must be one of ['sig', 'enc'] @ joserfc/_rfc7517/models.py:67 validate_dict_key_registry
+### cryptojwt (v-cryptojwt) k2048-ualg
+FAIL U-use-alg-first                          builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-alg-first-nokid                    builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-alg-last                           builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+FAIL U-use-alg-last-nokid                     builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+### pyoidc (v-oic) k2048-ualg
+PASS U-use-alg-first                          ok
+PASS U-use-alg-first-nokid                    ok
+PASS U-use-alg-last                           ok
+PASS U-use-alg-last-nokid                     ok
+### pyjwt_client (v-pyjwt) k2048-ualg
+PASS U-use-alg-first                          ok
+FAIL U-use-alg-first-nokid                    jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+PASS U-use-alg-last                           ok
+FAIL U-use-alg-last-nokid                     jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+### social (v-social) k2048-ualg
+PASS U-use-alg-first                          ok
+PASS U-use-alg-first-nokid                    ok
+PASS U-use-alg-last                           ok
+PASS U-use-alg-last-nokid                     ok
+### mdo (v-mdo) k2048-ualg
+PASS U-use-alg-first                          ok
+FAIL U-use-alg-first-nokid                    builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+PASS U-use-alg-last                           ok
+FAIL U-use-alg-last-nokid                     builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk

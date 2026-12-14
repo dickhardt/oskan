@@ -1,0 +1,100 @@
+as-configured	M-rsa-first	kid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-rsa-first	badsig	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-rsa-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-pq-first	kid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-pq-first	badsig	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-pq-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter not allowed
+as-configured	M-rsa-first	kid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	badsig	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	kid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	badsig	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	kid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	badsig	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	kid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	badsig	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-pq-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JOSE_ALG_NOT_ALLOWED] JOSEAlgNotAllowed: "alg" (Algorithm) Header Parameter value not allowed
+as-configured	M-rsa-first	kid	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-rsa-first	badsig	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-rsa-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-pq-first	kid	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-pq-first	badsig	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-pq-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: unexpected JWT alg received, expected RS256, got: ML-DSA-44
+as-configured	M-rsa-first	kid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-rsa-first	badsig	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-rsa-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-pq-first	kid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-pq-first	badsig	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-pq-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+as-configured	M-rsa-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-rsa-first	badsig	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-rsa-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-pq-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-pq-first	badsig	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-pq-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: unexpected JWT "alg" header parameter
+as-configured	M-rsa-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+as-configured	M-rsa-first	badsig	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+as-configured	M-rsa-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL JsonWebTokenError: invalid algorithm
+as-configured	M-pq-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+as-configured	M-pq-first	badsig	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+as-configured	M-pq-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL JsonWebTokenError: invalid algorithm
+as-configured	M-rsa-first	kid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-rsa-first	badsig	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-rsa-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-pq-first	kid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-pq-first	badsig	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-pq-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: harness only RS256
+as-configured	M-rsa-first	kid	REPLICA okta-auth-js@8.0.1	FAIL DOMException: Invalid JWK "kty" Parameter
+as-configured	M-rsa-first	badsig	REPLICA okta-auth-js@8.0.1	FAIL DOMException: Invalid JWK "kty" Parameter
+as-configured	M-rsa-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+as-configured	M-pq-first	kid	REPLICA okta-auth-js@8.0.1	FAIL DOMException: Invalid JWK "kty" Parameter
+as-configured	M-pq-first	badsig	REPLICA okta-auth-js@8.0.1	FAIL DOMException: Invalid JWK "kty" Parameter
+as-configured	M-pq-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+as-configured	M-rsa-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL TypeError: l.indexOf is not a function
+as-configured	M-rsa-first	badsig	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL TypeError: l.indexOf is not a function
+as-configured	M-rsa-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: Cannot infer kty
+as-configured	M-pq-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL TypeError: l.indexOf is not a function
+as-configured	M-pq-first	badsig	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL TypeError: l.indexOf is not a function
+as-configured	M-pq-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: Cannot infer kty
+configured-for-ML-DSA-44	M-rsa-first	kid	jose@6.3.1 algorithms [ML-DSA-44]	PASS
+configured-for-ML-DSA-44	M-rsa-first	badsig	jose@6.3.1 algorithms [ML-DSA-44]	FAIL [ERR_JWS_SIGNATURE_VERIFICATION_FAILED] JWSSignatureVerificationFailed: signature verification failed
+configured-for-ML-DSA-44	M-rsa-first	nokid	jose@6.3.1 algorithms [ML-DSA-44]	PASS
+configured-for-ML-DSA-44	M-pq-first	kid	jose@6.3.1 algorithms [ML-DSA-44]	PASS
+configured-for-ML-DSA-44	M-pq-first	badsig	jose@6.3.1 algorithms [ML-DSA-44]	FAIL [ERR_JWS_SIGNATURE_VERIFICATION_FAILED] JWSSignatureVerificationFailed: signature verification failed
+configured-for-ML-DSA-44	M-pq-first	nokid	jose@6.3.1 algorithms [ML-DSA-44]	PASS
+configured-for-ML-DSA-44	M-rsa-first	kid	jose@6.3.1 no algorithms option	PASS
+configured-for-ML-DSA-44	M-rsa-first	badsig	jose@6.3.1 no algorithms option	FAIL [ERR_JWS_SIGNATURE_VERIFICATION_FAILED] JWSSignatureVerificationFailed: signature verification failed
+configured-for-ML-DSA-44	M-rsa-first	nokid	jose@6.3.1 no algorithms option	PASS
+configured-for-ML-DSA-44	M-pq-first	kid	jose@6.3.1 no algorithms option	PASS
+configured-for-ML-DSA-44	M-pq-first	badsig	jose@6.3.1 no algorithms option	FAIL [ERR_JWS_SIGNATURE_VERIFICATION_FAILED] JWSSignatureVerificationFailed: signature verification failed
+configured-for-ML-DSA-44	M-pq-first	nokid	jose@6.3.1 no algorithms option	PASS
+configured-for-ML-DSA-44	M-rsa-first	kid	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-rsa-first	badsig	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-rsa-first	nokid	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-pq-first	kid	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-pq-first	badsig	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-pq-first	nokid	jose@4.15.9 algorithms [ML-DSA-44]	FAIL [ERR_JOSE_NOT_SUPPORTED] JOSENotSupported: Unsupported "alg" value for a JSON Web Key Set
+configured-for-ML-DSA-44	M-rsa-first	kid	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-rsa-first	badsig	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+configured-for-ML-DSA-44	M-rsa-first	nokid	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-pq-first	kid	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-pq-first	badsig	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	FAIL [OAUTH_INVALID_RESPONSE] ClientError: invalid response encountered
+configured-for-ML-DSA-44	M-pq-first	nokid	openid-client@6.9.1 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-rsa-first	kid	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-rsa-first	badsig	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: JWT signature verification failed
+configured-for-ML-DSA-44	M-rsa-first	nokid	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-pq-first	kid	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-pq-first	badsig	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	FAIL [OAUTH_INVALID_RESPONSE] OperationProcessingError: JWT signature verification failed
+configured-for-ML-DSA-44	M-pq-first	nokid	oauth4webapi@3.8.9 id_token_signed_response_alg ML-DSA-44	PASS
+configured-for-ML-DSA-44	M-rsa-first	kid	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-rsa-first	badsig	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-rsa-first	nokid	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-pq-first	kid	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-pq-first	badsig	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-pq-first	nokid	jwks-rsa@4.1.0 getSigningKey(pq-44) + jsonwebtoken algorithms [ML-DSA-44]	FAIL SigningKeyNotFoundError: Unable to find a signing key that matches 'pq-44'
+configured-for-ML-DSA-44	M-rsa-first	kid	openid-client@5.7.1 id_token_signed_response_alg ML-DSA-44	FAIL JOSENotSupported: Unsupported "kty" (Key Type) Parameter value
+configured-for-ML-DSA-44	M-rsa-first	badsig	openid-client@5.7.1 id_token_signed_response_alg ML-DSA-44	FAIL JOSENotSupported: Unsupported "kty" (Key Type) Parameter value
+configured-for-ML-DSA-44	M-pq-first	kid	openid-client@5.7.1 id_token_signed_response_alg ML-DSA-44	FAIL JOSENotSupported: Unsupported "kty" (Key Type) Parameter value
+configured-for-ML-DSA-44	M-pq-first	badsig	openid-client@5.7.1 id_token_signed_response_alg ML-DSA-44	FAIL JOSENotSupported: Unsupported "kty" (Key Type) Parameter value

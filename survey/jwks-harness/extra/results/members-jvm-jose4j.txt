@@ -1,0 +1,22 @@
+A-noalg-first	token-kid.jwt	parsed=[RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	PASS
+A-noalg-first	token-nokid.jwt	parsed=[RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+A-noalg-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-5:use=sig]	PASS
+A-noalg-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-5:use=sig]	FAIL unresolvable (tryAll=false)
+B-both-first	token-kid.jwt	parsed=[RSA:grease-6:use=sig, RSA:rsa-1:use=sig]	PASS
+B-both-first	token-nokid.jwt	parsed=[RSA:grease-6:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+B-both-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-6:use=sig]	PASS
+B-both-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-6:use=sig]	FAIL unresolvable (tryAll=false)
+K-keyops-first	token-kid.jwt	parsed=[RSA:grease-6:use=null, RSA:rsa-1:use=sig]	PASS
+K-keyops-first	token-nokid.jwt	parsed=[RSA:grease-6:use=null, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+K-keyops-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-6:use=null]	PASS
+K-keyops-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-6:use=null]	FAIL unresolvable (tryAll=false)
+O6-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:grease-6:use=null]	PASS
+O6-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:grease-6:use=null]	FAIL unresolvable (tryAll=false)
+O6-last	token-kid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-6:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	PASS
+O6-last	token-nokid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-6:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+O6B-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:grease-6:use=sig]	PASS
+O6B-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:grease-6:use=sig]	FAIL unresolvable (tryAll=false)
+O6B-last	token-kid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-6:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	PASS
+O6B-last	token-nokid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-6:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:grease-5:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)

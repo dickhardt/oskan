@@ -1,0 +1,110 @@
+### spring-security 7.2.0 + nimbus-jose-jwt 10.9.1
+P-alg-RS384	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-RS384	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-absent	token-kid.jwt	PASS
+P-alg-absent	token-nokid.jwt	PASS
+P-dup-kid-wrong-first	token-kid.jwt	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	PASS
+P-kid-absent	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-absent	token-nokid.jwt	PASS
+P-kid-other	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-other	token-nokid.jwt	PASS
+P-kty-oct-first	token-kid.jwt	PASS
+P-kty-oct-first	token-nokid.jwt	PASS
+P-no-use-no-ops	token-kid.jwt	PASS
+P-no-use-no-ops	token-nokid.jwt	PASS
+P-ops-encrypt-only	token-kid.jwt	PASS
+P-ops-encrypt-only	token-nokid.jwt	PASS
+P-ops-sign-only	token-kid.jwt	PASS
+P-ops-sign-only	token-nokid.jwt	PASS
+P-ops-unknown-only	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-ops-unknown-only	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-ops-verify-only	token-kid.jwt	PASS
+P-ops-verify-only	token-nokid.jwt	PASS
+P-unreg-members	token-kid.jwt	PASS
+P-unreg-members	token-nokid.jwt	PASS
+P-use-enc-ops-verify	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-enc-ops-verify	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-enc	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-enc	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-sig-ops-encrypt	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-sig-ops-encrypt	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-sig-ops-verify	token-kid.jwt	PASS
+P-use-sig-ops-verify	token-nokid.jwt	PASS
+P-use-unknown	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-unknown	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-x5c-garbage	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-x5c-garbage	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+S0-baseline	token-kid.jwt	PASS
+S0-baseline	token-nokid.jwt	PASS
+S1-akp-first	token-kid.jwt	PASS
+S1-akp-first	token-nokid.jwt	PASS
+S1-akp-last	token-kid.jwt	PASS
+S1-akp-last	token-nokid.jwt	PASS
+S2-kty-first	token-kid.jwt	PASS
+S2-kty-first	token-nokid.jwt	PASS
+S2-kty-last	token-kid.jwt	PASS
+S2-kty-last	token-nokid.jwt	PASS
+S3-alg-first	token-kid.jwt	PASS
+S3-alg-first	token-nokid.jwt	PASS
+S3-alg-last	token-kid.jwt	PASS
+S3-alg-last	token-nokid.jwt	PASS
+S4-crv-first	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+S4-crv-first	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+S4-crv-last	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+S4-crv-last	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+### spring-security 7.2.0 + nimbus-jose-jwt 10.11.1
+P-alg-RS384	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-RS384	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-alg-absent	token-kid.jwt	PASS
+P-alg-absent	token-nokid.jwt	PASS
+P-dup-kid-wrong-first	token-kid.jwt	PASS
+P-dup-kid-wrong-first	token-nokid.jwt	PASS
+P-kid-absent	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-absent	token-nokid.jwt	PASS
+P-kid-other	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-kid-other	token-nokid.jwt	PASS
+P-kty-oct-first	token-kid.jwt	PASS
+P-kty-oct-first	token-nokid.jwt	PASS
+P-no-use-no-ops	token-kid.jwt	PASS
+P-no-use-no-ops	token-nokid.jwt	PASS
+P-ops-encrypt-only	token-kid.jwt	PASS
+P-ops-encrypt-only	token-nokid.jwt	PASS
+P-ops-sign-only	token-kid.jwt	PASS
+P-ops-sign-only	token-nokid.jwt	PASS
+P-ops-unknown-only	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-ops-unknown-only	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-ops-verify-only	token-kid.jwt	PASS
+P-ops-verify-only	token-nokid.jwt	PASS
+P-unreg-members	token-kid.jwt	PASS
+P-unreg-members	token-nokid.jwt	PASS
+P-use-enc-ops-verify	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-enc-ops-verify	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-enc	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-enc	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-sig-ops-encrypt	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-sig-ops-encrypt	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-use-sig-ops-verify	token-kid.jwt	PASS
+P-use-sig-ops-verify	token-nokid.jwt	PASS
+P-use-unknown	token-kid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-use-unknown	token-nokid.jwt	FAIL	BadJwtException: An error occurred while attempting to decode the Jwt: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+P-x5c-garbage	token-kid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+P-x5c-garbage	token-nokid.jwt	FAIL	JwtException: An error occurred while attempting to decode the Jwt: Malformed Jwk set
+S0-baseline	token-kid.jwt	PASS
+S0-baseline	token-nokid.jwt	PASS
+S1-akp-first	token-kid.jwt	PASS
+S1-akp-first	token-nokid.jwt	PASS
+S1-akp-last	token-kid.jwt	PASS
+S1-akp-last	token-nokid.jwt	PASS
+S2-kty-first	token-kid.jwt	PASS
+S2-kty-first	token-nokid.jwt	PASS
+S2-kty-last	token-kid.jwt	PASS
+S2-kty-last	token-nokid.jwt	PASS
+S3-alg-first	token-kid.jwt	PASS
+S3-alg-first	token-nokid.jwt	PASS
+S3-alg-last	token-kid.jwt	PASS
+S3-alg-last	token-nokid.jwt	PASS
+S4-crv-first	token-kid.jwt	PASS
+S4-crv-first	token-nokid.jwt	PASS
+S4-crv-last	token-kid.jwt	PASS
+S4-crv-last	token-nokid.jwt	PASS

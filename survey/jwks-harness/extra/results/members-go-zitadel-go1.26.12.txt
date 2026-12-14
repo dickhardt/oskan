@@ -1,0 +1,24 @@
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.26.12
+# dep github.com/zitadel/oidc/v3 v3.54.0 go1.26.12
+A-noalg-first.json                   kid   PASS
+A-noalg-first.json                   nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+A-noalg-last.json                    kid   PASS
+A-noalg-last.json                    nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+B-both-first.json                    kid   PASS
+B-both-first.json                    nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+B-both-last.json                     kid   PASS
+B-both-last.json                     nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+K-keyops-first.json                  kid   PASS
+K-keyops-first.json                  nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+K-keyops-last.json                   kid   PASS
+K-keyops-last.json                   nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O6-first.json                        kid   PASS
+O6-first.json                        nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O6-last.json                         kid   PASS
+O6-last.json                         nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O6B-first.json                       kid   PASS
+O6B-first.json                       nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O6B-last.json                        kid   PASS
+O6B-last.json                        nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S0.json                              kid   PASS
+S0.json                              nokid PASS

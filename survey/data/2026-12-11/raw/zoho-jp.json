@@ -1,0 +1,120 @@
+{
+  "discovery": {
+    "url": "https://accounts.zoho.jp/.well-known/openid-configuration",
+    "finalUrl": "https://accounts.zoho.jp/.well-known/openid-configuration",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 1460,
+    "json": {
+      "response_types_supported": [
+        "code",
+        "token"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "dc_info": "https://accounts.zoho.jp/oauth/serverinfo",
+      "introspection_endpoint": "https://accounts.zoho.jp/oauth/v2/introspect",
+      "grant_types_supported": [
+        "authorization_code",
+        "implicit",
+        "refresh_token",
+        "urn:ietf:params:oauth:grant-type:device_code",
+        "urn:ietf:params:oauth:grant-type:jwt-bearer"
+      ],
+      "revocation_endpoint": "https://accounts.zoho.jp/oauth/v2/revoke/token",
+      "scopes_supported": [
+        "email",
+        "profile",
+        "openid",
+        "phone"
+      ],
+      "issuer": "https://accounts.zoho.jp",
+      "authorization_endpoint": "https://accounts.zoho.jp/oauth/v2/auth",
+      "userinfo_endpoint": "https://accounts.zoho.jp/oauth/v2/userinfo",
+      "introspection_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "device_authorization_endpoint": "https://accounts.zoho.jp/oauth/v3/device/code",
+      "claims_supported": [
+        "aud",
+        "email",
+        "email_verified",
+        "exp",
+        "iat",
+        "iss",
+        "sid",
+        "sub",
+        "at_hash",
+        "kid",
+        "profile",
+        "picture",
+        "first_name",
+        "name",
+        "last_name",
+        "gender",
+        "phone_number",
+        "phone_number_verified"
+      ],
+      "code_challenge_methods_supported": [
+        "plain",
+        "S256"
+      ],
+      "jwks_uri": "https://accounts.zoho.jp/oauth/v2/keys",
+      "subject_types_supported": [
+        "public"
+      ],
+      "id_token_signing_alg_values_supported": [
+        "RS256",
+        "RS384"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "private_key_jwt"
+      ],
+      "response_modes_supported": [
+        "query",
+        "fragment"
+      ],
+      "token_endpoint": "https://accounts.zoho.jp/oauth/v2/token"
+    }
+  },
+  "jwks": {
+    "url": "https://accounts.zoho.jp/oauth/v2/keys",
+    "finalUrl": "https://accounts.zoho.jp/oauth/v2/keys",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 1363,
+    "json": {
+      "keys": [
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "enc",
+          "kid": "xi7csjdpsizzxirfqd3z4mrtx8zfw61a1d9560243",
+          "alg": "RS256",
+          "n": "ALYF8XxB9X41w17OdOc7FH8DITdO1-p63Icb0brFnI88iDaOxG_xowKgu3r7-CR602ATBKEDL8oqgzqG_uPpUgcZca1UYxH8-JbEMWBuraohn-AaiTdWrKb2Lt0nZCZ4IcE1dFJyNQh1Dgz3j4kzNvkvSEV5ej1_4eu4G3U8RF-_8CveZVXYQVj_e9Ryh-TSpBwZ3E4GP6DSSUm0ucbsRZA1b9JaGGG0e9SWFdXUchAZDDKsLEZy-mbkskKRyWVJz6rs6ZSN_85VEbFaGMKgzfzNDGMwHkcfjzNxAzBiqS0DAqpB33uyy2ZK1fOLE7TaedS6YIOg9FCCvqNDYmHJJVU"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "sig",
+          "kid": "pk6gwf9yppbu25cimj7i2g4vvqmmwq1a21ed8bea7",
+          "alg": "RS256",
+          "n": "ANqHXRGTNM935HGqdHFCVJiN9huOVkZzg_6zfJdd3jt1r6mKBdnpcsxjP6Q8AEXHA7_igWLXn2avsVkSrkokPI711n64PPuv9kDmObz1BCr1nQaQIfP_Mb7sBK3JqSLrK6h6BThkvGHolTFMI0f_khU4poZQN8OL__Z1xvk7aTGv4D_R2W45NzSyUJXuadwrtoESUSPqbznqB11PqSqxDTVYCZ2u2hu5h541c9AkYdkITPRCrYJr0rGimLOGfShDeSG1fgSWGNiPznGeKEC-yw0SjMQXhj0LGUmzIJNexnNN2FN4LeI50H_QZYo3ryVyGQR1EG7bwM19b2ytOyEItIs"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "enc",
+          "kid": "tpxs2z9ugq624b788mp76rabkdny9z1a1d95602c8",
+          "alg": "RS256",
+          "n": "AO6Tu9NiTjs6QWgC9HrsyY-Xd7yu7MoGnnNYl1yPmY0QgZR5qJ3hwjEGJkbAS4WHljr0Nz8pe1VWmOfykOB6cVjnKiKitk1vl9RBIA41uis3GzbhbcR5hPCyg-RtwuOvtI3Imcr8LIc81_R56hNA3QzqONbSTQ0jNsldNgPN9HaO2iMC6QjerJ9KpluPjo8AQHJi26ZSX2l1mMIACsjgGUojTrVTXSAdcRY_vhSAPcvLEYRN6PC3sWhIvbNCrEaZIrbVni9Bi5udpvpy4nPsCOBIgCdKCDGOnHoP-w_AQTgWM0kXCCli9krQocNZTGQN0nInv5JTbNrAhdfLxGQaErU"
+        }
+      ]
+    }
+  }
+}

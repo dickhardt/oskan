@@ -1,0 +1,10 @@
+### mldsa44 openjdk version "27.0.1.1" 2026-11-17
+M-pq-first	token-kid.jwt	loaded=[AKP:pq-44:alg=ML-DSA-44, RSA:rsa-1:alg=RS256]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-pq-first	token-nokid.jwt	loaded=[AKP:pq-44:alg=ML-DSA-44, RSA:rsa-1:alg=RS256]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-rsa-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-44:alg=ML-DSA-44]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-rsa-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-44:alg=ML-DSA-44]	FAIL org.keycloak.common.VerificationException: Signing failed
+### mldsa44-badsig openjdk version "27.0.1.1" 2026-11-17
+M-pq-first	token-kid.jwt	loaded=[AKP:pq-44:alg=ML-DSA-44, RSA:rsa-1:alg=RS256]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-pq-first	token-nokid.jwt	loaded=[AKP:pq-44:alg=ML-DSA-44, RSA:rsa-1:alg=RS256]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-rsa-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-44:alg=ML-DSA-44]	FAIL org.keycloak.common.VerificationException: Signing failed
+M-rsa-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-44:alg=ML-DSA-44]	FAIL org.keycloak.common.VerificationException: Signing failed

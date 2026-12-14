@@ -1,0 +1,96 @@
+=== jose419 GOTOOLCHAIN=go1.26.12
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.26.12
+k2048        K3-3072-first.json           id_token.jwt       PASS
+k2048        K3-3072-first.json           id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-3k") ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048        K3-3072-last.json            id_token.jwt       PASS
+k2048        K3-3072-last.json            id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ok(*rsa.PublicKey,kid="rsa-3k")
+k2048        O-oskan-rsa-first.json       FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="grease-2") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="grease-4") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+k2048        O-oskan-rsa-last.json        FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="grease-2") ; ok(*rsa.PublicKey,kid="grease-4") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048        S0.json                      id_token.jwt       PASS
+k2048        S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+k2048        U-use-first.json             id_token.jwt       PASS
+k2048        U-use-first.json             id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="grease-4") ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048        U-use-last.json              id_token.jwt       PASS
+k2048        U-use-last.json              id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ok(*rsa.PublicKey,kid="grease-4")
+k2048-ualg   S0.json                      id_token.jwt       PASS
+k2048-ualg   S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+k2048-ualg   U-use-alg-first.json         id_token.jwt       PASS
+k2048-ualg   U-use-alg-first.json         id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="grease-4") ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048-ualg   U-use-alg-last.json          id_token.jwt       PASS
+k2048-ualg   U-use-alg-last.json          id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ok(*rsa.PublicKey,kid="grease-4")
+k3072        S0.json                      id_token.jwt       PASS
+k3072        S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+k4096        S0.json                      id_token.jwt       PASS
+k4096        S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-alg-PS256.json             id_token.jwt       PASS
+fixtures     P-alg-PS256.json             id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-keyops-encrypt-only.json   id_token.jwt       PASS
+fixtures     P-keyops-encrypt-only.json   id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-keyops-verify-only.json    id_token.jwt       PASS
+fixtures     P-keyops-verify-only.json    id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-kid-other.json             id_token.jwt       FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+fixtures     P-kid-other.json             id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="other")
+fixtures     P-no-alg.json                id_token.jwt       PASS
+fixtures     P-no-alg.json                id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-no-kid.json                id_token.jwt       FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+fixtures     P-no-kid.json                id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="")
+fixtures     P-no-use.json                id_token.jwt       PASS
+fixtures     P-no-use.json                id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-unregistered-member.json   id_token.jwt       PASS
+fixtures     P-unregistered-member.json   id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-use-enc.json               id_token.jwt       PASS
+fixtures     P-use-enc.json               id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     P-use-sig-keyops-encrypt.json id_token.jwt       PASS
+fixtures     P-use-sig-keyops-encrypt.json id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     S0.json                      id_token.jwt       PASS
+fixtures     S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     S1-last.json                 FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+fixtures     S1.json                      FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     S2-last.json                 FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+fixtures     S2.json                      FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     S3-last.json                 id_token.jwt       PASS
+fixtures     S3-last.json                 id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ok(*rsa.PublicKey,kid="grease-2")
+fixtures     S3.json                      id_token.jwt       PASS
+fixtures     S3.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="grease-2") ; ok(*rsa.PublicKey,kid="rsa-1")
+fixtures     S4-last.json                 FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+fixtures     S4.json                      FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048        L-8192-first.json            FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size) ; ok(*rsa.PublicKey,kid="rsa-1")
+k2048        L-8192-last.json             FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ok(*rsa.PublicKey,kid="rsa-1") ; ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)
+k2048        S0.json                      id_token.jwt       PASS
+k2048        S0.json                      id_token_nokid.jwt FAIL (token): go-jose/go-jose: JWK with matching kid not found in JWK Set
+    keys: ok(*rsa.PublicKey,kid="rsa-1")
+k8192        S0.json                      FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+    keys: ERR(go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size)

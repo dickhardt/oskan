@@ -1,0 +1,20 @@
+{
+  "keys": [
+    {
+      "kty": "RSA",
+      "kid": "rsa-1",
+      "alg": "RS256",
+      "use": "sig",
+      "n": "qpRk-JpZHcGS6l4iWTjwU3RbsymwRMEHQ8uTybfUB3lHSrjbGpsfLwYKYQseEfLDkq2JdT98cOEcgcbF4eSog8eUkoI6TMIjcBCzSQwrt5y8_-J_qbYJ3cU1zH-cAXFuNM9zjg_FeIyp6LCacV-gLSwGq4m55ja_04Hl805FUuTbPl_4pIWInZSavS2G2CqFozOfkoDimxzkmgbL5NUevSoQSIK__2meLF3egm0RBLLzdIjR3CQhG6ok-V7k2346s0T_kPUBn3OeKx_RdBCEJ7QGaXT4k3t9I2Gz32P6AnSlVpvFYa-_80c6HQoVU3KprsNCmmQpBlAciDRmqB1xQw",
+      "e": "AQAB"
+    },
+    {
+      "kty": "RSA",
+      "kid": "grease-4",
+      "use": "urn:openid:params:oskan:grease:5b21",
+      "n": "0FnQV-FP0PPPXFXpZ5Qwj5wzJ0tzZ4MqIWq2UYk-lPnFPDP2xgL337FyQg9z7dzkWz5bYjqotQT731bNN9_8t7KeozVZnQ5E5b8NIMt-C9cxjWOsPxOteFdBeekSb_DVlTDNoDrIf3rIJJhXDVzR5k6Ccx7B7jy2BzJQcv1a_FoZ7vBpS5pDbabK-gDLk574Ak-ap1I1YEiFH0ABABehndEZwZpPln5cJQOKev5t9DmtWaS_K0NXrZNx3MNKDKiPv3vHE6lnIv6tX9LPu7OgfvkTTyjTZxUPsh3jVxMVye5hv_-1hxQ3EdksgR1sfJ_rSIXl_IKo2q8q8Wkhag0ATw",
+      "e": "AQAB",
+      "alg": "RS256"
+    }
+  ]
+}

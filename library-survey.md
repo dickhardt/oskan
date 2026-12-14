@@ -63,7 +63,8 @@ Observations:
 - The answer changes between versions of one library. openid-client v5 verifies and v6 does not.
 - Several verifying libraries accept only RS256 unless the deployer configures another algorithm, including Spring Security, social-core, openidconnect-rs and openid-client v5.
 - Six libraries that do not verify the signature still fail on an `alg` they do not expect.
-- coreos/go-oidc before v3.20.0 and joserfc before 1.7.5 rejected a whole JWK Set that contained one key they did not recognize. Both were fixed in 2026.
+- 10 of 47 take the algorithms to accept from the OP's `id_token_signing_alg_values_supported`: Authlib, pac4j, coreos/go-oidc, zitadel/oidc, oauth2-proxy, lua-resty-openidc, oauth4webapi, openid-client v6, Auth.js and nextjs-auth0. None reads an order from the list.
+- coreos/go-oidc before v3.20.0 and joserfc before 1.7.5 rejected a whole JWK Set that contained one key they did not recognize. Both skip an unknown `kty` since 2026. Both still reject a whole set over an unknown curve in their current releases ([JWK Set library survey](jwks-library-survey.md#counts)).
 
 ## Results by Library
 
@@ -85,7 +86,7 @@ Observations:
 | keycloak-js (main be42d6a) | No (decodes only) | Header not read | `lib/keycloak.js`: `decodeToken` |
 | auth0-spa-js 2.31.0 | No | Requires RS256 | `src/jwt.ts`: `verify` |
 | nextjs-auth0 4.33.0 | No (uses oauth4webapi) | Note A | `src/server/auth-client.ts` |
-| okta-auth-js 8.1.0 | Yes. `ignoreSignature` turns it off | Anything but RS256 fails (inferred) | `lib/oidc/verifyToken.ts` |
+| okta-auth-js 8.1.0 (default branch; the latest release is 8.0.1) | Yes. `ignoreSignature` turns it off | Anything but RS256 fails (inferred) | `lib/oidc/verifyToken.ts` |
 
 ### Mobile and Native
 
@@ -155,7 +156,7 @@ It applies to openid-client v6, oauth4webapi, Auth.js and nextjs-auth0. Without 
 
 ## Unknown Keys in the JWK Set
 
-[Section 5 of RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html#section-5) says implementations SHOULD ignore keys in a JWK Set that they do not understand. Evidence was found for these libraries:
+[Section 5 of RFC 7517](https://www.rfc-editor.org/rfc/rfc7517.html#section-5) says implementations SHOULD ignore keys in a JWK Set that they do not understand. The [JWK Set library survey](jwks-library-survey.md) has since tested this question for 28 current library releases, with an ML-DSA key and GREASE entries, and supersedes this section. Evidence found for this survey:
 
 | Library | Behaviour | Evidence |
 |---|---|---|

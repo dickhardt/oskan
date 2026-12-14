@@ -1,0 +1,112 @@
+{
+  "discovery": {
+    "url": "https://accounts.zoho.com/.well-known/openid-configuration",
+    "finalUrl": "https://accounts.zoho.com/.well-known/openid-configuration",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 1469,
+    "json": {
+      "response_types_supported": [
+        "code",
+        "token"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "dc_info": "https://accounts.zoho.com/oauth/serverinfo",
+      "introspection_endpoint": "https://accounts.zoho.com/oauth/v2/introspect",
+      "grant_types_supported": [
+        "authorization_code",
+        "implicit",
+        "refresh_token",
+        "urn:ietf:params:oauth:grant-type:device_code",
+        "urn:ietf:params:oauth:grant-type:jwt-bearer"
+      ],
+      "revocation_endpoint": "https://accounts.zoho.com/oauth/v2/revoke/token",
+      "scopes_supported": [
+        "email",
+        "profile",
+        "openid",
+        "phone"
+      ],
+      "issuer": "https://accounts.zoho.com",
+      "authorization_endpoint": "https://accounts.zoho.com/oauth/v2/auth",
+      "userinfo_endpoint": "https://accounts.zoho.com/oauth/v2/userinfo",
+      "introspection_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "device_authorization_endpoint": "https://accounts.zoho.com/oauth/v3/device/code",
+      "claims_supported": [
+        "aud",
+        "email",
+        "email_verified",
+        "exp",
+        "iat",
+        "iss",
+        "sid",
+        "sub",
+        "at_hash",
+        "kid",
+        "profile",
+        "picture",
+        "first_name",
+        "name",
+        "last_name",
+        "gender",
+        "phone_number",
+        "phone_number_verified"
+      ],
+      "code_challenge_methods_supported": [
+        "plain",
+        "S256"
+      ],
+      "jwks_uri": "https://accounts.zoho.com/oauth/v2/keys",
+      "subject_types_supported": [
+        "public"
+      ],
+      "id_token_signing_alg_values_supported": [
+        "RS256",
+        "RS384"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "private_key_jwt"
+      ],
+      "response_modes_supported": [
+        "query",
+        "fragment"
+      ],
+      "token_endpoint": "https://accounts.zoho.com/oauth/v2/token"
+    }
+  },
+  "jwks": {
+    "url": "https://accounts.zoho.com/oauth/v2/keys",
+    "finalUrl": "https://accounts.zoho.com/oauth/v2/keys",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 912,
+    "json": {
+      "keys": [
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "enc",
+          "kid": "sffgxqzk8kbwnwnsqcyqnjkraunxm71a1d88eae2b",
+          "alg": "RS256",
+          "n": "AJw3BUr_B2qSy49EI75rm3tnikAKOjy6vbbhfgUPbClIzH47QuCKgiE0VxXwZR7VTZS3mF2wNT4E8Aw3hheWbQ0HZbc9PHzFr-YMWyoJ-OT-Tm1FIAd0fHssgzZZLKDA7GQfhOa0blP8OutOeKusPSaG9qGUkHVIN6AkF67-mfoOij1eD2wyfWnyPnGjM7sQ5Sf0pWq5FNY3gADptVjLYvlr78_lqAhbvqb4ZtpBp2_8O1N6xUWF6729K1Kh9uWdrxJ3NAYLOCNKdAt7m9WHSt8S7-WnwC4_awlzoNVp4sm4Dk1JiVaGNveNygcrnaiEiGq2FzzE4t5l8f3iRsPNeaU"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "sig",
+          "kid": "qhcpcf3nfppyrzkunwjmc8a37x5wix1a2238ebd98",
+          "alg": "RS256",
+          "n": "ANUzrb7mkVAufsELkjEPPu8y_0cAl5NOjMtN8MRa9EbR5e50zQBxtDjJGN0vOR-7mCjQKKszcocsOMmKMz3-zMRfUSMfWrp57DpHcQ_a0JEp7Ao_o41zXnqGOltyVW5P-hZq5YzgYIi6UDhAZORsQaaWgNePAiGDoe2_baj_4xa7RwC1OrgG3b9BWAQlmqya64U5weigIlRjbLTr4Ab_hbpiw8BE8VMsLO5eqci8Dhf1KO9TBQZB6CIo8JnSkDH9Pdbtc1MrFFUak9fkNzpyCWj8nkDE4lZwE017qhumsNkFRHlYiyTB7wEf5b7lfpTG-DHfLayM9I75Rq_zsyFbEEM"
+        }
+      ]
+    }
+  }
+}

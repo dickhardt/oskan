@@ -1,0 +1,220 @@
+k2048	K3-3072-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	K3-3072-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	K3-3072-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	K3-3072-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	O-oskan-rsa-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-first	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-last	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	S0	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	S0	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	U-use-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	U-use-first	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	U-use-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	U-use-last	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048	K3-3072-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	K3-3072-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	K3-3072-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	K3-3072-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	O-oskan-rsa-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-first	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	O-oskan-rsa-last	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	S0	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	S0	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	U-use-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	U-use-first	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	U-use-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	U-use-last	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048	K3-3072-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	K3-3072-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	K3-3072-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	K3-3072-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048	O-oskan-rsa-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	O-oskan-rsa-first	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	O-oskan-rsa-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	O-oskan-rsa-last	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	S0	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	S0	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	U-use-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	U-use-first	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	U-use-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	U-use-last	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048	K3-3072-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	K3-3072-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048	K3-3072-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	K3-3072-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048	O-oskan-rsa-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	O-oskan-rsa-first	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	O-oskan-rsa-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	O-oskan-rsa-last	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	S0	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	S0	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	U-use-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	U-use-first	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	U-use-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	U-use-last	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048	K3-3072-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	K3-3072-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048	K3-3072-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	K3-3072-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048	O-oskan-rsa-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	O-oskan-rsa-first	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	O-oskan-rsa-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	O-oskan-rsa-last	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	S0	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	S0	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	U-use-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	U-use-first	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	U-use-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	U-use-last	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048	K3-3072-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	K3-3072-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048	K3-3072-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	K3-3072-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048	O-oskan-rsa-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	O-oskan-rsa-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	O-oskan-rsa-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	O-oskan-rsa-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	S0	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	S0	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	U-use-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	U-use-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	U-use-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	U-use-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048	K3-3072-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	K3-3072-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048	K3-3072-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	K3-3072-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048	O-oskan-rsa-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	O-oskan-rsa-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	O-oskan-rsa-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	O-oskan-rsa-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	S0	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	S0	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	U-use-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	U-use-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	U-use-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	U-use-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048	K3-3072-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	K3-3072-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: SignatureFailed (validateSignatureIdToken returned false)
+k2048	K3-3072-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	K3-3072-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	O-oskan-rsa-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	O-oskan-rsa-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	O-oskan-rsa-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	O-oskan-rsa-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	S0	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	S0	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	U-use-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	U-use-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	U-use-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	U-use-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048	K3-3072-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	K3-3072-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	K3-3072-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	K3-3072-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	O-oskan-rsa-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	O-oskan-rsa-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	O-oskan-rsa-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	O-oskan-rsa-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	S0	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	S0	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	U-use-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	U-use-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	U-use-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048	U-use-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048	K3-3072-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	K3-3072-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048	K3-3072-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	K3-3072-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048	O-oskan-rsa-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	O-oskan-rsa-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	O-oskan-rsa-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	O-oskan-rsa-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	S0	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	S0	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	U-use-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	U-use-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	U-use-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048	U-use-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k3072	S0	kid	jose@4.15.9 createLocalJWKSet	PASS
+k3072	S0	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k3072	S0	kid	jose@6.3.1 createLocalJWKSet	PASS
+k3072	S0	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k3072	S0	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k3072	S0	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k3072	S0	kid	openid-client@5.7.1 callback(id_token)	PASS
+k3072	S0	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k3072	S0	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k3072	S0	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k3072	S0	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k3072	S0	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k3072	S0	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k3072	S0	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k3072	S0	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k3072	S0	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k3072	S0	kid	REPLICA okta-auth-js@8.0.1	PASS
+k3072	S0	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k3072	S0	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k3072	S0	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k4096	S0	kid	jose@4.15.9 createLocalJWKSet	PASS
+k4096	S0	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k4096	S0	kid	jose@6.3.1 createLocalJWKSet	PASS
+k4096	S0	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k4096	S0	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k4096	S0	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k4096	S0	kid	openid-client@5.7.1 callback(id_token)	PASS
+k4096	S0	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k4096	S0	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k4096	S0	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k4096	S0	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k4096	S0	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k4096	S0	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k4096	S0	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k4096	S0	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k4096	S0	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k4096	S0	kid	REPLICA okta-auth-js@8.0.1	PASS
+k4096	S0	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k4096	S0	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k4096	S0	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-ualg	U-use-alg-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-first	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-last	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-first	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-last	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-ualg	U-use-alg-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-ualg	U-use-alg-first	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-ualg	U-use-alg-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-ualg	U-use-alg-last	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-ualg	U-use-alg-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-ualg	U-use-alg-first	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-ualg	U-use-alg-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-ualg	U-use-alg-last	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-ualg	U-use-alg-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-ualg	U-use-alg-first	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-ualg	U-use-alg-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-ualg	U-use-alg-last	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-ualg	U-use-alg-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-ualg	U-use-alg-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-ualg	U-use-alg-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-ualg	U-use-alg-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-ualg	U-use-alg-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-ualg	U-use-alg-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-ualg	U-use-alg-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-ualg	U-use-alg-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-ualg	U-use-alg-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-ualg	U-use-alg-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-ualg	U-use-alg-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-ualg	U-use-alg-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-ualg	U-use-alg-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-ualg	U-use-alg-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-ualg	U-use-alg-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-ualg	U-use-alg-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-ualg	U-use-alg-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-ualg	U-use-alg-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-ualg	U-use-alg-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-ualg	U-use-alg-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS

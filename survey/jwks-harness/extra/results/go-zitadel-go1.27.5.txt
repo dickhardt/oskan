@@ -1,0 +1,73 @@
+=== zitadel GOTOOLCHAIN=go1.27.5 (dirs: k2048 k2048-ualg k3072 k4096 fixtures limits/k2048 limits/k8192)
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.27.5
+# dep github.com/zitadel/oidc/v3 v3.54.0 go1.27.5
+K3-3072-first.json                   kid   PASS
+K3-3072-first.json                   nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+K3-3072-last.json                    kid   PASS
+K3-3072-last.json                    nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O-oskan-rsa-first.json               kid   PASS
+O-oskan-rsa-first.json               nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+O-oskan-rsa-last.json                kid   PASS
+O-oskan-rsa-last.json                nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+U-use-first.json                     kid   PASS
+U-use-first.json                     nokid PASS
+U-use-last.json                      kid   PASS
+U-use-last.json                      nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+U-use-alg-first.json                 kid   PASS
+U-use-alg-first.json                 nokid PASS
+U-use-alg-last.json                  kid   PASS
+U-use-alg-last.json                  nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+P-alg-PS256.json                     kid   PASS
+P-alg-PS256.json                     nokid PASS
+P-keyops-encrypt-only.json           kid   PASS
+P-keyops-encrypt-only.json           nokid PASS
+P-keyops-verify-only.json            kid   PASS
+P-keyops-verify-only.json            nokid PASS
+P-kid-other.json                     kid   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-kid-other.json                     nokid PASS
+P-no-alg.json                        kid   PASS
+P-no-alg.json                        nokid PASS
+P-no-kid.json                        kid   PASS
+P-no-kid.json                        nokid PASS
+P-no-use.json                        kid   PASS
+P-no-use.json                        nokid PASS
+P-unregistered-member.json           kid   PASS
+P-unregistered-member.json           nokid PASS
+P-use-enc.json                       kid   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-use-enc.json                       nokid FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-use-sig-keyops-encrypt.json        kid   PASS
+P-use-sig-keyops-encrypt.json        nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+S1-last.json                         kid   PASS
+S1-last.json                         nokid PASS
+S1.json                              kid   PASS
+S1.json                              nokid PASS
+S2-last.json                         kid   PASS
+S2-last.json                         nokid PASS
+S2.json                              kid   PASS
+S2.json                              nokid PASS
+S3-last.json                         kid   PASS
+S3-last.json                         nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S3.json                              kid   PASS
+S3.json                              nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S4-last.json                         kid   PASS
+S4-last.json                         nokid PASS
+S4.json                              kid   PASS
+S4.json                              nokid PASS
+L-8192-first.json                    kid   PASS
+L-8192-first.json                    nokid PASS
+L-8192-last.json                     kid   PASS
+L-8192-last.json                     nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+S0.json                              kid   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+S0.json                              nokid FAIL: invalid signature (unable to validate signature: no possible keys matches)

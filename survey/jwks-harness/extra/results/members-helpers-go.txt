@@ -1,0 +1,85 @@
+# dep github.com/MicahParks/jwkset v0.11.4 go1.27.5
+# dep github.com/MicahParks/keyfunc/v3 v3.9.2 go1.27.5
+# dep github.com/golang-jwt/jwt/v5 v5.4.0 go1.27.5
+# dep github.com/lestrrat-go/jwx v1.2.31 go1.27.5
+# dep github.com/lestrrat-go/jwx/v2 v2.1.7 go1.27.5
+# dep github.com/lestrrat-go/jwx/v3 v3.5.1 go1.27.5
+# dep github.com/lestrrat-go/jwx/v4 v4.7.2 go1.27.5
+k2048-members/A-noalg-first.json   jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-first.json   jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-first.json   jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-first.json   jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-first.json   keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/A-noalg-first.json   keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/A-noalg-last.json    jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-last.json    jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-last.json    jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-last.json    jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/A-noalg-last.json    keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/A-noalg-last.json    keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/B-both-first.json    jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-first.json    jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-first.json    jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-first.json    jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-first.json    keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/B-both-first.json    keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/B-both-last.json     jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-last.json     jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-last.json     jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-last.json     jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/B-both-last.json     keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/B-both-last.json     keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/K-keyops-first.json  jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-first.json  jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-first.json  jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-first.json  jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-first.json  keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/K-keyops-first.json  keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/K-keyops-last.json   jwx v1 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-last.json   jwx v2 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-last.json   jwx v3 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-last.json   jwx v4 jwk.Parse             PASS [2 keys]
+k2048-members/K-keyops-last.json   keyfunc NewJWKSetJSON        PASS [2 keys]
+k2048-members/K-keyops-last.json   keyfunc NewDefaultCtx (HTTP) PASS [2 keys]
+k2048-members/O6-first.json        jwx v1 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6-first.json        jwx v2 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6-first.json        jwx v3 jwk.Parse             FAIL (set): jwk.Parse: failed to unmarshal JWK set: failed to decode key #1 in "keys": jwk.ParseKey: invalid key type from JSON (urn:openid:params:oskan:grease:4c...
+k2048-members/O6-first.json        jwx v4 jwk.Parse             UnsupportedKey placeholders: [grease-1 grease-2 grease-3 grease-4]
+k2048-members/O6-first.json        jwx v4 jwk.Parse             PASS [8 keys]
+k2048-members/O6-first.json        keyfunc NewJWKSetJSON        FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: urn:openid:params:oskan:grease:4c7e (kty) failed keyfunc: ...
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50252
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50252
+k2048-members/O6-first.json        keyfunc NewDefaultCtx (HTTP) FAIL (token) [0 keys]: token is unverifiable: error while executing keyfunc: key not found "rsa-1" failed keyfunc: could not read JWK from storage
+k2048-members/O6-last.json         jwx v1 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6-last.json         jwx v2 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6-last.json         jwx v3 jwk.Parse             FAIL (set): jwk.Parse: failed to unmarshal JWK set: failed to decode key #0 in "keys": jwk.ParseKey: invalid key type from JSON (urn:openid:params:oskan:grease:4c...
+k2048-members/O6-last.json         jwx v4 jwk.Parse             UnsupportedKey placeholders: [grease-1 grease-2 grease-4 grease-3]
+k2048-members/O6-last.json         jwx v4 jwk.Parse             PASS [8 keys]
+k2048-members/O6-last.json         keyfunc NewJWKSetJSON        FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: urn:openid:params:oskan:grease:4c7e (kty) failed keyfunc: ...
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50254
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50254
+k2048-members/O6-last.json         keyfunc NewDefaultCtx (HTTP) FAIL (token) [0 keys]: token is unverifiable: error while executing keyfunc: key not found "rsa-1" failed keyfunc: could not read JWK from storage
+k2048-members/O6B-first.json       jwx v1 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6B-first.json       jwx v2 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6B-first.json       jwx v3 jwk.Parse             FAIL (set): jwk.Parse: failed to unmarshal JWK set: failed to decode key #1 in "keys": jwk.ParseKey: invalid key type from JSON (urn:openid:params:oskan:grease:4c...
+k2048-members/O6B-first.json       jwx v4 jwk.Parse             UnsupportedKey placeholders: [grease-1 grease-2 grease-3 grease-4]
+k2048-members/O6B-first.json       jwx v4 jwk.Parse             PASS [8 keys]
+k2048-members/O6B-first.json       keyfunc NewJWKSetJSON        FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: urn:openid:params:oskan:grease:4c7e (kty) failed keyfunc: ...
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50256
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50256
+k2048-members/O6B-first.json       keyfunc NewDefaultCtx (HTTP) FAIL (token) [0 keys]: token is unverifiable: error while executing keyfunc: key not found "rsa-1" failed keyfunc: could not read JWK from storage
+k2048-members/O6B-last.json        jwx v1 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6B-last.json        jwx v2 jwk.Parse             FAIL (set): failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (urn:openid:params:oskan:grease:4c7e)
+k2048-members/O6B-last.json        jwx v3 jwk.Parse             FAIL (set): jwk.Parse: failed to unmarshal JWK set: failed to decode key #0 in "keys": jwk.ParseKey: invalid key type from JSON (urn:openid:params:oskan:grease:4c...
+k2048-members/O6B-last.json        jwx v4 jwk.Parse             UnsupportedKey placeholders: [grease-1 grease-2 grease-4 grease-3]
+k2048-members/O6B-last.json        jwx v4 jwk.Parse             PASS [8 keys]
+k2048-members/O6B-last.json        keyfunc NewJWKSetJSON        FAIL (set): failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: urn:openid:params:oskan:grease:4c7e (kty) failed keyfunc: ...
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50258
+2026/12/13 09:14:43 ERROR Failed to refresh HTTP JWK Set from remote HTTP resource. error="failed to create JWK from JWK Marshal: failed to validate JSON Web Key: failed to validate JWK: invalid or unsupported key use \"urn:openid:params:oskan:grease:5b21\"" url=http://127.0.0.1:50258
+k2048-members/O6B-last.json        keyfunc NewDefaultCtx (HTTP) FAIL (token) [0 keys]: token is unverifiable: error while executing keyfunc: key not found "rsa-1" failed keyfunc: could not read JWK from storage
+k2048-members/S0.json              jwx v1 jwk.Parse             PASS [1 keys]
+k2048-members/S0.json              jwx v2 jwk.Parse             PASS [1 keys]
+k2048-members/S0.json              jwx v3 jwk.Parse             PASS [1 keys]
+k2048-members/S0.json              jwx v4 jwk.Parse             PASS [1 keys]
+k2048-members/S0.json              keyfunc NewJWKSetJSON        PASS [1 keys]
+k2048-members/S0.json              keyfunc NewDefaultCtx (HTTP) PASS [1 keys]

@@ -1,0 +1,28 @@
+# PyJWT 2.4.0 
+k2048/K3-3072-first	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048/K3-3072-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidSignatureError: Signature verification failed
+k2048/K3-3072-first	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048/K3-3072-last	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048/K3-3072-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048/K3-3072-last	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048/O-oskan-rsa-first	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048/O-oskan-rsa-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048/O-oskan-rsa-first	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048/O-oskan-rsa-last	PyJWT RSAAlgorithm.from_jwk loop	THROW InvalidKeyError: Not an RSA key
+k2048/O-oskan-rsa-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidKeyError: Not an RSA key
+k2048/O-oskan-rsa-last	PyJWT PyJWKSet.from_dict + [rsa-1]	THROW PyJWKError: Unable to find a algorithm for key: {'kty': 'urn:openid:params:oskan:grease:4c7e', 'kid': 'grease-1'
+k2048/S0	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048/S0	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048/S0	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048/U-use-first	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048/U-use-first	PyJWT RSAAlgorithm.from_jwk(keys[0])	THROW InvalidSignatureError: Signature verification failed
+k2048/U-use-first	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k2048/U-use-last	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k2048/U-use-last	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k2048/U-use-last	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k3072/S0	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k3072/S0	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k3072/S0	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified
+k4096/S0	PyJWT RSAAlgorithm.from_jwk loop	OK verified
+k4096/S0	PyJWT RSAAlgorithm.from_jwk(keys[0])	OK verified
+k4096/S0	PyJWT PyJWKSet.from_dict + [rsa-1]	OK verified

@@ -1,0 +1,6 @@
+k2048-members/A-noalg-first	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-5=null) <- NullPointerException(null valu
+k2048-members/A-noalg-last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-5=null) <- NullPointerException(null value
+k2048-members/K-keyops-first	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048-members/K-keyops-last	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048-members/O6-first	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-1=null) <- NullPointerException(null value in 
+k2048-members/O6-last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-1=null) <- NullPointerException(null value in e

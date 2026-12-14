@@ -1,0 +1,56 @@
+### authlib110 (v-authlib110-j180)
+FAIL M-rsa-first                              joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+FAIL M-rsa-first-nokid                        joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+FAIL M-rsa-first-badsig                       joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+FAIL M-pq-first                               joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+FAIL M-pq-first-nokid                         joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+FAIL M-pq-first-badsig                        joserfc.errors.ExceededSizeError: exceeded_size: Signature of exceeds 1024 bytes. @ joserfc/_rfc7515/registry.py:119 validate_signature_size
+### cryptojwt (v-cryptojwt)
+FAIL M-rsa-first                              builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+FAIL M-rsa-first-nokid                        builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+FAIL M-rsa-first-badsig                       builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+FAIL M-pq-first                               builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+FAIL M-pq-first-nokid                         builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+FAIL M-pq-first-badsig                        builtins.Exception:  @ cryptojwt/jwt.py:364 unpack
+### idpy (v-cryptojwt)
+FAIL M-rsa-first                              builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+FAIL M-rsa-first-nokid                        builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+FAIL M-rsa-first-badsig                       builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+FAIL M-pq-first                               builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+FAIL M-pq-first-nokid                         builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+FAIL M-pq-first-badsig                        builtins.ValueError: id_token not a signed JWT @ idpyoidc/message/oidc/__init__.py:286 verify_id_token
+### mdo (v-mdo)
+FAIL M-rsa-first                              jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'AKP', 'kid': 'pq-44', 'alg': 'ML-DSA-44', 'use': 'sig', 'pub': 'gCn-TmNcq0w4TctmsCiKSYFVRh3tXix5N8du6tv7V6ubMx3Imz @ jwt/api_jwk.py:78 __init__
+FAIL M-rsa-first-nokid                        builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL M-rsa-first-badsig                       jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'AKP', 'kid': 'pq-44', 'alg': 'ML-DSA-44', 'use': 'sig', 'pub': 'gCn-TmNcq0w4TctmsCiKSYFVRh3tXix5N8du6tv7V6ubMx3Imz @ jwt/api_jwk.py:78 __init__
+FAIL M-pq-first                               jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'AKP', 'kid': 'pq-44', 'alg': 'ML-DSA-44', 'use': 'sig', 'pub': 'gCn-TmNcq0w4TctmsCiKSYFVRh3tXix5N8du6tv7V6ubMx3Imz @ jwt/api_jwk.py:78 __init__
+FAIL M-pq-first-nokid                         builtins.KeyError: 'kid' @ mozilla_django_oidc/auth.py:173 retrieve_matching_jwk
+FAIL M-pq-first-badsig                        jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'AKP', 'kid': 'pq-44', 'alg': 'ML-DSA-44', 'use': 'sig', 'pub': 'gCn-TmNcq0w4TctmsCiKSYFVRh3tXix5N8du6tv7V6ubMx3Imz @ jwt/api_jwk.py:78 __init__
+### pyoidc (v-oic)
+FAIL M-rsa-first                              json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+FAIL M-rsa-first-nokid                        json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+FAIL M-rsa-first-badsig                       json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+FAIL M-pq-first                               json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+FAIL M-pq-first-nokid                         json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+FAIL M-pq-first-badsig                        json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0) @ oic/oauth2/message.py:644 from_jwt
+### pyjwt_client (v-pyjwt)
+FAIL M-rsa-first                              jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "pq-44" @ jwt/jwks_client.py:294 get_signing_key
+FAIL M-rsa-first-nokid                        jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+FAIL M-rsa-first-badsig                       jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "pq-44" @ jwt/jwks_client.py:294 get_signing_key
+FAIL M-pq-first                               jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "pq-44" @ jwt/jwks_client.py:294 get_signing_key
+FAIL M-pq-first-nokid                         jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "None" @ jwt/jwks_client.py:294 get_signing_key
+FAIL M-pq-first-badsig                        jwt.exceptions.PyJWKClientError: Unable to find a signing key that matches: "pq-44" @ jwt/jwks_client.py:294 get_signing_key
+### pyjwt_set (v-pyjwt)
+FAIL M-rsa-first                              builtins.KeyError: 'keyset has no key for kid: pq-44' @ jwt/api_jwk.py:181 __getitem__
+FAIL M-rsa-first-nokid                        builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL M-rsa-first-badsig                       builtins.KeyError: 'keyset has no key for kid: pq-44' @ jwt/api_jwk.py:181 __getitem__
+FAIL M-pq-first                               builtins.KeyError: 'keyset has no key for kid: pq-44' @ jwt/api_jwk.py:181 __getitem__
+FAIL M-pq-first-nokid                         builtins.KeyError: 'keyset has no key for kid: None' @ jwt/api_jwk.py:181 __getitem__
+FAIL M-pq-first-badsig                        builtins.KeyError: 'keyset has no key for kid: pq-44' @ jwt/api_jwk.py:181 __getitem__
+### social (v-social)
+FAIL M-rsa-first                              social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+FAIL M-rsa-first-nokid                        social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+FAIL M-rsa-first-badsig                       social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+FAIL M-pq-first                               social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+FAIL M-pq-first-nokid                         social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token
+FAIL M-pq-first-badsig                        social_core.exceptions.AuthResponseError: An authentication response field could not be verified. @ social_core/backends/open_id_connect.py:691 decode_and_validate_id_token

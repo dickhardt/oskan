@@ -1,0 +1,31 @@
+guava ImmutableMap.Builder.put(k,null): THROW NullPointerException: null value in entry: kid=null
+
+## rsa_only
+ nimbus JWKSet.parse            : OK [rsa1]
+ jwks-rsa UrlJwkProvider.getAll : OK [rsa1]
+ jwks-rsa get("rsa1").getPublicKey: OK 
+ jwks-rsa getAll().forEach(getPublicKey): OK 
+
+## akp_first
+ nimbus JWKSet.parse            : OK [rsa1]
+ jwks-rsa UrlJwkProvider.getAll : OK [mldsa1, rsa1]
+ jwks-rsa get("rsa1").getPublicKey: OK 
+ jwks-rsa getAll().forEach(getPublicKey): THROW InvalidPublicKeyException: The key type of AKP is not supported
+
+## akp_last
+ nimbus JWKSet.parse            : OK [rsa1]
+ jwks-rsa UrlJwkProvider.getAll : OK [rsa1, mldsa1]
+ jwks-rsa get("rsa1").getPublicKey: OK 
+ jwks-rsa getAll().forEach(getPublicKey): THROW InvalidPublicKeyException: The key type of AKP is not supported
+
+## grease_kty_last
+ nimbus JWKSet.parse            : OK [rsa1]
+ jwks-rsa UrlJwkProvider.getAll : OK [rsa1, grease1]
+ jwks-rsa get("rsa1").getPublicKey: OK 
+ jwks-rsa getAll().forEach(getPublicKey): THROW InvalidPublicKeyException: The key type of GREASE-7a1f is not supported
+
+## grease_crv_last
+ nimbus JWKSet.parse            : THROW ParseException: Invalid JWK at position 1: Unknown / unsupported curve: GREASE-crv-5e
+ jwks-rsa UrlJwkProvider.getAll : OK [rsa1, ecgrease1]
+ jwks-rsa get("rsa1").getPublicKey: OK 
+ jwks-rsa getAll().forEach(getPublicKey): THROW InvalidPublicKeyException: Invalid or unsupported curve type GREASE-crv-5e

@@ -1,0 +1,220 @@
+k2048-members	A-noalg-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	A-noalg-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	A-noalg-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	A-noalg-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	B-both-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	B-both-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	K-keyops-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	K-keyops-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	O6-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	O6-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-first	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	O6B-first	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-last	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	O6B-last	nokid	jose@4.15.9 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	S0	kid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	S0	nokid	jose@4.15.9 createLocalJWKSet	PASS
+k2048-members	A-noalg-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	A-noalg-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	A-noalg-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	A-noalg-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	B-both-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	B-both-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	K-keyops-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	K-keyops-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	O6-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	O6-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-first	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	O6B-first	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-last	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	O6B-last	nokid	jose@6.3.1 createLocalJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	S0	kid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	S0	nokid	jose@6.3.1 createLocalJWKSet	PASS
+k2048-members	A-noalg-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	A-noalg-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	A-noalg-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	A-noalg-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	B-both-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	B-both-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	B-both-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	K-keyops-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	K-keyops-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	K-keyops-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	O6-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	O6-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-first	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	O6B-first	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	O6B-last	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	O6B-last	nokid	jose@6.3.1 createRemoteJWKSet	FAIL [ERR_JWKS_MULTIPLE_MATCHING_KEYS] JWKSMultipleMatchingKeys: multiple matching keys found in the JSON Web Key Set
+k2048-members	S0	kid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	S0	nokid	jose@6.3.1 createRemoteJWKSet	PASS
+k2048-members	A-noalg-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	A-noalg-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	A-noalg-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	A-noalg-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	B-both-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	B-both-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	B-both-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	B-both-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	K-keyops-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	K-keyops-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	K-keyops-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	K-keyops-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	O6-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	O6-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	O6-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	O6-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	O6B-first	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	O6B-first	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	O6B-last	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	O6B-last	nokid	openid-client@5.7.1 callback(id_token)	FAIL RPError: multiple matching keys found in issuer's jwks_uri for key parameters {"alg":"RS256"}, kid must be provided in this case
+k2048-members	S0	kid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	S0	nokid	openid-client@5.7.1 callback(id_token)	PASS
+k2048-members	A-noalg-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	A-noalg-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	A-noalg-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	A-noalg-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	B-both-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	B-both-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	B-both-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	B-both-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	K-keyops-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	K-keyops-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	K-keyops-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	K-keyops-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	O6-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	O6-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6B-first	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	O6B-first	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6B-last	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	O6B-last	nokid	openid-client@6.9.1 implicitAuthentication	FAIL [OAUTH_KEY_SELECTION_FAILED] ClientError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	S0	kid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	S0	nokid	openid-client@6.9.1 implicitAuthentication	PASS
+k2048-members	A-noalg-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	A-noalg-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	A-noalg-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	A-noalg-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	B-both-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	B-both-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	B-both-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	B-both-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	K-keyops-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	K-keyops-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	K-keyops-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	K-keyops-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	O6-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	O6-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6B-first	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	O6B-first	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	O6B-last	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	O6B-last	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	FAIL [OAUTH_KEY_SELECTION_FAILED] OperationProcessingError: error when selecting a JWT verification key, multiple applicable keys found, a "kid" JWT Header Parameter is required
+k2048-members	S0	kid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	S0	nokid	oauth4webapi@3.8.9 validateApplicationLevelSignature	PASS
+k2048-members	A-noalg-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	A-noalg-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	A-noalg-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	A-noalg-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	B-both-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	B-both-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	B-both-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	B-both-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	K-keyops-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	K-keyops-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	K-keyops-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	K-keyops-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	O6-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	O6-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	O6-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	O6-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	O6B-first	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	O6B-first	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	O6B-last	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	O6B-last	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	FAIL SigningKeyNotFoundError: No KID specified and JWKS endpoint returned more than 1 key
+k2048-members	S0	kid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	S0	nokid	jwks-rsa@4.1.0 + jsonwebtoken@9.0.3	PASS
+k2048-members	A-noalg-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	A-noalg-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: SignatureFailed (validateSignatureIdToken returned false)
+k2048-members	A-noalg-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	A-noalg-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	B-both-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	B-both-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: SignatureFailed (validateSignatureIdToken returned false)
+k2048-members	B-both-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	B-both-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	K-keyops-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	K-keyops-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	K-keyops-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	K-keyops-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: SignatureFailed (validateSignatureIdToken returned false)
+k2048-members	O6B-first	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6B-first	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6B-last	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	O6B-last	nokid	REPLICA angular-auth-oidc-client@22.0.3	FAIL Error: SignatureFailed (validateSignatureIdToken returned false)
+k2048-members	S0	kid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	S0	nokid	REPLICA angular-auth-oidc-client@22.0.3	PASS
+k2048-members	A-noalg-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	A-noalg-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	A-noalg-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	A-noalg-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	B-both-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	B-both-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	B-both-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	B-both-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	K-keyops-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	K-keyops-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	K-keyops-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	K-keyops-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	O6-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	O6-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	O6-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	O6-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	O6B-first	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	O6B-first	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	O6B-last	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	O6B-last	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	S0	kid	REPLICA okta-auth-js@8.0.1	PASS
+k2048-members	S0	nokid	REPLICA okta-auth-js@8.0.1	FAIL Error: The key id, undefined, was not found in the server's keys
+k2048-members	A-noalg-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	A-noalg-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	A-noalg-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	A-noalg-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	B-both-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	B-both-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	B-both-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	B-both-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	K-keyops-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	K-keyops-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	K-keyops-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	K-keyops-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	O6-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	O6-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	O6-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	O6-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	O6B-first	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	O6B-first	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	O6B-last	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	O6B-last	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	FAIL Error: More than one matching key found
+k2048-members	S0	kid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS
+k2048-members	S0	nokid	REPLICA angular-oauth2-oidc-jwks@22.0.2 (jsrsasign@11.1.5)	PASS

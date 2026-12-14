@@ -1,0 +1,8 @@
+### mldsa44 openjdk version "27.0.1.1" 2026-11-17
+# java Eclipse Adoptium 27.0.1.1+4; pub 1312 bytes; key ML-DSA
+JDK Signature(ML-DSA-44)	token-kid.jwt	VERIFIES	provider=SUN 27
+JDK Signature(ML-DSA-44)	token-nokid.jwt	VERIFIES	provider=SUN 27
+### mldsa44-badsig openjdk version "27.0.1.1" 2026-11-17
+# java Eclipse Adoptium 27.0.1.1+4; pub 1312 bytes; key ML-DSA
+JDK Signature(ML-DSA-44)	token-kid.jwt	signature invalid	provider=SUN 27
+JDK Signature(ML-DSA-44)	token-nokid.jwt	VERIFIES	provider=SUN 27

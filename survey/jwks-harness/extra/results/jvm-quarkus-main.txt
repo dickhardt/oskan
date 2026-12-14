@@ -1,0 +1,38 @@
+### k2048 
+K3-3072-first	token-kid.jwt	parsed=[RSA:rsa-3k:use=sig, RSA:rsa-1:use=sig]	PASS
+K3-3072-first	token-nokid.jwt	parsed=[RSA:rsa-3k:use=sig, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+K3-3072-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-3k:use=sig]	PASS
+K3-3072-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:rsa-3k:use=sig]	FAIL unresolvable (tryAll=false)
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'grease-1' which can not be parsed: Unsupported key type "kty" parameter: urn:openid:params:oskan:grease:4c7e
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'grease-3' which can not be parsed: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'pq-1' which can not be parsed: Unsupported key type "kty" parameter: AKP
+O-oskan-rsa-first	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+O-oskan-rsa-first	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'grease-1' which can not be parsed: Unsupported key type "kty" parameter: urn:openid:params:oskan:grease:4c7e
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'pq-1' which can not be parsed: Unsupported key type "kty" parameter: AKP
+Dec 11, 2026 1:30:53 PM io.smallrye.jwk.JsonWebKeySet parse
+WARN: Ignoring the JSON Web Key with the key id 'grease-3' which can not be parsed: Unknown / unsupported curve: urn:openid:params:oskan:grease:19c3
+O-oskan-rsa-last	token-kid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+O-oskan-rsa-last	token-nokid.jwt	parsed=[RSA:grease-2:use=null, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-first	token-kid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+U-use-first	token-nokid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+U-use-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)
+### k3072 
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+### k4096 
+S0	token-kid.jwt	parsed=[RSA:rsa-1:use=sig]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+### k2048-ualg 
+U-use-alg-first	token-kid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	PASS
+U-use-alg-first	token-nokid.jwt	parsed=[RSA:grease-4:use=urn:openid:params:oskan:grease:5b21, RSA:rsa-1:use=sig]	FAIL unresolvable (tryAll=false)
+U-use-alg-last	token-kid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	PASS
+U-use-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1:use=sig, RSA:grease-4:use=urn:openid:params:oskan:grease:5b21]	FAIL unresolvable (tryAll=false)

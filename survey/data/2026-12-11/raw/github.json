@@ -1,0 +1,13 @@
+{
+  "discovery": {
+    "url": "https://github.com/.well-known/openid-configuration",
+    "finalUrl": "https://github.com/.well-known/openid-configuration",
+    "status": 404,
+    "contentType": "application/json; charset=utf-8",
+    "cacheControl": "no-cache",
+    "bytes": 21,
+    "json": {
+      "error": "Not Found"
+    }
+  }
+}

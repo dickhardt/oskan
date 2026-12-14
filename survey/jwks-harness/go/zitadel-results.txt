@@ -1,0 +1,64 @@
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.27.4
+# dep github.com/zitadel/oidc/v3 v3.54.0 go1.27.4
+P-alg-PS256.json                     kid   PASS
+P-alg-PS256.json                     nokid PASS
+P-keyops-encrypt-only.json           kid   PASS
+P-keyops-encrypt-only.json           nokid PASS
+P-keyops-verify-only.json            kid   PASS
+P-keyops-verify-only.json            nokid PASS
+P-kid-other.json                     kid   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-kid-other.json                     nokid PASS
+P-no-alg.json                        kid   PASS
+P-no-alg.json                        nokid PASS
+P-no-kid.json                        kid   PASS
+P-no-kid.json                        nokid PASS
+P-no-use.json                        kid   PASS
+P-no-use.json                        nokid PASS
+P-unregistered-member.json           kid   PASS
+P-unregistered-member.json           nokid PASS
+P-use-enc.json                       kid   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-use-enc.json                       nokid FAIL: invalid signature (unable to validate signature: no possible keys matches)
+P-use-sig-keyops-encrypt.json        kid   PASS
+P-use-sig-keyops-encrypt.json        nokid PASS
+S0.json                              kid   PASS
+S0.json                              nokid PASS
+S1-last.json                         kid   PASS
+S1-last.json                         nokid PASS
+S1.json                              kid   PASS
+S1.json                              nokid PASS
+S2-last.json                         kid   PASS
+S2-last.json                         nokid PASS
+S2.json                              kid   PASS
+S2.json                              nokid PASS
+S3-last.json                         kid   PASS
+S3-last.json                         nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S3.json                              kid   PASS
+S3.json                              nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+S4-last.json                         kid   PASS
+S4-last.json                         nokid PASS
+S4.json                              kid   PASS
+S4.json                              nokid PASS
+X-OKP-Ed448.json                     kid   PASS
+X-OKP-Ed448.json                     nokid PASS
+X-S1-badlen.json                     kid   FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...
+X-S1-badlen.json                     nokid FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...
+X-S1-noalg.json                      kid   PASS
+X-S1-noalg.json                      nokid PASS
+X-S2-noalg.json                      kid   PASS
+X-S2-noalg.json                      nokid PASS
+X-S3-noalg-badn.json                 kid   PASS
+X-S3-noalg-badn.json                 nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+X-S4-alg-ES256.json                  kid   PASS
+X-S4-alg-ES256.json                  nokid PASS
+X-dup-kid-badfirst.json              kid   FAIL: invalid signature (signature verification failed: go-jose/go-jose: error in cryptographic primitive)
+X-dup-kid-badfirst.json              nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+X-keyops-string.json                 kid   PASS
+X-keyops-string.json                 nokid PASS
+X-two-nokid-badfirst.json            kid   FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+X-two-nokid-badfirst.json            nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+X-x5c-match-other.json               kid   PASS
+X-x5c-match-other.json               nokid FAIL: invalid signature (unable to validate signature: multiple possible keys match)
+X-x5c-mismatch-on-signing-key.json   kid   FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...
+X-x5c-mismatch-on-signing-key.json   nokid FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...
+X-x5c-mismatch-other.json            kid   FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...
+X-x5c-mismatch-other.json            nokid FAIL: invalid signature (unable to fetch key for signature validation: oidc: failed to get keys: failed to unmarshal response: oidc: failed to unmarshal key 0 from set: g...

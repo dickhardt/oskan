@@ -1,0 +1,59 @@
+PASS S1-before                                ok
+PASS S1-after                                 ok
+PASS S1-before-nokid                          ok
+PASS S1-after-nokid                           ok
+PASS S2-before                                ok
+PASS S2-after                                 ok
+PASS S2-before-nokid                          ok
+PASS S2-after-nokid                           ok
+PASS S3-before                                ok
+PASS S3-after                                 ok
+PASS S3-before-nokid                          ok
+PASS S3-after-nokid                           ok
+PASS S4-before                                ok
+PASS S4-after                                 ok
+PASS S4-before-nokid                          ok
+PASS S4-after-nokid                           ok
+PASS X:extra-unknown-kty-no-kid               ok
+FAIL X:extra-use-unknown                      builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+PASS X:extra-keyops-unknown                   ok
+FAIL X:extra-use-sig+keyops-encrypt           builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL X:extra-rsa-missing-n                    cryptojwt.exception.JWKESTException: Missing required parameter @ cryptojwt/jwk/rsa.py:285 __init__
+PASS X:extra-rsa-even-n                       ok
+FAIL X:extra-okp-unknown-crv                  cryptojwt.exception.UnsupportedOKPCurve: Unsupported OKP curve: urn:openid:params:oskan:grease:19c3 @ cryptojwt/jwk/okp.py:155 deserialize
+FAIL X:extra-ec-p256-off-curve                builtins.ValueError: Invalid EC key. Point is not on the curve specified. @ cryptojwt/jwk/ec.py:44 ec_construct_public
+PASS X:extra-ec-p256-valid                    ok
+FAIL X:extra-kty-non-string                   builtins.AttributeError: 'int' object has no attribute 'lower' @ cryptojwt/key_bundle.py:344 jwk_dicts_as_keys
+PASS P:baseline                               ok
+PASS P:baseline-nokid-token                   ok
+FAIL P:nokid-token-2rsa                       idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:nokid-token-2rsa-rev                   idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:key-without-kid                        idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:key-without-kid+other                  idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:nokid-token-key-without-kid+other      idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:dup-kid-wrong-first                    cryptojwt.exception.BadSignature:  @ cryptojwt/jws/jws.py:228 verify_compact_verbose
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              cryptojwt.jws.exception.NoSuitableSigningKeys: No key with kid: rsa-1 @ cryptojwt/jws/jws.py:205 verify_compact_verbose
+FAIL P:alg-PS256                              cryptojwt.jws.exception.NoSuitableSigningKeys: No key with kid: rsa-1 @ cryptojwt/jws/jws.py:205 verify_compact_verbose
+FAIL P:alg-unknown                            idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+PASS P:use-absent                             ok
+FAIL P:use-enc                                idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:use-unknown                            builtins.TypeError: cryptojwt.jwk.rsa.RSAKey() got multiple values for keyword argument 'use' @ cryptojwt/key_bundle.py:365 jwk_dicts_as_keys
+PASS P:keyops-only-verify                     ok
+PASS P:keyops-only-sign                       ok
+PASS P:keyops-only-encrypt                    ok
+PASS P:keyops-only-unknown                    ok
+PASS P:keyops-verify+unknown                  ok
+FAIL P:use-sig+keyops-verify                  builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL P:use-sig+keyops-encrypt                 builtins.ValueError: Not allowed to specify use and key_ops @ cryptojwt/jwk/__init__.py:142 __init__
+FAIL P:use-enc+keyops-verify                  idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+PASS P:unregistered-members                   ok
+FAIL P:x5c-garbage                            builtins.ValueError: error parsing asn1 value: ParseError { kind: UnexpectedTag { actual: Tag { value: 0, constructed: false, class: Universal } } } @ cryptojwt/jwk/x509.py:80 der_cert
+FAIL P:x5c-unrelated-valid-b64                builtins.ValueError: error parsing asn1 value: ParseError { kind: ShortData { needed: 33 } } @ cryptojwt/jwk/x509.py:80 der_cert
+PASS P:crv-on-rsa                             ok
+PASS P:use-enc-other-first-samekid            ok
+FAIL P:nokid-token-single-use-enc             idpyoidc.exception.MissingSigningKey: alg=RS256 @ idpyoidc/message/__init__.py:475 _gather_keys
+FAIL P:nokid-token-single-alg-RS384           cryptojwt.jws.exception.NoSuitableSigningKeys: No key for algorithm: RS256 @ cryptojwt/jws/jws.py:207 verify_compact_verbose
+PASS P:nokid-token-single-keyops-sign         ok
+PASS P:kty-EC-kid-rsa1-first                  ok

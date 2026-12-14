@@ -1,0 +1,59 @@
+PASS S1-before                                ok
+PASS S1-after                                 ok
+PASS S1-before-nokid                          ok
+PASS S1-after-nokid                           ok
+PASS S2-before                                ok
+PASS S2-after                                 ok
+PASS S2-before-nokid                          ok
+PASS S2-after-nokid                           ok
+PASS S3-before                                ok
+PASS S3-after                                 ok
+FAIL S3-before-nokid                          oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL S3-after-nokid                           oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+PASS S4-before                                ok
+PASS S4-after                                 ok
+PASS S4-before-nokid                          ok
+PASS S4-after-nokid                           ok
+PASS X:extra-unknown-kty-no-kid               ok
+PASS X:extra-use-unknown                      ok
+PASS X:extra-keyops-unknown                   ok
+PASS X:extra-use-sig+keyops-encrypt           ok
+PASS X:extra-rsa-missing-n                    ok
+PASS X:extra-rsa-even-n                       ok
+PASS X:extra-okp-unknown-crv                  ok
+PASS X:extra-ec-p256-off-curve                ok
+PASS X:extra-ec-p256-valid                    ok
+FAIL X:extra-kty-non-string                   builtins.AttributeError: 'int' object has no attribute 'lower' @ oic/utils/keyio.py:126 do_keys
+PASS P:baseline                               ok
+PASS P:baseline-nokid-token                   ok
+FAIL P:nokid-token-2rsa                       oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:nokid-token-2rsa-rev                   oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:key-without-kid                        oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:key-without-kid+other                  oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:nokid-token-key-without-kid+other      oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:dup-kid-wrong-first                    jwkest.BadSignature:  @ jwkest/jws.py:588 verify_compact_verbose
+PASS P:dup-kid-right-first                    ok
+PASS P:alg-absent                             ok
+FAIL P:alg-RS384                              jwkest.jws.NoSuitableSigningKeys: No key with kid: rsa-1 @ jwkest/jws.py:564 verify_compact_verbose
+FAIL P:alg-PS256                              jwkest.jws.NoSuitableSigningKeys: No key with kid: rsa-1 @ jwkest/jws.py:564 verify_compact_verbose
+FAIL P:alg-unknown                            jwkest.jws.NoSuitableSigningKeys: No key with kid: rsa-1 @ jwkest/jws.py:564 verify_compact_verbose
+PASS P:use-absent                             ok
+PASS P:use-enc                                ok
+PASS P:use-unknown                            ok
+PASS P:keyops-only-verify                     ok
+PASS P:keyops-only-sign                       ok
+PASS P:keyops-only-encrypt                    ok
+PASS P:keyops-only-unknown                    ok
+PASS P:keyops-verify+unknown                  ok
+PASS P:use-sig+keyops-verify                  ok
+PASS P:use-sig+keyops-encrypt                 ok
+PASS P:use-enc+keyops-verify                  ok
+PASS P:unregistered-members                   ok
+PASS P:x5c-garbage                            ok
+PASS P:x5c-unrelated-valid-b64                ok
+PASS P:crv-on-rsa                             ok
+FAIL P:use-enc-other-first-samekid            jwkest.BadSignature:  @ jwkest/jws.py:588 verify_compact_verbose
+FAIL P:nokid-token-single-use-enc             oic.oauth2.message.MissingSigningKey: alg=RS256 @ oic/oauth2/message.py:627 from_jwt
+FAIL P:nokid-token-single-alg-RS384           jwkest.jws.NoSuitableSigningKeys: No key for algorithm: RS256 @ jwkest/jws.py:570 verify_compact_verbose
+PASS P:nokid-token-single-keyops-sign         ok
+FAIL P:kty-EC-kid-rsa1-first                  jwkest.jws.NoSuitableSigningKeys: No key with kid: rsa-1 @ jwkest/jws.py:564 verify_compact_verbose

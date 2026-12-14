@@ -1,0 +1,134 @@
+=== go-oidc v3.21.0 + go-jose v4.1.8 (oauth2-proxy combos)
+# dep github.com/coreos/go-oidc/v3 v3.21.0
+# dep github.com/go-jose/go-jose/v4 v4.1.8
+P-alg-PS256.json             kid   PASS
+P-alg-PS256.json             nokid PASS
+P-keyops-encrypt-only.json   kid   PASS
+P-keyops-encrypt-only.json   nokid PASS
+P-keyops-verify-only.json    kid   PASS
+P-keyops-verify-only.json    nokid PASS
+P-kid-other.json             kid   FAIL: failed to verify signature: failed to verify id token signature
+P-kid-other.json             nokid PASS
+P-no-alg.json                kid   PASS
+P-no-alg.json                nokid PASS
+P-no-kid.json                kid   FAIL: failed to verify signature: failed to verify id token signature
+P-no-kid.json                nokid PASS
+P-no-use.json                kid   PASS
+P-no-use.json                nokid PASS
+P-unregistered-member.json   kid   PASS
+P-unregistered-member.json   nokid PASS
+P-use-enc.json               kid   PASS
+P-use-enc.json               nokid PASS
+P-use-sig-keyops-encrypt.json kid   PASS
+P-use-sig-keyops-encrypt.json nokid PASS
+S0.json                      kid   PASS
+S0.json                      nokid PASS
+S1-last.json                 kid   PASS
+S1-last.json                 nokid PASS
+S1.json                      kid   PASS
+S1.json                      nokid PASS
+S2-last.json                 kid   PASS
+S2-last.json                 nokid PASS
+S2.json                      kid   PASS
+S2.json                      nokid PASS
+S3-last.json                 kid   PASS
+S3-last.json                 nokid PASS
+S3.json                      kid   PASS
+S3.json                      nokid PASS
+S4-last.json                 kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+S4-last.json                 nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+S4.json                      kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+S4.json                      nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+# dep github.com/coreos/go-oidc/v3 v3.21.0
+# dep github.com/go-jose/go-jose/v4 v4.1.8
+X-OKP-Ed448.json             kid   PASS
+X-OKP-Ed448.json             nokid PASS
+X-S1-badlen.json             kid   PASS
+X-S1-badlen.json             nokid PASS
+X-S1-noalg.json              kid   PASS
+X-S1-noalg.json              nokid PASS
+X-S2-noalg.json              kid   PASS
+X-S2-noalg.json              nokid PASS
+X-S3-noalg-badn.json         kid   PASS
+X-S3-noalg-badn.json         nokid PASS
+X-S4-alg-ES256.json          kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+X-S4-alg-ES256.json          nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: unsupported elliptic curve 'urn:open...
+X-dup-kid-badfirst.json      kid   PASS
+X-dup-kid-badfirst.json      nokid PASS
+X-keyops-string.json         kid   PASS
+X-keyops-string.json         nokid PASS
+X-two-nokid-badfirst.json    kid   FAIL: failed to verify signature: failed to verify id token signature
+X-two-nokid-badfirst.json    nokid PASS
+X-x5c-match-other.json       kid   PASS
+X-x5c-match-other.json       nokid PASS
+X-x5c-mismatch-on-signing-key.json kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-on-signing-key.json nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-other.json    kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-other.json    nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+=== go-oidc v3.21.0 + go-jose v4.1.9 (oauth2-proxy combos)
+# dep github.com/coreos/go-oidc/v3 v3.21.0
+# dep github.com/go-jose/go-jose/v4 v4.1.9
+P-alg-PS256.json             kid   PASS
+P-alg-PS256.json             nokid PASS
+P-keyops-encrypt-only.json   kid   PASS
+P-keyops-encrypt-only.json   nokid PASS
+P-keyops-verify-only.json    kid   PASS
+P-keyops-verify-only.json    nokid PASS
+P-kid-other.json             kid   FAIL: failed to verify signature: failed to verify id token signature
+P-kid-other.json             nokid PASS
+P-no-alg.json                kid   PASS
+P-no-alg.json                nokid PASS
+P-no-kid.json                kid   FAIL: failed to verify signature: failed to verify id token signature
+P-no-kid.json                nokid PASS
+P-no-use.json                kid   PASS
+P-no-use.json                nokid PASS
+P-unregistered-member.json   kid   PASS
+P-unregistered-member.json   nokid PASS
+P-use-enc.json               kid   PASS
+P-use-enc.json               nokid PASS
+P-use-sig-keyops-encrypt.json kid   PASS
+P-use-sig-keyops-encrypt.json nokid PASS
+S0.json                      kid   PASS
+S0.json                      nokid PASS
+S1-last.json                 kid   PASS
+S1-last.json                 nokid PASS
+S1.json                      kid   PASS
+S1.json                      nokid PASS
+S2-last.json                 kid   PASS
+S2-last.json                 nokid PASS
+S2.json                      kid   PASS
+S2.json                      nokid PASS
+S3-last.json                 kid   PASS
+S3-last.json                 nokid PASS
+S3.json                      kid   PASS
+S3.json                      nokid PASS
+S4-last.json                 kid   PASS
+S4-last.json                 nokid PASS
+S4.json                      kid   PASS
+S4.json                      nokid PASS
+# dep github.com/coreos/go-oidc/v3 v3.21.0
+# dep github.com/go-jose/go-jose/v4 v4.1.9
+X-OKP-Ed448.json             kid   PASS
+X-OKP-Ed448.json             nokid PASS
+X-S1-badlen.json             kid   PASS
+X-S1-badlen.json             nokid PASS
+X-S1-noalg.json              kid   PASS
+X-S1-noalg.json              nokid PASS
+X-S2-noalg.json              kid   PASS
+X-S2-noalg.json              nokid PASS
+X-S3-noalg-badn.json         kid   PASS
+X-S3-noalg-badn.json         nokid PASS
+X-S4-alg-ES256.json          kid   PASS
+X-S4-alg-ES256.json          nokid PASS
+X-dup-kid-badfirst.json      kid   PASS
+X-dup-kid-badfirst.json      nokid PASS
+X-keyops-string.json         kid   PASS
+X-keyops-string.json         nokid PASS
+X-two-nokid-badfirst.json    kid   FAIL: failed to verify signature: failed to verify id token signature
+X-two-nokid-badfirst.json    nokid PASS
+X-x5c-match-other.json       kid   PASS
+X-x5c-match-other.json       nokid PASS
+X-x5c-mismatch-on-signing-key.json kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-on-signing-key.json nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-other.json    kid   FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...
+X-x5c-mismatch-other.json    nokid FAIL: failed to verify signature: fetching keys oidc: failed to decode keys: got Content-Type = application/json, but could not unmarshal as JSON: go-jose/go-jose: invalid JWK, public keys in key and ...

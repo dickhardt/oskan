@@ -1,0 +1,114 @@
+{
+  "discovery": {
+    "url": "https://public-api.wordpress.com/.well-known/openid-configuration",
+    "finalUrl": "https://public-api.wordpress.com/.well-known/openid-configuration",
+    "status": 200,
+    "contentType": "application/json",
+    "cacheControl": null,
+    "bytes": 1594,
+    "json": {
+      "issuer": "https://public-api.wordpress.com",
+      "authorization_endpoint": "https://public-api.wordpress.com/oauth2-1/authorize",
+      "token_endpoint": "https://public-api.wordpress.com/oauth2-1/token",
+      "revocation_endpoint": "https://public-api.wordpress.com/oauth2-1/revoke",
+      "introspection_endpoint": "https://public-api.wordpress.com/oauth2-1/token-info",
+      "registration_endpoint": "https://public-api.wordpress.com/oauth2-1/register",
+      "response_types_supported": [
+        "code"
+      ],
+      "grant_types_supported": [
+        "authorization_code",
+        "refresh_token",
+        "client_credentials"
+      ],
+      "code_challenge_methods_supported": [
+        "S256"
+      ],
+      "resource_indicators_supported": true,
+      "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "none"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "none"
+      ],
+      "introspection_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "none"
+      ],
+      "registration_endpoint_auth_methods_supported": [
+        "none"
+      ],
+      "scopes_supported": [
+        "global",
+        "auth",
+        "openid",
+        "profile",
+        "email",
+        "users",
+        "sites",
+        "posts",
+        "comments",
+        "taxonomy",
+        "follow",
+        "sharing",
+        "freshly-pressed",
+        "notifications",
+        "insights",
+        "read",
+        "stats",
+        "media",
+        "menus",
+        "batch",
+        "videos"
+      ],
+      "userinfo_endpoint": "https://public-api.wordpress.com/oauth2-1/userinfo",
+      "jwks_uri": "https://public-api.wordpress.com/.well-known/jwks.json",
+      "subject_types_supported": [
+        "public"
+      ],
+      "id_token_signing_alg_values_supported": [
+        "RS256"
+      ],
+      "claims_supported": [
+        "sub",
+        "iss",
+        "aud",
+        "exp",
+        "iat",
+        "auth_time",
+        "nonce",
+        "name",
+        "preferred_username",
+        "picture",
+        "email",
+        "email_verified",
+        "updated_at"
+      ]
+    }
+  },
+  "jwks": {
+    "url": "https://public-api.wordpress.com/.well-known/jwks.json",
+    "finalUrl": "https://public-api.wordpress.com/.well-known/jwks.json",
+    "status": 200,
+    "contentType": "application/json",
+    "cacheControl": null,
+    "bytes": 435,
+    "json": {
+      "keys": [
+        {
+          "kid": "wpcom-2020-04-10",
+          "kty": "RSA",
+          "alg": "RS256",
+          "use": "sig",
+          "n": "ya5lUqn5CvMfWybU_iXtJkbh-YwbUubog7Cx9uWcgtTJ8gBXC6c8v09bhs0kikMoTQGfENEJLMwZVYgtYAdKxZ4Dd6orM5weNAf3pa7LWO-FLq4DWXxVeKXP2Ok-XldL682bE8oHWocCEOQYsMPBWqz5rd1blntRvPIzx_H8DVejxhP-1qv8t7hXjAz54ykgAZEB1g0UdTysle-CDWUpkxqehWmVBXUSCEm0Z5TfsYmawnvB-vpw7530zCk-sip5uvxFNk1Wgag6_Hbw9NFqKA2yNZtiQV0OIpVwhW-ecyRLh-Jii1-Dko8031dWPwOPAQqAFIwgyI6YL2Fix5Zzmw",
+          "e": "AQAB"
+        }
+      ]
+    }
+  }
+}

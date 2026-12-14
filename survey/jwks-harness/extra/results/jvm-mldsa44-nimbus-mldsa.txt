@@ -1,0 +1,12 @@
+### mldsa44 openjdk version "27.0.1.1" 2026-11-17
+# JWSAlgorithm.parse("ML-DSA-44") -> ML-DSA-44 family-known=false; nimbus 10.11.1
+M-pq-first	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-pq-first	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+### mldsa44-badsig openjdk version "27.0.1.1" 2026-11-17
+# JWSAlgorithm.parse("ML-DSA-44") -> ML-DSA-44 family-known=false; nimbus 10.11.1
+M-pq-first	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-pq-first	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-kid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found
+M-rsa-first	token-nokid.jwt	parsed=[RSA:rsa-1]	FAIL	BadJOSEException: Signed JWT rejected: Another algorithm expected, or no matching key(s) found

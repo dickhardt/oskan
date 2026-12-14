@@ -1,0 +1,30 @@
+### k2048
+harness-rb/src/run.rb:37:in 'IO.read': No such file or directory @ rb_sysopen - extra/fx/k2048/P-no-kid.json (Errno::ENOENT)
+	from harness-rb/src/run.rb:37:in '<main>'
+json-jwt 1.17.2 openid_connect 2.5.0 omniauth_openid_connect 0.8.2
+K3-3072-first              parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+K3-3072-last               parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O-oskan-rsa-first          parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+O-oskan-rsa-last           parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+S0                         parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+U-use-first                parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+U-use-last                 parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+js-tokens                  parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+py-fixtures                parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+### k3072
+harness-rb/src/run.rb:37:in 'IO.read': No such file or directory @ rb_sysopen - extra/fx/k3072/P-no-kid.json (Errno::ENOENT)
+	from harness-rb/src/run.rb:37:in '<main>'
+json-jwt 1.17.2 openid_connect 2.5.0 omniauth_openid_connect 0.8.2
+S0                         parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+js-tokens                  parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+py-fixtures                parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+### k4096
+harness-rb/src/run.rb:37:in 'IO.read': No such file or directory @ rb_sysopen - extra/fx/k4096/P-no-kid.json (Errno::ENOENT)
+	from harness-rb/src/run.rb:37:in '<main>'
+json-jwt 1.17.2 openid_connect 2.5.0 omniauth_openid_connect 0.8.2
+S0                         parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+js-tokens                  parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+py-fixtures                parse=OK | oidc.decode(Set)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | oidc.discovery=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound | omniauth=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | omniauth(no kid)=FAIL JSON::JWK::UnknownAlgorithm: Unknown Key Type | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+### k2048-ualg
+U-use-alg-first            parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound
+U-use-alg-last             parse=OK | oidc.decode(Set)=OK | oidc.discovery=OK | omniauth=OK | omniauth(no kid)=OK | oidc.decode(Set,no kid)=FAIL JSON::JWK::Set::KidNotFound: JSON::JWK::Set::KidNotFound

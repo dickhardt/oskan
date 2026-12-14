@@ -1,0 +1,26 @@
+### k2048 
+K3-3072-first	token-kid.jwt	parsed=[RSA:rsa-3k, RSA:rsa-1]	PASS
+K3-3072-first	token-nokid.jwt	parsed=[RSA:rsa-3k, RSA:rsa-1]	PASS
+K3-3072-last	token-kid.jwt	parsed=[RSA:rsa-1, RSA:rsa-3k]	PASS
+K3-3072-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:rsa-3k]	PASS
+O-oskan-rsa-first	token-kid.jwt	parsed=[RSA:rsa-1, RSA:grease-2, EC:grease-3, RSA:grease-4]	PASS
+O-oskan-rsa-first	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-2, EC:grease-3, RSA:grease-4]	PASS
+O-oskan-rsa-last	token-kid.jwt	parsed=[RSA:grease-2, RSA:grease-4, EC:grease-3, RSA:rsa-1]	PASS
+O-oskan-rsa-last	token-nokid.jwt	parsed=[RSA:grease-2, RSA:grease-4, EC:grease-3, RSA:rsa-1]	PASS
+S0	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+U-use-first	token-kid.jwt	parsed=[RSA:grease-4, RSA:rsa-1]	PASS
+U-use-first	token-nokid.jwt	parsed=[RSA:grease-4, RSA:rsa-1]	PASS
+U-use-last	token-kid.jwt	parsed=[RSA:rsa-1, RSA:grease-4]	PASS
+U-use-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-4]	PASS
+### k3072 
+S0	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+### k4096 
+S0	token-kid.jwt	parsed=[RSA:rsa-1]	PASS
+S0	token-nokid.jwt	parsed=[RSA:rsa-1]	PASS
+### k2048-ualg 
+U-use-alg-first	token-kid.jwt	parsed=[RSA:grease-4, RSA:rsa-1]	PASS
+U-use-alg-first	token-nokid.jwt	parsed=[RSA:grease-4, RSA:rsa-1]	PASS
+U-use-alg-last	token-kid.jwt	parsed=[RSA:rsa-1, RSA:grease-4]	PASS
+U-use-alg-last	token-nokid.jwt	parsed=[RSA:rsa-1, RSA:grease-4]	PASS

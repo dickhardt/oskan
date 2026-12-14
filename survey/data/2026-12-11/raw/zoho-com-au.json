@@ -1,0 +1,128 @@
+{
+  "discovery": {
+    "url": "https://accounts.zoho.com.au/.well-known/openid-configuration",
+    "finalUrl": "https://accounts.zoho.com.au/.well-known/openid-configuration",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 1496,
+    "json": {
+      "response_types_supported": [
+        "code",
+        "token"
+      ],
+      "revocation_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "dc_info": "https://accounts.zoho.com.au/oauth/serverinfo",
+      "introspection_endpoint": "https://accounts.zoho.com.au/oauth/v2/introspect",
+      "grant_types_supported": [
+        "authorization_code",
+        "implicit",
+        "refresh_token",
+        "urn:ietf:params:oauth:grant-type:device_code",
+        "urn:ietf:params:oauth:grant-type:jwt-bearer"
+      ],
+      "revocation_endpoint": "https://accounts.zoho.com.au/oauth/v2/revoke/token",
+      "scopes_supported": [
+        "email",
+        "profile",
+        "openid",
+        "phone"
+      ],
+      "issuer": "https://accounts.zoho.com.au",
+      "authorization_endpoint": "https://accounts.zoho.com.au/oauth/v2/auth",
+      "userinfo_endpoint": "https://accounts.zoho.com.au/oauth/v2/userinfo",
+      "introspection_endpoint_auth_methods_supported": [
+        "client_secret_basic"
+      ],
+      "device_authorization_endpoint": "https://accounts.zoho.com.au/oauth/v3/device/code",
+      "claims_supported": [
+        "aud",
+        "email",
+        "email_verified",
+        "exp",
+        "iat",
+        "iss",
+        "sid",
+        "sub",
+        "at_hash",
+        "kid",
+        "profile",
+        "picture",
+        "first_name",
+        "name",
+        "last_name",
+        "gender",
+        "phone_number",
+        "phone_number_verified"
+      ],
+      "code_challenge_methods_supported": [
+        "plain",
+        "S256"
+      ],
+      "jwks_uri": "https://accounts.zoho.com.au/oauth/v2/keys",
+      "subject_types_supported": [
+        "public"
+      ],
+      "id_token_signing_alg_values_supported": [
+        "RS256",
+        "RS384"
+      ],
+      "token_endpoint_auth_methods_supported": [
+        "client_secret_basic",
+        "client_secret_post",
+        "private_key_jwt"
+      ],
+      "response_modes_supported": [
+        "query",
+        "fragment"
+      ],
+      "token_endpoint": "https://accounts.zoho.com.au/oauth/v2/token"
+    }
+  },
+  "jwks": {
+    "url": "https://accounts.zoho.com.au/oauth/v2/keys",
+    "finalUrl": "https://accounts.zoho.com.au/oauth/v2/keys",
+    "status": 200,
+    "contentType": "application/json;charset=utf-8",
+    "cacheControl": null,
+    "bytes": 1814,
+    "json": {
+      "keys": [
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "enc",
+          "kid": "qr4uvjwvvimsxrzymf54d2dk9372uu1a2264a6a64",
+          "alg": "RS256",
+          "n": "AK6JLjYe2S9Kr46R6Ng2L74m9op1ow-Zzs98aP3yMgLf1956WAXS24IHZEIwPTMBjBuiiJQvtl6OjzIuwjPZwcxmpoeEXuoqAMSRFlwHy9hjyJXVh2yORj2yfmIE6uUoZALWNGY4FhCKbUiwagrZOaALOZRG0RRtE-k-HKmxsLv8ZuMjlZwppbJf-oDcE8PYlWS0O6kWTNkmZXFs_P7RRTh-Y5BOABnBO9rLug_M_vVTkgx6tlBUQrv0e41CsIw3KXitNyn9u9bC86wId8UG9px7_KSi2FeHXskXH3Y2XRMsNDQ2AoU7wTllXHVfC-T4RqUXJdS9CXCpFB9tkDUMBU8"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "sig",
+          "kid": "gwa9dudcc8e3p7mkhdw3u3u2s2ujwm1a223cf7f45",
+          "alg": "RS256",
+          "n": "AKLbl-akp7z198-VTWMpPa0oJ1Lo26zxCK8tS8_r01LPa9_w65M7pstrut2q0U3Ki-fawCoAWAfkYuXmW0VEBVJq7hWtv6-1Le6v7EzWwLCe7V-y9J5oKRNwKbQHjKWPPU9nJhmIgWY6N7r-5caDkEWEEkxIeAn1lEkBQbZIB2DxL5Ge-O0aVABEcdbsKvlJXoSCxiPziu9zRGj6YIG-9WqqWumfHiAlUU90OsPYLnGmOKL5gJHvno29vyER7C1pgBuSq5nPx0YJ5LsmoYu92z85yWm5Crlmgtvt13nzy3yyGcjGmQ-WG9DcJkbv5pIxBNuSvL0Jp2Ow7kLVZxdnqCM"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "sig",
+          "kid": "im58ej6v7t9y4fjkdydajskb2gfzxn1a223cf7f3b",
+          "alg": "RS256",
+          "n": "AIr88e1_j2siMzy4EkCWVlns-U-JokZb_9FPeVSrXiyIi4ezWmih371nctzInpmONIXBfd7IchRsosej3iarUIkif2OVeLkTN75sVliErNLlR4SUAfF9L46MyqFxPp-ub_S3W6fZfTf6FQIq9U1ulV-VY3MD0DwCUIY9zd9rvPWUzrxCdR1utrx1KrSd9M_two_cva_sBShA4WnCIzBMN2EI3uxBRbQaSpo3krnE_NK75xZziAwVU14T0oCUcM5FH7cWMMYpQHTL7FORl4hUc69DFWOroSqdvE_HMe1MZM37d0Me3qJKlhrWoY_MO68evVIHHkRQZ_LOuHRU8amw0D0"
+        },
+        {
+          "kty": "RSA",
+          "e": "AQAB",
+          "use": "enc",
+          "kid": "fd5zmazes5vkzqh7r5gte6p4asxyxd1a2264a6acc",
+          "alg": "RS256",
+          "n": "AMrASR-GQNI8nujK6zsWrvc0C4Fi2NBOq6F_5znY281gmVvapUgm9yhrZmZTo6Wq5LCj15eALmw1Uyjp8BpssDiYOnUoXnz35COLhDBpSSqOprsTJTg0qKsHAwWZVrUceF9e_xLi_JmDwmHQr2gq8CSnOY4ApSMUtlolepSlZPYmzuwZqqiV-JUj_WJsicBpv2olcXX9Q1DpJX3OqvpSiaunfwgNMNu2m0djjubKri0gBExFDwgGsxyNKwjtM4LpSVN7lj7oaN0s7TxB9jNZhSradq8CSKkLjrqjQMMqRZWF4KTPb9cp6KACqyFr70vTXaDuu__SWhVIpTxy0sEwWiU"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+A-noalg-first.json: kept=["grease-5/RSA", "rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `grease-5` (RSA), `rsa-1` (RSA)\"))")
+A-noalg-last.json: kept=["rsa-1/RSA", "grease-5/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), `grease-5` (RSA)\"))")
+B-both-first.json: kept=["grease-6/RSA", "rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `grease-6` (RSA), `rsa-1` (RSA)\"))")
+B-both-last.json: kept=["rsa-1/RSA", "grease-6/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), `grease-6` (RSA)\"))")
+K-keyops-first.json: kept=["grease-6/RSA", "rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `grease-6` (RSA), `rsa-1` (RSA)\"))")
+K-keyops-last.json: kept=["rsa-1/RSA", "grease-6/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), `grease-6` (RSA)\"))")
+O6-first.json: kept=["rsa-1/RSA", "grease-3/EC", "grease-4/RSA", "grease-5/RSA", "grease-6/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 3 eligible keys: `rsa-1` (RSA), `grease-5` (RSA), `grease-6` (RSA)\"))")
+O6-last.json: kept=["grease-6/RSA", "grease-4/RSA", "grease-5/RSA", "grease-3/EC", "rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 3 eligible keys: `grease-6` (RSA), `grease-5` (RSA), `rsa-1` (RSA)\"))")
+O6B-first.json: kept=["rsa-1/RSA", "grease-3/EC", "grease-4/RSA", "grease-5/RSA", "grease-6/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 3 eligible keys: `rsa-1` (RSA), `grease-5` (RSA), `grease-6` (RSA)\"))")
+O6B-last.json: kept=["grease-6/RSA", "grease-4/RSA", "grease-5/RSA", "grease-3/EC", "rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 3 eligible keys: `grease-6` (RSA), `grease-5` (RSA), `rsa-1` (RSA)\"))")
+S0.json: kept=["rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Ok("OK")
+X-dup-kid-same-key: kept=["rsa-1/RSA", "rsa-1/RSA"]
+    kid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), `rsa-1` (RSA)\"))")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), `rsa-1` (RSA)\"))")
+X-kid-and-nokid-copy: kept=["rsa-1/RSA", "-/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Err("SignatureVerification(AmbiguousKeyId(\"JWK set must only contain one eligible public key, but found 2 eligible keys: `rsa-1` (RSA), null ID (RSA)\"))")
+X-use-unknown: kept=["rsa-1/RSA"]
+    kid-token: Err("SignatureVerification(NoMatchingKey)")
+    nokid-token: Err("SignatureVerification(NoMatchingKey)")
+X-use-nonstring: kept=[]
+    kid-token: Err("SignatureVerification(NoMatchingKey)")
+    nokid-token: Err("SignatureVerification(NoMatchingKey)")
+X-x5c-garbage: kept=["rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Ok("OK")
+X-kid-number: kept=["rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Ok("OK")
+X-keys-not-array: SET PARSE ERROR: invalid type: map, expected a sequence at line 1 column 8
+X-key-not-object: kept=["rsa-1/RSA"]
+    kid-token: Ok("OK")
+    nokid-token: Ok("OK")

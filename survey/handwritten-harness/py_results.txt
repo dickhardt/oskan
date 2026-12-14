@@ -1,0 +1,45 @@
+/private/tmp/claude-501/s/691812193821/scratchpad/hr/scripts/py_test.py:13: AuthlibDeprecationWarning: authlib.jose module is deprecated, please use joserfc instead.
+It will be compatible before version 2.0.0.
+  from authlib.jose import JsonWebKey
+PyJWT 2.15.1
+authlib 1.9.11
+
+## rsa_only
+ PyJWT RSAAlgorithm.from_jwk loop   : OK 
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+ jwcrypto JWKSet.from_json          : OK ['rsa1']
+ python-jose jwk.construct loop     : OK 
+ authlib JsonWebKey.import_key_set  : OK ['rsa1']
+
+## akp_first
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): THROW InvalidKeyError: Not an RSA key
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+ jwcrypto JWKSet.from_json          : OK ['rsa1', 'mldsa1']
+ python-jose jwk.construct loop     : THROW JWKError: Unable to find an algorithm for key
+ authlib JsonWebKey.import_key_set  : THROW KeyError: 'AKP'
+
+## akp_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+ jwcrypto JWKSet.from_json          : OK ['rsa1', 'mldsa1']
+ python-jose jwk.construct loop     : THROW JWKError: Unable to find an algorithm for key
+ authlib JsonWebKey.import_key_set  : THROW KeyError: 'AKP'
+
+## grease_kty_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+ jwcrypto JWKSet.from_json          : OK ['rsa1']
+ python-jose jwk.construct loop     : THROW JWKError: Unable to find an algorithm for key
+ authlib JsonWebKey.import_key_set  : THROW KeyError: 'GREASE-7a1f'
+
+## grease_crv_last
+ PyJWT RSAAlgorithm.from_jwk loop   : THROW InvalidKeyError: Not an RSA key
+ PyJWT RSAAlgorithm.from_jwk(keys[0]): OK 
+ PyJWT PyJWKSet.from_dict           : OK ['rsa1']
+ jwcrypto JWKSet.from_json          : OK ['rsa1', 'ecgrease1']
+ python-jose jwk.construct loop     : THROW KeyError: 'GREASE-crv-5e'
+ authlib JsonWebKey.import_key_set  : OK ['rsa1', 'ecgrease1']

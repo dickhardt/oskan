@@ -1,0 +1,26 @@
+### k2048 
+K3-3072-first	token-kid.jwt	PASS
+K3-3072-first	token-nokid.jwt	PASS
+K3-3072-last	token-kid.jwt	PASS
+K3-3072-last	token-nokid.jwt	PASS
+O-oskan-rsa-first	token-kid.jwt	PASS
+O-oskan-rsa-first	token-nokid.jwt	PASS
+O-oskan-rsa-last	token-kid.jwt	PASS
+O-oskan-rsa-last	token-nokid.jwt	PASS
+S0	token-kid.jwt	PASS
+S0	token-nokid.jwt	PASS
+U-use-first	token-kid.jwt	PASS
+U-use-first	token-nokid.jwt	PASS
+U-use-last	token-kid.jwt	PASS
+U-use-last	token-nokid.jwt	PASS
+### k3072 
+S0	token-kid.jwt	PASS
+S0	token-nokid.jwt	PASS
+### k4096 
+S0	token-kid.jwt	PASS
+S0	token-nokid.jwt	PASS
+### k2048-ualg 
+U-use-alg-first	token-kid.jwt	PASS
+U-use-alg-first	token-nokid.jwt	PASS
+U-use-alg-last	token-kid.jwt	PASS
+U-use-alg-last	token-nokid.jwt	PASS

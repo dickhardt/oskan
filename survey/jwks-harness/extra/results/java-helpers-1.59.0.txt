@@ -1,0 +1,19 @@
+### google-auth-library-oauth2-http 1.59.0 (Maven Central), google-http-client 2.2.0, guava 33.7.2-jre; jwks-rsa columns not run in this file; openjdk version "27.0.1.1" 2026-11-17
+hr/rsa_only	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+hr/akp_first	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: mldsa1=null) <- NullPointerException(null value in entry: mldsa1=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+hr/akp_last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: mldsa1=null) <- NullPointerException(null value in entry: mldsa1=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+hr/grease_kty_last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease1=null) <- NullPointerException(null value in entry: grease1=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+hr/grease_crv_last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.IllegalArgumentException) <- IllegalArgumentException(null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/S0	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/K3-3072-first	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/K3-3072-last	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/U-use-first	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-4=null) <- NullPointerException(null value in entry: grease-4=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/U-use-last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-4=null) <- NullPointerException(null value in entry: grease-4=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/O-oskan-rsa-first	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-1=null) <- NullPointerException(null value in entry: grease-1=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/O-oskan-rsa-last	google TokenVerifier=FAIL VerificationException(Error fetching PublicKey from certificate location) <- UncheckedExecutionException(java.lang.NullPointerException: null value in entry: grease-1=null) <- NullPointerException(null value in entry: grease-1=null)	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/U-use-first+alg-RS256	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048/U-use-last+alg-RS256	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048-ualg/U-use-alg-first	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k2048-ualg/U-use-alg-last	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k3072/S0	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-
+k4096/S0	google TokenVerifier=PASS	jwks-rsa get(kid)=-	jwks-rsa getAll()+getPublicKey()=-

@@ -1,0 +1,118 @@
+### mode=url
+KeycloakRun.java:21: warning: [deprecation] Use in JWK has been deprecated
+          w = JWKSUtils.getKeyWrappersForUse(jwks, JWK.Use.SIG, useWhenNull);
+                                                      ^
+1 warning
+P-alg-RS384	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS384]	FAIL checkKeyForVerification (key alg=RS384)
+P-alg-RS384	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS384]	FAIL key not found
+P-alg-absent	token-kid.jwt	loaded=[RSA:rsa-1:alg=null]	PASS (kid=rsa-1)
+P-alg-absent	token-nokid.jwt	loaded=[RSA:rsa-1:alg=null]	PASS (kid=rsa-1)
+P-dup-kid-wrong-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-1:alg=RS256]	FAIL bad signature (kid=rsa-1)
+P-dup-kid-wrong-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-1:alg=RS256]	FAIL bad signature (kid=rsa-1)
+P-kid-absent	token-kid.jwt	loaded=[RSA:null:alg=RS256]	FAIL key not found
+P-kid-absent	token-nokid.jwt	loaded=[RSA:null:alg=RS256]	PASS (kid=null)
+P-kid-other	token-kid.jwt	loaded=[RSA:other:alg=RS256]	FAIL key not found
+P-kid-other	token-nokid.jwt	loaded=[RSA:other:alg=RS256]	PASS (kid=other)
+P-kty-oct-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-kty-oct-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-no-use-no-ops	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-no-use-no-ops	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-encrypt-only	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-encrypt-only	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-sign-only	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-sign-only	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-unknown-only	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-unknown-only	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-verify-only	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-ops-verify-only	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-unreg-members	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-unreg-members	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-enc-ops-verify	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-enc-ops-verify	token-nokid.jwt	loaded=[]	FAIL key not found
+P-use-enc	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-enc	token-nokid.jwt	loaded=[]	FAIL key not found
+P-use-sig-ops-encrypt	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-encrypt	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-verify	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-verify	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-unknown	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-unknown	token-nokid.jwt	loaded=[]	FAIL key not found
+P-x5c-garbage	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-x5c-garbage	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0-baseline	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0-baseline	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-first	token-kid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-first	token-nokid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+S1-akp-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+S2-kty-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-first	token-kid.jwt	loaded=[RSA:grease-2:alg=urn:openid:params:oskan:grease:77f1, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-first	token-nokid.jwt	loaded=[RSA:grease-2:alg=urn:openid:params:oskan:grease:77f1, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:grease-2:alg=urn:openid:params:oskan:grease:77f1]	PASS (kid=rsa-1)
+S3-alg-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:grease-2:alg=urn:openid:params:oskan:grease:77f1]	PASS (kid=rsa-1)
+S4-crv-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+### mode=inline
+KeycloakRun.java:21: warning: [deprecation] Use in JWK has been deprecated
+          w = JWKSUtils.getKeyWrappersForUse(jwks, JWK.Use.SIG, useWhenNull);
+                                                      ^
+1 warning
+P-alg-RS384	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS384]	FAIL checkKeyForVerification (key alg=RS384)
+P-alg-RS384	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS384]	FAIL key not found
+P-alg-absent	token-kid.jwt	loaded=[RSA:rsa-1:alg=null]	PASS (kid=rsa-1)
+P-alg-absent	token-nokid.jwt	loaded=[RSA:rsa-1:alg=null]	PASS (kid=rsa-1)
+P-dup-kid-wrong-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-1:alg=RS256]	FAIL bad signature (kid=rsa-1)
+P-dup-kid-wrong-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, RSA:rsa-1:alg=RS256]	FAIL bad signature (kid=rsa-1)
+P-kid-absent	token-kid.jwt	loaded=[RSA:null:alg=RS256]	FAIL key not found
+P-kid-absent	token-nokid.jwt	loaded=[RSA:null:alg=RS256]	PASS (kid=null)
+P-kid-other	token-kid.jwt	loaded=[RSA:other:alg=RS256]	FAIL key not found
+P-kid-other	token-nokid.jwt	loaded=[RSA:other:alg=RS256]	PASS (kid=other)
+P-kty-oct-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-kty-oct-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-no-use-no-ops	token-kid.jwt	loaded=[]	FAIL key not found
+P-no-use-no-ops	token-nokid.jwt	loaded=[]	FAIL key not found
+P-ops-encrypt-only	token-kid.jwt	loaded=[]	FAIL key not found
+P-ops-encrypt-only	token-nokid.jwt	loaded=[]	FAIL key not found
+P-ops-sign-only	token-kid.jwt	loaded=[]	FAIL key not found
+P-ops-sign-only	token-nokid.jwt	loaded=[]	FAIL key not found
+P-ops-unknown-only	token-kid.jwt	loaded=[]	FAIL key not found
+P-ops-unknown-only	token-nokid.jwt	loaded=[]	FAIL key not found
+P-ops-verify-only	token-kid.jwt	loaded=[]	FAIL key not found
+P-ops-verify-only	token-nokid.jwt	loaded=[]	FAIL key not found
+P-unreg-members	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-unreg-members	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-enc-ops-verify	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-enc-ops-verify	token-nokid.jwt	loaded=[]	FAIL key not found
+P-use-enc	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-enc	token-nokid.jwt	loaded=[]	FAIL key not found
+P-use-sig-ops-encrypt	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-encrypt	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-verify	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-sig-ops-verify	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-use-unknown	token-kid.jwt	loaded=[]	FAIL key not found
+P-use-unknown	token-nokid.jwt	loaded=[]	FAIL key not found
+P-x5c-garbage	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+P-x5c-garbage	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0-baseline	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S0-baseline	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-first	token-kid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-first	token-nokid.jwt	loaded=[AKP:pq-1:alg=ML-DSA-65, RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S1-akp-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+S1-akp-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256, AKP:pq-1:alg=ML-DSA-65]	PASS (kid=rsa-1)
+S2-kty-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S2-kty-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S3-alg-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-first	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-first	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-last	token-kid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)
+S4-crv-last	token-nokid.jwt	loaded=[RSA:rsa-1:alg=RS256]	PASS (kid=rsa-1)

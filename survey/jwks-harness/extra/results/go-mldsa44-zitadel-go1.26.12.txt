@@ -1,0 +1,21 @@
+=== zitadel/mldsa GOTOOLCHAIN=go1.26.12
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.26.12
+# dep github.com/zitadel/oidc/v3 v3.54.0 go1.26.12
+algs=RS256              M-pq-first.json    id_token.jwt         FAIL: signature algorithm not supported
+algs=RS256              M-pq-first.json    id_token_badsig.jwt  FAIL: signature algorithm not supported
+algs=RS256              M-pq-first.json    id_token_nokid.jwt   FAIL: signature algorithm not supported
+algs=RS256              M-rsa-first.json   id_token.jwt         FAIL: signature algorithm not supported
+algs=RS256              M-rsa-first.json   id_token_badsig.jwt  FAIL: signature algorithm not supported
+algs=RS256              M-rsa-first.json   id_token_nokid.jwt   FAIL: signature algorithm not supported
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token.jwt         FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token_badsig.jwt  FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=RS256,ML-DSA-44    M-pq-first.json    id_token_nokid.jwt   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token.jwt         FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token_badsig.jwt  FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=RS256,ML-DSA-44    M-rsa-first.json   id_token_nokid.jwt   FAIL: invalid signature (unable to validate signature: no possible keys matches)
+algs=(default)          M-pq-first.json    id_token.jwt         FAIL: signature algorithm not supported
+algs=(default)          M-pq-first.json    id_token_badsig.jwt  FAIL: signature algorithm not supported
+algs=(default)          M-pq-first.json    id_token_nokid.jwt   FAIL: signature algorithm not supported
+algs=(default)          M-rsa-first.json   id_token.jwt         FAIL: signature algorithm not supported
+algs=(default)          M-rsa-first.json   id_token_badsig.jwt  FAIL: signature algorithm not supported
+algs=(default)          M-rsa-first.json   id_token_nokid.jwt   FAIL: signature algorithm not supported

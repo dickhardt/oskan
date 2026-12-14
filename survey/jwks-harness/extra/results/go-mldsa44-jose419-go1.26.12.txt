@@ -1,0 +1,6 @@
+=== jose419/mldsa GOTOOLCHAIN=go1.26.12
+# dep github.com/go-jose/go-jose/v4 v4.1.9 go1.26.12
+algs=RS256              M-pq-first.json    *                    FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+algs=RS256              M-rsa-first.json   *                    FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+algs=RS256,ML-DSA-44    M-pq-first.json    *                    FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+algs=RS256,ML-DSA-44    M-rsa-first.json   *                    FAIL (set): go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size

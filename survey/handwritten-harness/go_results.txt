@@ -1,0 +1,33 @@
+
+## rsa_only
+ jwx v3 jwk.Parse        : OK len 1
+ jwx v2 jwk.Parse        : OK len 1
+ go-jose v4 Unmarshal    : OK len 1
+ keyfunc v3 NewJWKSetJSON: OK stored 1
+
+## akp_first
+ jwx v3 jwk.Parse        : ERR jwk.Parse: failed to unmarshal JWK set: failed to decode key #0 in "keys": jwk.ParseKey: invalid key type from
+ jwx v2 jwk.Parse        : ERR failed to unmarshal JWK set: failed to decode key #0 in "keys": invalid key type from JSON (AKP)
+ go-jose v4 Unmarshal    : OK len 2
+ keyfunc v3 NewJWKSetJSON: ERR failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed k
+
+## akp_last
+ jwx v3 jwk.Parse        : ERR jwk.Parse: failed to unmarshal JWK set: failed to decode key #1 in "keys": jwk.ParseKey: invalid key type from
+ jwx v2 jwk.Parse        : ERR failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (AKP)
+ go-jose v4 Unmarshal    : OK len 2
+ keyfunc v3 NewJWKSetJSON: ERR failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: AKP (kty)
+failed k
+
+## grease_kty_last
+ jwx v3 jwk.Parse        : ERR jwk.Parse: failed to unmarshal JWK set: failed to decode key #1 in "keys": jwk.ParseKey: invalid key type from
+ jwx v2 jwk.Parse        : ERR failed to unmarshal JWK set: failed to decode key #1 in "keys": invalid key type from JSON (GREASE-7a1f)
+ go-jose v4 Unmarshal    : ERR go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+ keyfunc v3 NewJWKSetJSON: ERR failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unsupported key: GREASE-7a1f (kty)
+
+
+## grease_crv_last
+ jwx v3 jwk.Parse        : ERR jwk.Parse: failed to unmarshal JWK set: failed to decode key #1 in "keys": jwk.ParseKey: failed to unmarshal J
+ jwx v2 jwk.Parse        : OK len 2
+ go-jose v4 Unmarshal    : ERR go-jose/go-jose: unsupported key type, format, curve, or RSA modulus size
+ keyfunc v3 NewJWKSetJSON: ERR failed to create a slice of JWK from JWKSMarshal: failed to unmarshal JWK: unable to unmarshal JWK due to inva

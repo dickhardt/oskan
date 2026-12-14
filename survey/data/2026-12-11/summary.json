@@ -1,0 +1,2661 @@
+{
+  "surveyedAt": "2026-12-11T12:10:30.565Z",
+  "ops": [
+    {
+      "name": "Apple",
+      "discovery": "https://appleid.apple.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=UTF-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 839,
+      "metadata": {
+        "issuer": "https://appleid.apple.com",
+        "jwks_uri": "https://appleid.apple.com/auth/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=UTF-8",
+      "jwksCacheControl": "no-store",
+      "jwksBytes": 1449,
+      "jwks": {
+        "keyCount": 3,
+        "keys": [
+          {
+            "kid": "nP41CGTvOz",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "8nTlO3M2Bk",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "GNCf4J83Oh",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "Facebook",
+      "discovery": "https://www.facebook.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json; charset=utf-8",
+      "discoveryCacheControl": "must-revalidate, max-age=86400",
+      "discoveryBytes": 561,
+      "metadata": {
+        "issuer": "https://www.facebook.com",
+        "jwks_uri": "https://www.facebook.com/.well-known/oauth/openid/jwks/",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=utf-8",
+      "jwksCacheControl": "must-revalidate, max-age=60",
+      "jwksBytes": 908,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "7818b1ddd98093a35704a8a132752f262fbdf3bd",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "a6ea9a793202ca71cf3be2e78b76956fa6577ef7",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "GitLab",
+      "discovery": "https://gitlab.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json; charset=utf-8",
+      "discoveryCacheControl": "max-age=0, private, must-revalidate",
+      "discoveryBytes": 1631,
+      "metadata": {
+        "issuer": "https://gitlab.com",
+        "jwks_uri": "https://gitlab.com/oauth/discovery/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=utf-8",
+      "jwksCacheControl": "max-age=86400, public, must-revalidate, no-transform=true",
+      "jwksBytes": 1707,
+      "jwks": {
+        "keyCount": 3,
+        "keys": [
+          {
+            "kid": "kewiQq9jiC84CvSsJYOB-N6A8WFLSV20Mb-y7IlWDSQ",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 4096,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "4i3sFE7sxqNPOT7FdvcGA1ZVGGI_r-tsDXnEuYT4ZqE",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "i3ZOa_TGMII4F39SBmXwxMok3WTPSU7kgacm4RIceio",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "Google",
+      "discovery": "https://accounts.google.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": "public, max-age=3600",
+      "discoveryBytes": 1399,
+      "metadata": {
+        "issuer": "https://accounts.google.com",
+        "jwks_uri": "https://www.googleapis.com/oauth2/v3/certs",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=UTF-8",
+      "jwksCacheControl": "public, max-age=22016, must-revalidate, no-transform",
+      "jwksBytes": 1033,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "943a3a5d7d919625a454e489b75c29adab57acba",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "9e7b714e8bfb4ef03bac2570eb322bfb7d686ee9",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "LINE",
+      "discovery": "https://access.line.me/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": "max-age=0, no-cache, no-store",
+      "discoveryBytes": 790,
+      "metadata": {
+        "issuer": "https://access.line.me",
+        "jwks_uri": "https://api.line.me/oauth2/v2.1/certs",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "ES256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "ES256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json",
+      "jwksCacheControl": "max-age=0, no-cache, no-store",
+      "jwksBytes": 6730,
+      "jwks": {
+        "keyCount": 20,
+        "keys": [
+          {
+            "kid": "26cf395f48162e4a377339b9520c706729e1fdc3a645b7a9ae77ac2a4875a808",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "e6a6919386169ba54de9dd336b41479a01012dc0c428baae2de18e59ee2146db",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "a2a459aec5b65fa4e8add5c7697c79be445ae312bbcd6eef8fe09b5bb826cf3d",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "ccd58c2f2646f45fe0b4bbb0237d62f0dd7bb1669d40c121b8488f10bf363900",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "6aa8ad07cd2aaadcc656f7e2139cce8b8c4a6c81c29042f481680672fd03c969",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "95e9119f653eae095bb3d871d6ba8ff46467aa314575a4543615f051d4b735a6",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "fa134042993a4a1717e4ee16b0c48f354de6171f850155971885038288fb92c9",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "5cee37e69c353766a3fe01fa05bf821283541a84a6692cdeddf947d0c0904367",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "0f7ac0f8a22e131b5fe75a9ce1699aca150f7f6c0ed75e282b3bf7fb097a763e",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "7f31159a65aa4bf1ddf342b57170dd7467e92d12e84c24ca20e1442553b3f08c",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "a7968c2ea15f0f41635de5e088290491b0231a56a49cc8a6cd6ed441727a252f",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "9b1112b098f3184c6e83fc3d1be8fc217db1eb20756a156cb63ce8ce9e27dfd2",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "fe1e8d888ec664cd2afef479c5db79692cd01aacd141483a54339351f395fa27",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "8cce8f074ed02378fa80705644812a2672ed7751f5b9069893557734f21bf728",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "9291e6b6a38c7d8af68c5266faa28208d6dd59845faa024e541bdb39fe135d4b",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "7159e3eae0f7f2d868f3c09b6de930ec3363ec04526f40caec9b1f08e0f43ca6",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "1f067eec599b74bf4e28c243c7fba6463a035933553e31f7a388e14d44fa48e3",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "a524a404e7a97d35dc64633756305525ed2dc4a5b48a130736f74e9a3a5d4b1d",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "a2fd5181692cc6daf799905d0dcd7b0826b458c9fe794b9056fc7b4db61cfba4",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "c6f34e863d3e5e32ba32081402d8b3e10e8edb638568a57b2716c0f30f567103",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "xvalue",
+              "y",
+              "yvalue"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "EC"
+        ],
+        "algs": [
+          "ES256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "Microsoft (consumers)",
+      "discovery": "https://login.microsoftonline.com/consumers/v2.0/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json; charset=utf-8",
+      "discoveryCacheControl": "max-age=86400, private",
+      "discoveryBytes": 1775,
+      "metadata": {
+        "issuer": "https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0",
+        "jwks_uri": "https://login.microsoftonline.com/consumers/discovery/v2.0/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=utf-8",
+      "jwksCacheControl": "max-age=86400, private",
+      "jwksBytes": 14496,
+      "jwks": {
+        "keyCount": 9,
+        "keys": [
+          {
+            "kid": "Xqtg30yHerhLh5UO88-4NMblzWA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "xH9DJH3N086Ags8JL6IQzeQh1p8",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "i65MunI1gao7pz6iN-vOMXkb6HM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "EgDOU3OcVpxY7QWXKDiGesdZig0",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "OnajO4j25jF_mMcNhZW42zC7TdA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "L_r3E7strwNcMbhoe1XiB1oEDdM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "X9XN3rYgip3X8T4H1_CwKYGNQSw",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "wCGk6u8EOXJ9aZ8XRr3i-Np4Xok",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "UloAReFhxlC3GvdvIns6r6l44mU",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          null
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": false,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS256"
+      ]
+    },
+    {
+      "name": "Microsoft (common)",
+      "discovery": "https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json; charset=utf-8",
+      "discoveryCacheControl": "max-age=86400, private",
+      "discoveryBytes": 1728,
+      "metadata": {
+        "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
+        "jwks_uri": "https://login.microsoftonline.com/common/discovery/v2.0/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=utf-8",
+      "jwksCacheControl": "max-age=86400, private",
+      "jwksBytes": 12894,
+      "jwks": {
+        "keyCount": 8,
+        "keys": [
+          {
+            "kid": "Xqtg30yHerhLh5UO88-4NMblzWA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "xH9DJH3N086Ags8JL6IQzeQh1p8",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "i65MunI1gao7pz6iN-vOMXkb6HM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "OnajO4j25jF_mMcNhZW42zC7TdA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "L_r3E7strwNcMbhoe1XiB1oEDdM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "X9XN3rYgip3X8T4H1_CwKYGNQSw",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "wCGk6u8EOXJ9aZ8XRr3i-Np4Xok",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "UloAReFhxlC3GvdvIns6r6l44mU",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          null
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": false,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS256"
+      ]
+    },
+    {
+      "name": "Microsoft (organizations)",
+      "discovery": "https://login.microsoftonline.com/organizations/v2.0/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json; charset=utf-8",
+      "discoveryCacheControl": "max-age=86400, private",
+      "discoveryBytes": 1777,
+      "metadata": {
+        "issuer": "https://login.microsoftonline.com/{tenantid}/v2.0",
+        "jwks_uri": "https://login.microsoftonline.com/organizations/discovery/v2.0/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json; charset=utf-8",
+      "jwksCacheControl": "max-age=86400, private",
+      "jwksBytes": 9564,
+      "jwks": {
+        "keyCount": 6,
+        "keys": [
+          {
+            "kid": "Xqtg30yHerhLh5UO88-4NMblzWA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "xH9DJH3N086Ags8JL6IQzeQh1p8",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "i65MunI1gao7pz6iN-vOMXkb6HM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "EgDOU3OcVpxY7QWXKDiGesdZig0",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "OnajO4j25jF_mMcNhZW42zC7TdA",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "L_r3E7strwNcMbhoe1XiB1oEDdM",
+            "kty": "RSA",
+            "alg": null,
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": true,
+            "members": [
+              "cloud_instance_name",
+              "e",
+              "issuer",
+              "kid",
+              "kty",
+              "n",
+              "use",
+              "x5c",
+              "x5t"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          null
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": false,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS256"
+      ]
+    },
+    {
+      "name": "Twitch",
+      "discovery": "https://id.twitch.tv/oauth2/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 736,
+      "metadata": {
+        "issuer": "https://id.twitch.tv/oauth2",
+        "jwks_uri": "https://id.twitch.tv/oauth2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json",
+      "jwksCacheControl": null,
+      "jwksBytes": 421,
+      "jwks": {
+        "keyCount": 1,
+        "keys": [
+          {
+            "kid": "1",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "Yahoo",
+      "discovery": "https://api.login.yahoo.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": "max-age=604800",
+      "discoveryBytes": 1284,
+      "metadata": {
+        "issuer": "https://api.login.yahoo.com",
+        "jwks_uri": "https://api.login.yahoo.com/openid/v1/certs",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "ES256",
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "ES256",
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json",
+      "jwksCacheControl": null,
+      "jwksBytes": 1452,
+      "jwks": {
+        "keyCount": 6,
+        "keys": [
+          {
+            "kid": "6ff94cdad11e7c3ac08dc9ec3c44844b87e364f7",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 1024,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "8a52489886fe4a0a88a127cc9d63c7f5b9d09564",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 1024,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "3466d51f7dd0c780565688c183921816c45889ad",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "y"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "13bd5b5a120fe1a0cd4f2ce450856f91f54d7788",
+            "kty": "EC",
+            "alg": "ES256",
+            "crv": "P-256",
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": null,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "crv",
+              "kid",
+              "kty",
+              "use",
+              "x",
+              "y"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "0",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 1024,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "4",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 1024,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA",
+          "EC"
+        ],
+        "algs": [
+          "RS256",
+          "ES256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "Zoho (com)",
+      "discovery": "https://accounts.zoho.com/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1469,
+      "metadata": {
+        "issuer": "https://accounts.zoho.com",
+        "jwks_uri": "https://accounts.zoho.com/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 912,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "sffgxqzk8kbwnwnsqcyqnjkraunxm71a1d88eae2b",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "qhcpcf3nfppyrzkunwjmc8a37x5wix1a2238ebd98",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (eu)",
+      "discovery": "https://accounts.zoho.eu/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1460,
+      "metadata": {
+        "issuer": "https://accounts.zoho.eu",
+        "jwks_uri": "https://accounts.zoho.eu/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 912,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "tmpty7k7vkphzm8dezmtsk9chtwkuc1a22dd61458",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "bprvwrbyyjqiabzg37aam7py6hj3sa1a1e30ab149",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (in)",
+      "discovery": "https://accounts.zoho.in/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1460,
+      "metadata": {
+        "issuer": "https://accounts.zoho.in",
+        "jwks_uri": "https://accounts.zoho.in/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 912,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "cwdadntxpds754tz6v39j3qgreiyva1a2214afd52",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "jhbawikpwt4rckuhgfhc379qskf8h41a2234c0dc8",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (jp)",
+      "discovery": "https://accounts.zoho.jp/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1460,
+      "metadata": {
+        "issuer": "https://accounts.zoho.jp",
+        "jwks_uri": "https://accounts.zoho.jp/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 1363,
+      "jwks": {
+        "keyCount": 3,
+        "keys": [
+          {
+            "kid": "xi7csjdpsizzxirfqd3z4mrtx8zfw61a1d9560243",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "pk6gwf9yppbu25cimj7i2g4vvqmmwq1a21ed8bea7",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "tpxs2z9ugq624b788mp76rabkdny9z1a1d95602c8",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (com.au)",
+      "discovery": "https://accounts.zoho.com.au/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1496,
+      "metadata": {
+        "issuer": "https://accounts.zoho.com.au",
+        "jwks_uri": "https://accounts.zoho.com.au/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 1814,
+      "jwks": {
+        "keyCount": 4,
+        "keys": [
+          {
+            "kid": "qr4uvjwvvimsxrzymf54d2dk9372uu1a2264a6a64",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "gwa9dudcc8e3p7mkhdw3u3u2s2ujwm1a223cf7f45",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "im58ej6v7t9y4fjkdydajskb2gfzxn1a223cf7f3b",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "fd5zmazes5vkzqh7r5gte6p4asxyxd1a2264a6acc",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (zohocloud.ca)",
+      "discovery": "https://accounts.zohocloud.ca/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1505,
+      "metadata": {
+        "issuer": "https://accounts.zohocloud.ca",
+        "jwks_uri": "https://accounts.zohocloud.ca/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 912,
+      "jwks": {
+        "keyCount": 2,
+        "keys": [
+          {
+            "kid": "ae5av5wkpw9e9svgdy7q9trcqnhg861a21c178371",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "pyuxxkyvuwr6xyzdq98kvwgef7t66u1a1aeba8d1e",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Zoho (sa)",
+      "discovery": "https://accounts.zoho.sa/.well-known/openid-configuration",
+      "oauthOnly": false,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json;charset=utf-8",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1460,
+      "metadata": {
+        "issuer": "https://accounts.zoho.sa",
+        "jwks_uri": "https://accounts.zoho.sa/oauth/v2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256",
+            "RS384"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256",
+          "RS384"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json;charset=utf-8",
+      "jwksCacheControl": null,
+      "jwksBytes": 1363,
+      "jwks": {
+        "keyCount": 3,
+        "keys": [
+          {
+            "kid": "y8pr4xpqh7nkagh5ysjmxqg2rj98mx1a2056e9a18",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "h2vege7ufc3nz8ydjiqezife2ezcv61a20e133368",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          },
+          {
+            "kid": "8d3x3jjbcz6bptzk4uabug2amjbh8n1a20e13331e",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "enc",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": [
+        "RS384"
+      ]
+    },
+    {
+      "name": "Discord",
+      "discovery": "https://discord.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": "public, max-age=3600",
+      "discoveryBytes": 753,
+      "metadata": {
+        "issuer": "https://discord.com",
+        "jwks_uri": "https://discord.com/api/oauth2/keys",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json",
+      "jwksCacheControl": "public, max-age=3600",
+      "jwksBytes": 804,
+      "jwks": {
+        "keyCount": 1,
+        "keys": [
+          {
+            "kid": "yQ5JCk8zI3K1iz8pL4Ul6GyGzlNbP00rQZaR7VdoEtU",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 4096,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "GitHub",
+      "discovery": "https://github.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 404
+    },
+    {
+      "name": "Instagram",
+      "discovery": "https://api.instagram.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 404
+    },
+    {
+      "name": "Mastodon (mastodon.social)",
+      "discovery": "https://mastodon.social/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 404
+    },
+    {
+      "name": "Reddit",
+      "discovery": "https://www.reddit.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 404
+    },
+    {
+      "name": "Tumblr",
+      "discovery": "https://www.tumblr.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": "200, not JSON (text/html; charset=utf-8)"
+    },
+    {
+      "name": "WordPress.com",
+      "discovery": "https://public-api.wordpress.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": 200,
+      "discoveryContentType": "application/json",
+      "discoveryCacheControl": null,
+      "discoveryBytes": 1594,
+      "metadata": {
+        "issuer": "https://public-api.wordpress.com",
+        "jwks_uri": "https://public-api.wordpress.com/.well-known/jwks.json",
+        "otherKeyUris": [],
+        "algLists": {
+          "id_token_signing_alg_values_supported": [
+            "RS256"
+          ]
+        },
+        "hasIdTokenAlgList": true,
+        "idTokenAlgs": [
+          "RS256"
+        ],
+        "unregisteredAlgs": [],
+        "pqcAlgs": []
+      },
+      "jwksStatus": 200,
+      "jwksContentType": "application/json",
+      "jwksCacheControl": null,
+      "jwksBytes": 435,
+      "jwks": {
+        "keyCount": 1,
+        "keys": [
+          {
+            "kid": "wpcom-2020-04-10",
+            "kty": "RSA",
+            "alg": "RS256",
+            "crv": null,
+            "use": "sig",
+            "key_ops": null,
+            "rsaBits": 2048,
+            "hasX5c": false,
+            "members": [
+              "alg",
+              "e",
+              "kid",
+              "kty",
+              "n",
+              "use"
+            ],
+            "pqc": false
+          }
+        ],
+        "ktys": [
+          "RSA"
+        ],
+        "algs": [
+          "RS256"
+        ],
+        "allHaveKid": true,
+        "allHaveAlg": true,
+        "allHaveUse": true,
+        "duplicateKids": [],
+        "topLevelMembers": [
+          "keys"
+        ],
+        "pqcKeys": 0
+      },
+      "idTokenAlgsWithoutKeyAlg": []
+    },
+    {
+      "name": "X (Twitter)",
+      "discovery": "https://x.com/.well-known/openid-configuration",
+      "oauthOnly": true,
+      "discoveryStatus": "200, not JSON (text/html; charset=utf-8)"
+    }
+  ]
+}
