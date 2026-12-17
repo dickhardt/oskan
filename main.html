@@ -26,7 +26,7 @@
     natsort 8.4.0
     platformdirs 4.12.4
     pycountry 26.2.16
-    PyYAML 6.0.4
+    PyYAML 6.0.5
     requests 2.34.2
     wcwidth 0.9.6
 -->
@@ -1241,7 +1241,7 @@ li > p:last-of-type:only-child {
 <dd class="workgroup">OpenID Connect</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-12-14" class="published">14 December 2026</time>
+<time datetime="2026-12-17" class="published">17 December 2026</time>
     </dd>
 <dt class="label-authors">Author:</dt>
 <dd class="authors">
@@ -1704,9 +1704,9 @@ li > p:last-of-type:only-child {
       "pub": "Vt8pZc1xR5o..."
     },
     {
-      "kty": "urn:openid:params:oskan:grease:4c7e",
+      "kty": "urn:openid:params:grease:4c7e",
       "kid": "grease-91b2",
-      "alg": "urn:openid:params:oskan:grease:a05d",
+      "alg": "urn:openid:params:grease:a05d",
       "x": "q83vEjRWeJA..."
     },
     {
@@ -1776,7 +1776,7 @@ li > p:last-of-type:only-child {
 </li>
         </ul>
 <p id="section-3.5-4">A GREASE entry is not a signing key. Of the requirements on signing keys in <a href="#key-set-document" class="auto internal xref">Section 3.2</a>, only the unique <code>kid</code> applies to it.<a href="#section-3.5-4" class="pilcrow">¶</a></p>
-<p id="section-3.5-5">The unregistered <code>kty</code>, <code>alg</code>, and <code>crv</code> values and the <code>use</code> value other than <code>sig</code> in these cases MUST be Collision-Resistant Names, as Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit. This specification reserves the URN prefix <code>urn:openid:params:oskan:grease:</code> for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
+<p id="section-3.5-5">The unregistered <code>kty</code>, <code>alg</code>, and <code>crv</code> values and the <code>use</code> value other than <code>sig</code> in these cases MUST be Collision-Resistant Names, as Section 4.1 of <span>[<a href="#RFC7517" class="cite xref">RFC7517</a>]</span> and Section 4.1.1 of <span>[<a href="#RFC7515" class="cite xref">RFC7515</a>]</span> permit. This specification reserves the URN prefix <code>urn:openid:params:grease:</code> for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.<a href="#section-3.5-5" class="pilcrow">¶</a></p>
 <p id="section-3.5-6">A GREASE entry MUST have a <code>kid</code> that is unique within the Key Set, and MUST NOT contain key material in use anywhere. If its members form a public key that a Verifier could use, such as an RSA key with no <code>alg</code>, the key MUST come from a key pair generated for the entry, and the Signer MUST destroy the private key. Other members are random values. A Signer SHOULD vary the position of GREASE entries in the <code>keys</code> array and MUST NOT issue a JWS that references one.<a href="#section-3.5-6" class="pilcrow">¶</a></p>
 <p id="section-3.5-7">Verifiers have no GREASE-specific rule. They follow <a href="#verifier-processing-rules" class="auto internal xref">Section 3.4</a>.<a href="#section-3.5-7" class="pilcrow">¶</a></p>
 </section>
@@ -2474,7 +2474,7 @@ Cache-Control: no-store
         <h3 id="name-urn-prefix">
 <a href="#section-10.4" class="section-number selfRef">10.4. </a><a href="#name-urn-prefix" class="section-name selfRef">URN Prefix</a>
         </h3>
-<p id="section-10.4-1">This specification reserves the prefix <code>urn:openid:params:oskan:grease:</code> for GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>). No value under it is ever assigned a meaning.<a href="#section-10.4-1" class="pilcrow">¶</a></p>
+<p id="section-10.4-1">This specification reserves the prefix <code>urn:openid:params:grease:</code> for GREASE values (<a href="#grease" class="auto internal xref">Section 3.5</a>). No value under it is ever assigned a meaning.<a href="#section-10.4-1" class="pilcrow">¶</a></p>
 </section>
 </div>
 </section>
@@ -2634,7 +2634,7 @@ Cache-Control: no-store
             <strong>[Decision] GREASE requirement level.</strong> <a href="#grease" class="auto internal xref">Section 3.5</a> says a Signer SHOULD include a GREASE entry. MUST would make Signer conformance testable.<a href="#appendix-A.1-1.5" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.6">
-            <strong>[Decision] GREASE URN prefix.</strong> <code>urn:openid:params:oskan:grease:</code> depends on the <code>openid</code> URN namespace registration. Confirm the prefix and its structure.<a href="#appendix-A.1-1.6" class="pilcrow">¶</a>
+            <strong>[Decision] GREASE URN prefix.</strong> <code>urn:openid:params:grease:</code> depends on the <code>openid</code> URN namespace registration. Confirm the prefix and its structure.<a href="#appendix-A.1-1.6" class="pilcrow">¶</a>
 </li>
           <li class="compact" id="appendix-A.1-1.7">
             <strong>[Decision] use or key_ops.</strong> <a href="#key-set-document" class="auto internal xref">Section 3.2</a> requires <code>use</code> with the value <code>sig</code> and forbids <code>key_ops</code> (<a href="#rationale-key-members" class="auto internal xref">Section 8.3</a>). The alternative is to require <code>key_ops</code> with the value <code>["verify"]</code> and forbid <code>use</code>.<a href="#appendix-A.1-1.7" class="pilcrow">¶</a>
@@ -2769,6 +2769,8 @@ specification.<a href="#appendix-C-3" class="pilcrow">¶</a></p>
 </li>
         <li class="compact" id="appendix-D-3.9">
           <code>at_hash</code> and <code>c_hash</code> use SHAKE256 with 64 bytes of output for ML-DSA.<a href="#appendix-D-3.9" class="pilcrow">¶</a>
+</li>
+        <li class="compact" id="appendix-D-3.10">GREASE values use the URN prefix <code>urn:openid:params:grease:</code>, which names no specification, so other specifications that cite the Key Set can use it.<a href="#appendix-D-3.10" class="pilcrow">¶</a>
 </li>
       </ul>
 </section>
