@@ -14,7 +14,7 @@ body { margin: 0; }
 #deck { width: 1920px; transform-origin: 0 0; }
 section { position: relative; box-sizing: border-box; width: 1920px; height: 1080px; overflow: hidden; margin: 0 0 24px; }
 section > aside { display: none; }
-@media print { @page { size: 1920px 1080px; margin: 0; } html { background: none; } #deck { transform: none !important; } body { height: auto !important; } section:last-child { break-after: auto; } section { margin: 0; break-after: page; } }
+@media print { @page { size: 1920px 1080px; margin: 0; } html { background: none; } #deck { transform: none !important; } body { height: auto !important; } section { margin: 0; break-after: page; } section:last-child { break-after: auto; } }
 </style>
 </head>
 <body>
@@ -26,7 +26,7 @@ section > aside { display: none; }
 <p class="cover-q"><span class="qn">2</span> Why put them at a new <span class="k">keys_uri</span>, and leave <span class="k">jwks_uri</span> as it is?</p>
 <p class="cover-q"><span class="qn">3</span> How do an OP and a Client start using a new algorithm?</p>
 <p class="cover-by">Dick Hardt · 17 December 2026 · github.com/dickhardt/oskan</p>
-<aside>Three separate questions. One: why the rules RFC 7517 leaves optional need to be required. Slides 2 to 8. Two: why those rules go in a new document and not in jwks_uri. Slide 9. Three: algorithm negotiation. Slides 10 to 13.</aside>
+<aside>Three separate questions. One: why the rules RFC 7517 leaves optional need to be required. Slides 2 to 8. Two: why those rules go in a new document and not in jwks_uri. Slides 9 and 10. Three: algorithm negotiation. Slides 11 to 14.</aside>
 </section>
 <section id="risk" class="tone" data-transition="fade">
 <p class="eyebrow">The constraint</p>
@@ -158,6 +158,27 @@ section > aside { display: none; }
 <p class="note"><b class="hl">The OP receives no error and cannot update the Client.</b> A new rule for <span class="k">jwks_uri</span> reaches only the parsers that are updated. A Client that is not updated does not read <span class="k">keys_uri</span>, so it is unaffected.</p>
 <p class="source">Sources: FAQ Q1 to Q6 and Q13; jwks-incidents.md; op-survey.md</p>
 <aside>This is the second question, separate from whether the rules are needed. Even someone who accepts every rule can ask why not tighten jwks_uri. The answer: the OP does not control or see the code that reads it, and login cannot break. Keycloak 16 added an encryption key to each new realm, and PyJWT, Open Policy Agent and Vert.x users found RS256 tokens failing. Rauthy published an Ed25519 key, Cloudflare Zero Trust failed, and Rauthy added a query parameter that strips its own key.</aside>
+</section>
+<section id="rollout" class="tone" data-transition="fade">
+<p class="eyebrow">Question 2 · why not a staged rollout in <span class="k">jwks_uri</span></p>
+<h2>The OP cannot see a Client fail</h2>
+<p class="lead"><b>From the OP’s point of view, the protocol completed.</b></p>
+<div class="split">
+<div class="steps">
+<div class="step"><p class="step-n">1</p><p class="step-t"><b>The OP returns the ID Token.</b> Its last step succeeded.</p></div>
+<div class="step"><p class="step-n">2</p><p class="step-t"><b>The Client fetches the key set and fails to verify.</b> The user sees an error at the Client.</p></div>
+<div class="step"><p class="step-n">3</p><p class="step-t"><b>Nothing is sent to the OP.</b> OpenID Connect has no message that reports a failed verification.</p></div>
+</div>
+<div class="rules">
+<p class="rule"><b>A staged rollout has nothing to measure.</b> The OP would need each Client to report its own failure.</p>
+<p class="rule"><b>A sample does not stand in for the rest.</b> Every Client is different code, so the OP has to test every Client.</p>
+<p class="rule"><b>The OP cannot pick the sample.</b> A key set fetch carries no <span class="k">client_id</span>.</p>
+</div>
+</div>
+<div class="band">
+<p class="band-text">OSKAN does not need a failure report. A Client that sends <span class="k">id_token_signing_alg</span> has told the OP it is ready.</p>
+</div>
+<aside>This answers the proposal to probabilistically publish PQ keys in jwks_uri and watch for problems. There is nothing to watch. The OP’s last step is the Token Response, or the redirect in the front-channel flows, and it succeeds. Verification happens afterwards, inside the Client. The OP has no count of completed sign-ins that would drop. What it can see is repeat authorization requests, which look like ordinary re-logins, more jwks_uri fetches, which carry no client_id, and support tickets. Keycloak and Rauthy learned of their failures from relying parties’ issue trackers. Contrast with TLS: the sender of GREASE is a party to the failed handshake and sees it. A staged rollout works for one piece of software with many installs, where a failure in the sample predicts the rest. An OP’s Clients are all different code. Concede: an OP with a key set per tenant can limit how many Clients a stage touches. It still cannot see which of them broke.</aside>
 </section>
 <section id="alg-intro" class="tone" data-transition="fade">
 <p class="eyebrow">Question 3 · algorithm negotiation</p>

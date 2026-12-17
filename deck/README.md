@@ -3,7 +3,7 @@
 Talking points for the OpenID Connect Working Group, as of 17 December 2026.
 
 - [`oskan-slides.pdf`](oskan-slides.pdf): the slides as a PDF, one slide per page.
-- [`index.html`](index.html): all 13 slides on one page. Open it in a browser. Printing to PDF gives one slide per page.
+- [`index.html`](index.html): all 14 slides on one page. Open it in a browser. Printing to PDF gives one slide per page.
 - [`slides/`](slides/): one file per slide. [`deck.json`](deck.json) has the order and [`deck.css`](deck.css) the styles.
 - Speaker notes are below, and in the `<aside>` of each slide file.
 
@@ -13,7 +13,7 @@ Numbers on the slides come from the surveys in this repository as of 11 to 13 De
 
 ## 1. OpenID Signing Key and Algorithm Negotiation
 
-Three separate questions. One: why the rules RFC 7517 leaves optional need to be required. Slides 2 to 8. Two: why those rules go in a new document and not in jwks_uri. Slide 9. Three: algorithm negotiation. Slides 10 to 13.
+Three separate questions. One: why the rules RFC 7517 leaves optional need to be required. Slides 2 to 8. Two: why those rules go in a new document and not in jwks_uri. Slides 9 and 10. Three: algorithm negotiation. Slides 11 to 14.
 
 ## 2. An OP cannot break login
 
@@ -47,18 +47,22 @@ Left: what an OP publishes. The first entry is a real signing key with the four 
 
 This is the second question, separate from whether the rules are needed. Even someone who accepts every rule can ask why not tighten jwks_uri. The answer: the OP does not control or see the code that reads it, and login cannot break. Keycloak 16 added an encryption key to each new realm, and PyJWT, Open Policy Agent and Vert.x users found RS256 tokens failing. Rauthy published an Ed25519 key, Cloudflare Zero Trust failed, and Rauthy added a query parameter that strips its own key.
 
-## 10. When an OP and a Client both support an algorithm, they can start using it
+## 10. The OP cannot see a Client fail
+
+This answers the proposal to probabilistically publish PQ keys in jwks_uri and watch for problems. There is nothing to watch. The OP’s last step is the Token Response, or the redirect in the front-channel flows, and it succeeds. Verification happens afterwards, inside the Client. The OP has no count of completed sign-ins that would drop. What it can see is repeat authorization requests, which look like ordinary re-logins, more jwks_uri fetches, which carry no client_id, and support tickets. Keycloak and Rauthy learned of their failures from relying parties’ issue trackers. Contrast with TLS: the sender of GREASE is a party to the failed handshake and sees it. A staged rollout works for one piece of software with many installs, where a failure in the sample predicts the rest. An OP’s Clients are all different code. Concede: an OP with a key set per tenant can limit how many Clients a stage touches. It still cannot see which of them broke.
+
+## 11. When an OP and a Client both support an algorithm, they can start using it
 
 This is what we want: agility. A new algorithm is usable as soon as both ends implement it, and an old one can be retired by the OP. Today neither is possible without touching registrations. The next three slides: how the Client learns the OP’s preference, how it asks, and a worked example with a new algorithm. The setting is id_token_signed_response_alg, Registration 1.0 Section 2. FAQ Summary, Q12 and Q14.
 
-## 11. The Client learns from the metadata which algorithm the OP prefers
+## 12. The Client learns from the metadata which algorithm the OP prefers
 
 The key point about order: it is how a Client finds out, with no out-of-band step, that the OP now wants a different algorithm. Today the Client cannot learn that from metadata. The existing list is id_token_signing_alg_values_supported. Detail if asked: the sorted list is REQUIRED with keys_uri, has no RS256 and no none, and 10 of 47 Client libraries take the algorithms they accept from the existing list, which is why it is left alone. FAQ Q12.
 
-## 12. The Client picks the first algorithm it supports, and asks for it
+## 13. The Client picks the first algorithm it supports, and asks for it
 
 Every OSKAN Client must be able to verify all three ML-DSA parameter sets, so an OP that lists ML-DSA first reaches every upgraded Client. The parameter is per request, so each Client instance asks for what it supports. A deployment can move a few instances, watch, and move them back. The OP never signs with a different algorithm than the one requested. It returns the error instead. With no parameter, the OP signs as today and the Client verifies with jwks_uri. FAQ Q9, Q12, Q14.
 
-## 13. Adding XYZ999, then retiring ML-DSA-65
+## 14. Adding XYZ999, then retiring ML-DSA-65
 
 XYZ999 is a placeholder for whatever comes after ML-DSA. Row two is the agility: OP software and Client software both gain XYZ999, and they use it with no configuration at either end. The unrecognized key in the Key Set is ignored because the Verifier rules require it and GREASE has kept that tested. Row three is retirement, and it has a cost to state plainly: a Client with no listed algorithm returns to jwks_uri and RS256 while the OP still offers them, and fails once the OP withdraws those. That is why the draft requires Clients to implement several algorithms. On compromise the OP removes the algorithm immediately.

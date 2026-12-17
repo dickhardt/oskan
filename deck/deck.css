@@ -92,3 +92,7 @@ tr.total td { border-bottom: none; border-top: 3px solid #16213A; color: #16213A
 .points { display: flex; flex-direction: column; gap: 40px; margin-top: 56px; width: 1500px; }
 .point { font-size: 36px; line-height: 1.34; color: #46506A; }
 .point b { color: #16213A; font-weight: 600; }
+
+.card-text b { color: #16213A; font-weight: 600; }
+
+.lead b { font-weight: 600; }

@@ -1,0 +1,21 @@
+<section id="rollout" class="tone" data-transition="fade">
+<p class="eyebrow">Question 2 · why not a staged rollout in <span class="k">jwks_uri</span></p>
+<h2>The OP cannot see a Client fail</h2>
+<p class="lead"><b>From the OP’s point of view, the protocol completed.</b></p>
+<div class="split">
+<div class="steps">
+<div class="step"><p class="step-n">1</p><p class="step-t"><b>The OP returns the ID Token.</b> Its last step succeeded.</p></div>
+<div class="step"><p class="step-n">2</p><p class="step-t"><b>The Client fetches the key set and fails to verify.</b> The user sees an error at the Client.</p></div>
+<div class="step"><p class="step-n">3</p><p class="step-t"><b>Nothing is sent to the OP.</b> OpenID Connect has no message that reports a failed verification.</p></div>
+</div>
+<div class="rules">
+<p class="rule"><b>A staged rollout has nothing to measure.</b> The OP would need each Client to report its own failure.</p>
+<p class="rule"><b>A sample does not stand in for the rest.</b> Every Client is different code, so the OP has to test every Client.</p>
+<p class="rule"><b>The OP cannot pick the sample.</b> A key set fetch carries no <span class="k">client_id</span>.</p>
+</div>
+</div>
+<div class="band">
+<p class="band-text">OSKAN does not need a failure report. A Client that sends <span class="k">id_token_signing_alg</span> has told the OP it is ready.</p>
+</div>
+<aside>This answers the proposal to probabilistically publish PQ keys in jwks_uri and watch for problems. There is nothing to watch. The OP’s last step is the Token Response, or the redirect in the front-channel flows, and it succeeds. Verification happens afterwards, inside the Client. The OP has no count of completed sign-ins that would drop. What it can see is repeat authorization requests, which look like ordinary re-logins, more jwks_uri fetches, which carry no client_id, and support tickets. Keycloak and Rauthy learned of their failures from relying parties’ issue trackers. Contrast with TLS: the sender of GREASE is a party to the failed handshake and sees it. A staged rollout works for one piece of software with many installs, where a failure in the sample predicts the rest. An OP’s Clients are all different code. Concede: an OP with a key set per tenant can limit how many Clients a stage touches. It still cannot see which of them broke.</aside>
+</section>
