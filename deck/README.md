@@ -2,6 +2,7 @@
 
 Talking points for the OpenID Connect Working Group, as of 17 December 2026.
 
+- [`oskan-slides.pdf`](oskan-slides.pdf): the slides as a PDF, one slide per page.
 - [`index.html`](index.html): all 13 slides on one page. Open it in a browser. Printing to PDF gives one slide per page.
 - [`slides/`](slides/): one file per slide. [`deck.json`](deck.json) has the order and [`deck.css`](deck.css) the styles.
 - Speaker notes are below, and in the `<aside>` of each slide file.
