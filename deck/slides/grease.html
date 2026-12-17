@@ -1,0 +1,21 @@
+<section id="grease" data-transition="fade">
+<p class="eyebrow">RFC 8701</p>
+<h2>GREASE: what TLS learned about unknown values</h2>
+<div class="split">
+<div class="tl" style="gap:34px">
+<div class="tl-row"><p class="tl-when">2014</p><p class="tl-what"><b>Servers failed a ClientHello that offered a newer version</b>, so browsers retried at older ones. POODLE forced that retry down to SSL 3.0.</p></div>
+<div class="tl-row"><p class="tl-when">2016</p><p class="tl-what"><b>3.2% of popular sites still failed when offered TLS 1.3.</b> TLS 1.3 froze the version field and negotiates in a new extension.</p></div>
+<div class="tl-row"><p class="tl-when">2016</p><p class="tl-what"><b>GREASE:</b> clients send reserved values that no server knows, so a server that rejects an unknown value fails at once, before the bug is widespread.</p></div>
+</div>
+<div class="panel">
+<h3>The same steps in OSKAN</h3>
+<p class="panel-step">Leave the field that deployed code reads as it is.</p>
+<p class="panel-map"><span class="k">jwks_uri</span> does not change.</p>
+<p class="panel-step">Negotiate in a new one.</p>
+<p class="panel-map"><span class="k">keys_uri</span></p>
+<p class="panel-step">Put unknown values in it from the first deployment.</p>
+<p class="panel-map">GREASE entries in the Key Set.</p>
+</div>
+</div>
+<aside>GREASE is Generate Random Extensions And Sustain Extensibility. The TLS specification always said to ignore unknown values. Deployed servers did not, because nothing had sent them one. Expect this objection: Chrome also added GREASE to existing fields, cipher suites, extensions and groups, in 2016, so why not to jwks_uri. Two differences. Those lists were in regular use. And the sender of GREASE sees the failed handshake, while an OP gets no error when a Client fails to parse jwks_uri. Sources: SSL Pulse July 2016 for 3.2%; RFC 8446 Section 4.1.2; David Benjamin on the TLS list, July 2016; FAQ Q6 and Q7.</aside>
+</section>

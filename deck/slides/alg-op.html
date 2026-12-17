@@ -1,0 +1,21 @@
+<section id="alg-op" data-transition="fade">
+<p class="eyebrow">Algorithm negotiation · the OP</p>
+<h2>The Client learns from the metadata which algorithm the OP prefers</h2>
+<div class="split">
+<div class="code" style="width:1050px">
+<p class="code-line">{</p>
+<p class="code-line">&nbsp;&nbsp;"jwks_uri": "https://op.example/jwks",</p>
+<p class="code-line">&nbsp;&nbsp;"id_token_signing_alg_values_supported": ["RS256"],</p>
+<p class="code-line">&nbsp;&nbsp;<span class="hi">"keys_uri"</span><span class="lit">: "https://op.example/keys",</span></p>
+<p class="code-line">&nbsp;&nbsp;<span class="hi">"id_token_signing_alg_values_sorted"</span><span class="lit">:</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">["ML-DSA-65", "ML-DSA-87"]</span></p>
+<p class="code-line">}</p>
+</div>
+<div class="rules">
+<p class="rule"><b>The list is ordered.</b> The first entry is the algorithm the OP prefers.</p>
+<p class="rule"><b>When the OP wants a different algorithm, it changes the list.</b> Each Client sees that at its next metadata refresh.</p>
+<p class="rule"><b>The existing list cannot say this.</b> Discovery defines no order for it and requires RS256 in it.</p>
+</div>
+</div>
+<aside>The key point about order: it is how a Client finds out, with no out-of-band step, that the OP now wants a different algorithm. Today the Client cannot learn that from metadata. The existing list is id_token_signing_alg_values_supported. Detail if asked: the sorted list is REQUIRED with keys_uri, has no RS256 and no none, and 10 of 47 Client libraries take the algorithms they accept from the existing list, which is why it is left alone. FAQ Q12.</aside>
+</section>

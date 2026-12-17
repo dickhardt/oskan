@@ -1,0 +1,25 @@
+<section id="alg-client" data-transition="fade">
+<p class="eyebrow">Algorithm negotiation · the Client</p>
+<h2>The Client picks the first algorithm it supports, and asks for it</h2>
+<div class="split">
+<div class="steps">
+<div class="step"><p class="step-n">1</p><p class="step-t"><b>Read the OP metadata.</b> If it has <span class="k">keys_uri</span>, the OP negotiates.</p></div>
+<div class="step"><p class="step-n">2</p><p class="step-t"><b>Select the first algorithm in the sorted list</b> that the Client implements and its security policy permits. Skip values it does not recognize.</p></div>
+<div class="step"><p class="step-n">3</p><p class="step-t"><b>Send <span class="k">id_token_signing_alg</span></b> in the Token Request. The OP signs with that algorithm and a Key Set key.</p></div>
+<div class="step"><p class="step-n">4</p><p class="step-t"><b>Verify with the Key Set.</b> Reject an ID Token whose <span class="k">alg</span> is not the one requested.</p></div>
+</div>
+<div class="side">
+<div class="code">
+<p class="code-line">POST /token HTTP/1.1</p>
+<p class="code-line">Host: op.example</p>
+<p class="code-line">&nbsp;</p>
+<p class="code-line">grant_type=authorization_code</p>
+<p class="code-line">&amp;code=SplxlOBeZQQYbYS6WxSbIA</p>
+<p class="code-line"><span class="hi">&amp;id_token_signing_alg=ML-DSA-65</span></p>
+</div>
+<p class="side-note"><b>Scope:</b> ID Tokens from the Token Endpoint, so the Authorization Code Flow. Other flows do not send this request.</p>
+<p class="side-note"><b>A code-flow Client may skip the signature check</b> and rely on TLS (Core Section 3.1.3.7). The algorithm then does not affect it.</p>
+</div>
+</div>
+<aside>Every OSKAN Client must be able to verify all three ML-DSA parameter sets, so an OP that lists ML-DSA first reaches every upgraded Client. The parameter is per request, so each Client instance asks for what it supports. A deployment can move a few instances, watch, and move them back. The OP never signs with a different algorithm than the one requested. It returns the error instead. With no parameter, the OP signs as today and the Client verifies with jwks_uri. FAQ Q9, Q12, Q14.</aside>
+</section>

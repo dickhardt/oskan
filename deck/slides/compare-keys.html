@@ -1,0 +1,14 @@
+<section id="compare-keys" class="foot" data-transition="fade">
+<p class="eyebrow">Signing keys</p>
+<h2><span class="k">jwks_uri</span> today and <span class="k">keys_uri</span>: the key members</h2>
+<table>
+<tr><th style="width:200px">Member</th><th style="width:480px">Allowed in <span class="k">jwks_uri</span> today</th><th style="width:400px">Required in <span class="k">keys_uri</span></th><th style="width:584px">Why</th></tr>
+<tr><td class="row-h"><span class="k">alg</span></td><td>OPTIONAL (RFC 7517 Section 4.4), REQUIRED for AKP keys (RFC 9964 Section 3). Microsoft Entra ID publishes none.</td><td class="new"><b>MUST</b>, naming the one algorithm the key is used with</td><td>A Verifier can skip an unknown key by its <span class="k">alg</span>, and each key is bound to one algorithm (RFC 8725 Section 3.1)</td></tr>
+<tr><td class="row-h"><span class="k">use</span></td><td>Required only if the set also has encryption keys (Discovery Section 3)</td><td class="new"><b>MUST</b> be <span class="k">sig</span></td><td>19 of 26 library lines read <span class="k">use</span>. None reads only <span class="k">key_ops</span>.</td></tr>
+<tr><td class="row-h"><span class="k">key_ops</span></td><td>SHOULD NOT be used with <span class="k">use</span> (RFC 7517 Section 4.3)</td><td class="new"><b>MUST NOT</b></td><td>cryptojwt rejects the set when a key has both. Nimbus and joserfc reject it when the two disagree.</td></tr>
+<tr><td class="row-h"><span class="k">kid</span></td><td>SHOULD be distinct (RFC 7517 Section 4.5). In the JWS only when the set has several keys (Core Section 10.1).</td><td class="new"><b>MUST</b> be unique. Every JWS <b>MUST</b> carry <span class="k">kid</span>.</td><td>On a duplicate <span class="k">kid</span>, libraries reject the token, take the first match, take the last, or try each</td></tr>
+<tr><td class="row-h"><span class="k">x5c</span>, <span class="k">x5t</span>, <span class="k">x5u</span></td><td>Permitted</td><td class="new"><b>MUST NOT</b></td><td>0 of 26 validate the chain. Nimbus and cryptojwt reject the set if <span class="k">x5c</span> does not match the key.</td></tr>
+</table>
+<p class="source">Sources: OSKAN draft, Key Set Document and Key Members; FAQ Q16; jwks-library-survey.md</p>
+<aside>Each rule removes a choice that deployed parsers make differently. Most of these are existing guidance that a JWK Set is free to ignore today. jwks_uri cannot be raised the same way: requiring alg there would make Microsoft’s current keys non-compliant. The Key Set also carries no RS256 key, so RS256 stays with jwks_uri.</aside>
+</section>

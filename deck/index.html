@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OSKAN: GREASE, RFC 9170 and keys_uri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="deck.css">
+<style>
+html { background: #2B2F38; }
+body { margin: 0; }
+#deck { width: 1920px; transform-origin: 0 0; }
+section { position: relative; box-sizing: border-box; width: 1920px; height: 1080px; overflow: hidden; margin: 0 0 24px; }
+section > aside { display: none; }
+@media print { @page { size: 1920px 1080px; margin: 0; } html { background: none; } #deck { transform: none !important; } section { margin: 0; break-after: page; } }
+</style>
+</head>
+<body>
+<div id="deck">
+<section id="cover" class="dark" data-transition="fade">
+<p class="eyebrow">OpenID Connect WG · OSKAN</p>
+<h1 style="font-size:72px">OpenID Signing Key and Algorithm Negotiation</h1>
+<p class="cover-q"><span class="qn">1</span> Why does a JWK Set need stricter rules?</p>
+<p class="cover-q"><span class="qn">2</span> Why put them at a new <span class="k">keys_uri</span>, and leave <span class="k">jwks_uri</span> as it is?</p>
+<p class="cover-q"><span class="qn">3</span> How do an OP and a Client start using a new algorithm?</p>
+<p class="cover-by">Dick Hardt · github.com/dickhardt/oskan</p>
+<aside>Three separate questions. One: why the rules RFC 7517 leaves optional need to be required. Slides 2 to 8. Two: why those rules go in a new document and not in jwks_uri. Slide 9. Three: algorithm negotiation. Slides 10 to 13.</aside>
+</section>
+<section id="risk" class="tone" data-transition="fade">
+<p class="eyebrow">The constraint</p>
+<h2>An OP cannot break login</h2>
+<div class="points">
+<p class="point"><b>The OP does not choose, see or update its Clients’ code.</b> The largest OPs have millions of Clients.</p>
+<p class="point"><b>A parser that rejects a key set over one key it does not know fails every login</b>, including the RS256 tokens it verified the day before.</p>
+<p class="point"><b>The question is not ML-DSA.</b> A parser that breaks on the next algorithm, call it XYZ999, breaks every time an algorithm is added.</p>
+</div>
+<p class="note">We tested 28 libraries. A large OP has Clients that nobody can test.</p>
+<aside>This is the frame for everything that follows. Login is tier 0. An OP will not accept breaking login for some Clients in order to move others to a new algorithm. The 28 libraries are a sample, not the population: most Client code is private. And ML-DSA is only the first case. Whatever comes next has to arrive without breaking deployed parsers. FAQ Q1 and Q4.</aside>
+</section>
+<section id="grease" data-transition="fade">
+<p class="eyebrow">RFC 8701</p>
+<h2>GREASE: what TLS learned about unknown values</h2>
+<div class="split">
+<div class="tl" style="gap:34px">
+<div class="tl-row"><p class="tl-when">2014</p><p class="tl-what"><b>Servers failed a ClientHello that offered a newer version</b>, so browsers retried at older ones. POODLE forced that retry down to SSL 3.0.</p></div>
+<div class="tl-row"><p class="tl-when">2016</p><p class="tl-what"><b>3.2% of popular sites still failed when offered TLS 1.3.</b> TLS 1.3 froze the version field and negotiates in a new extension.</p></div>
+<div class="tl-row"><p class="tl-when">2016</p><p class="tl-what"><b>GREASE:</b> clients send reserved values that no server knows, so a server that rejects an unknown value fails at once, before the bug is widespread.</p></div>
+</div>
+<div class="panel">
+<h3>The same steps in OSKAN</h3>
+<p class="panel-step">Leave the field that deployed code reads as it is.</p>
+<p class="panel-map"><span class="k">jwks_uri</span> does not change.</p>
+<p class="panel-step">Negotiate in a new one.</p>
+<p class="panel-map"><span class="k">keys_uri</span></p>
+<p class="panel-step">Put unknown values in it from the first deployment.</p>
+<p class="panel-map">GREASE entries in the Key Set.</p>
+</div>
+</div>
+<aside>GREASE is Generate Random Extensions And Sustain Extensibility. The TLS specification always said to ignore unknown values. Deployed servers did not, because nothing had sent them one. Expect this objection: Chrome also added GREASE to existing fields, cipher suites, extensions and groups, in 2016, so why not to jwks_uri. Two differences. Those lists were in regular use. And the sender of GREASE sees the failed handshake, while an OP gets no error when a Client fails to parse jwks_uri. Sources: SSL Pulse July 2016 for 3.2%; RFC 8446 Section 4.1.2; David Benjamin on the TLS list, July 2016; FAQ Q6 and Q7.</aside>
+</section>
+<section id="rfc9170" class="tone" data-transition="fade">
+<p class="eyebrow">IAB · December 2021 · Thomson and Pauly</p>
+<h2>RFC 9170: the mechanisms that are not used are the ones that fail</h2>
+<div class="cards">
+<div class="card"><p class="card-ref">Section 2.2</p><h3>TLS <span class="k">signature_algorithms</span></h3><p class="card-text">Several values were in use, but the set never changed. Implementations broke when new values were introduced.</p></div>
+<div class="card"><p class="card-ref">Appendix A.1</p><h3>DNS record types</h3><p class="card-text">Deployed code could not carry new RR types for years. SPF put its data in the TXT record instead.</p></div>
+<div class="card"><p class="card-ref">Appendix A.6</p><h3>TLS versions and SNI</h3><p class="card-text">TLS 1.3 abandoned the old version negotiation for a new mechanism. SNI’s name-type extension point was given up.</p></div>
+</div>
+<div class="band">
+<p class="band-label">The same condition in JWK Sets</p>
+<p class="band-text">RFC 7517 Section 5 says to ignore keys not understood. Of 11 public OPs surveyed, none publishes a key other than RSA or EC P-256, so nothing they publish tests that rule.</p>
+</div>
+<aside>RFC 9170’s short title is Use It or Lose It. Its argument: a rule in the specification to ignore unknown values is often not enough to keep an extension point working. Regular use is what shows that it works. The JWK Set rule to ignore unknown keys has had almost no use at the large OPs, which is the condition the RFC describes. Be ready for its counter-example in Appendix A.4: SNMP, where version handling was simple and new versions deployed without trouble. The 11 OPs are the ones Hellō federates with: Apple, Discord, Facebook, GitLab, Google, LINE, Microsoft, Twitch, WordPress.com, Yahoo, Zoho. It is not a sample of enterprise OPs.</aside>
+</section>
+<section id="breaks" class="foot" data-transition="fade">
+<p class="eyebrow">Current releases of 28 OpenID Connect libraries</p>
+<h2>A parser that rejects one unknown key is broken for the next algorithm</h2>
+<table>
+<tr><th style="width:800px">Unknown entry in the JWK Set</th><th style="width:864px">Libraries that then reject every ID Token</th></tr>
+<tr><td class="row-h">A key type it does not know (<span class="k">kty</span>)</td><td><b class="hl">1</b> of 28</td></tr>
+<tr><td class="row-h">A curve it does not know (<span class="k">crv</span>)</td><td><b class="hl">5</b> of 28, including Spring Security and coreos/go-oidc</td></tr>
+<tr><td class="row-h">A <span class="k">use</span> value it does not know</td><td><b class="hl">2</b> of 28</td></tr>
+<tr class="total"><td>All of the OSKAN GREASE entries</td><td>6 of 28</td></tr>
+</table>
+<p class="note"><b class="hl">These are only the libraries we tested.</b> Outside them, Google’s Java TokenVerifier and node-jose reject the whole set over any key type they do not know.</p>
+<p class="source">Sources: jwks-library-survey.md and handwritten-survey.md, tested 11 to 13 December 2026</p>
+<aside>The point is not the count. Each of these parsers passes today because no large OP publishes anything but RSA or P-256. Each fails the day an OP publishes something else, and fails again at the algorithm after that. Detail if asked: an ML-DSA key alone passes in current releases of all 28. Three of the five crv failures are fixed in a dependency the current release does not yet require. 4 of the 28 were read from source, not run.</aside>
+</section>
+<section id="compare-keys" class="foot" data-transition="fade">
+<p class="eyebrow">Signing keys</p>
+<h2><span class="k">jwks_uri</span> today and <span class="k">keys_uri</span>: the key members</h2>
+<table>
+<tr><th style="width:200px">Member</th><th style="width:480px">Allowed in <span class="k">jwks_uri</span> today</th><th style="width:400px">Required in <span class="k">keys_uri</span></th><th style="width:584px">Why</th></tr>
+<tr><td class="row-h"><span class="k">alg</span></td><td>OPTIONAL (RFC 7517 Section 4.4), REQUIRED for AKP keys (RFC 9964 Section 3). Microsoft Entra ID publishes none.</td><td class="new"><b>MUST</b>, naming the one algorithm the key is used with</td><td>A Verifier can skip an unknown key by its <span class="k">alg</span>, and each key is bound to one algorithm (RFC 8725 Section 3.1)</td></tr>
+<tr><td class="row-h"><span class="k">use</span></td><td>Required only if the set also has encryption keys (Discovery Section 3)</td><td class="new"><b>MUST</b> be <span class="k">sig</span></td><td>19 of 26 library lines read <span class="k">use</span>. None reads only <span class="k">key_ops</span>.</td></tr>
+<tr><td class="row-h"><span class="k">key_ops</span></td><td>SHOULD NOT be used with <span class="k">use</span> (RFC 7517 Section 4.3)</td><td class="new"><b>MUST NOT</b></td><td>cryptojwt rejects the set when a key has both. Nimbus and joserfc reject it when the two disagree.</td></tr>
+<tr><td class="row-h"><span class="k">kid</span></td><td>SHOULD be distinct (RFC 7517 Section 4.5). In the JWS only when the set has several keys (Core Section 10.1).</td><td class="new"><b>MUST</b> be unique. Every JWS <b>MUST</b> carry <span class="k">kid</span>.</td><td>On a duplicate <span class="k">kid</span>, libraries reject the token, take the first match, take the last, or try each</td></tr>
+<tr><td class="row-h"><span class="k">x5c</span>, <span class="k">x5t</span>, <span class="k">x5u</span></td><td>Permitted</td><td class="new"><b>MUST NOT</b></td><td>0 of 26 validate the chain. Nimbus and cryptojwt reject the set if <span class="k">x5c</span> does not match the key.</td></tr>
+</table>
+<p class="source">Sources: OSKAN draft, Key Set Document and Key Members; FAQ Q16; jwks-library-survey.md</p>
+<aside>Each rule removes a choice that deployed parsers make differently. Most of these are existing guidance that a JWK Set is free to ignore today. jwks_uri cannot be raised the same way: requiring alg there would make Microsoft’s current keys non-compliant. The Key Set also carries no RS256 key, so RS256 stays with jwks_uri.</aside>
+</section>
+<section id="compare-verifier" class="foot">
+<p class="eyebrow">Verifier rules and GREASE</p>
+<h2><span class="k">jwks_uri</span> today and <span class="k">keys_uri</span>: what the Verifier does</h2>
+<table>
+<tr><th style="width:250px">Rule</th><th style="width:440px"><span class="k">jwks_uri</span> today</th><th style="width:440px"><span class="k">keys_uri</span></th><th style="width:534px">Why</th></tr>
+<tr><td class="row-h">Unknown <span class="k">kty</span>, <span class="k">crv</span>, <span class="k">alg</span> or <span class="k">use</span></td><td>SHOULD ignore the key (RFC 7517 Section 5)</td><td class="new"><b>MUST</b> ignore the key and <b>MUST NOT</b> reject the set</td><td>Current releases that reject the whole set: 1 of 28 on <span class="k">kty</span>, 5 on <span class="k">crv</span>, 2 on <span class="k">use</span>, 6 in all</td></tr>
+<tr><td class="row-h">GREASE entries</td><td>None. 9 of 11 OPs publish only RSA keys.</td><td class="new"><b>SHOULD</b> publish entries covering six cases, with values under <span class="k">urn:openid:params:grease:</span></td><td>RFC 8701 and RFC 9170: Verifiers keep meeting keys they do not know, so the rule to ignore them stays tested</td></tr>
+<tr><td class="row-h">Key selection</td><td>Core Section 10.1 requires <span class="k">kid</span> in the JWS when the set has several keys. It does not say how a Verifier selects.</td><td class="new"><b>MUST</b> select by <span class="k">kid</span>. No match fails.</td><td>Apple, 2020: code that took the first key failed when the set grew from one key to three</td></tr>
+<tr><td class="row-h">Key and algorithm</td><td>Checked when the key is used (RFC 8725 Section 3.1)</td><td class="new">The key’s <span class="k">alg</span> <b>MUST</b> equal the JWS <span class="k">alg</span></td><td>One key verifies one algorithm, in one document for all algorithms</td></tr>
+<tr><td class="row-h">Who reads it</td><td>Every deployed Client that verifies signatures</td><td class="new">Only Clients upgraded to OSKAN</td><td>A parser that rejects the set fails when its developer first integrates with an OP that publishes GREASE</td></tr>
+</table>
+<p class="source">Sources: OSKAN draft, Verifier Processing Rules and GREASE; FAQ Q6, Q10 and Q16; jwks-incidents.md</p>
+<aside>This is where GREASE goes and why it cannot go in jwks_uri. With GREASE in jwks_uri, 6 of 28 current libraries reject every ID Token in production, for Clients that never opted in, and the OP sees no error. In TLS the sender of GREASE saw the failures and could stop. The six GREASE cases: unregistered kty; unregistered alg; unregistered crv; a use other than sig; no alg; key_ops with no use. Open decision in the draft: SHOULD or MUST for the Signer.</aside>
+</section>
+<section id="key-set-example" class="foot" data-transition="fade">
+<p class="eyebrow">Example · a Key Set at <span class="k">keys_uri</span></p>
+<h2>A signing key, and the GREASE entries beside it</h2>
+<div class="split">
+<div class="code" style="width:760px">
+<p class="code-line">{ "keys": [</p>
+<p class="code-line">&nbsp;&nbsp;{ <span class="lit">"kty": "AKP",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"kid": "2026-12-mldsa65",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"alg": "ML-DSA-65",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"use": "sig",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"pub": "kN3mQ0y2Jw8..." </span>},</p>
+<p class="code-line">&nbsp;&nbsp;{ <span class="hi">"kty": "urn:openid:params:grease:4c7e",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"kid": "grease-91b2",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"alg": "urn:openid:params:grease:a05d",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"x": "q83vEjRWeJA..." </span>}</p>
+<p class="code-line">] }</p>
+</div>
+<table style="width:832px;margin-top:0">
+<tr><th style="width:330px">GREASE entry</th><th style="width:502px">Libraries that reject the whole set (of 28)</th></tr>
+<tr><td class="row-h">Unregistered <span class="k">kty</span></td><td><b class="hl">1</b>: go-jose</td></tr>
+<tr><td class="row-h">Unregistered <span class="k">alg</span></td><td><b class="hl">0</b></td></tr>
+<tr><td class="row-h">Unregistered <span class="k">crv</span></td><td><b class="hl">5</b>: Spring Security, coreos/go-oidc, oauth2-proxy, go-jose, Authlib</td></tr>
+<tr><td class="row-h"><span class="k">use</span> other than <span class="k">sig</span></td><td><b class="hl">2</b>: Authlib, cryptojwt</td></tr>
+<tr><td class="row-h">No <span class="k">alg</span></td><td><b class="hl">0</b></td></tr>
+<tr><td class="row-h"><span class="k">key_ops</span> and no <span class="k">use</span></td><td><b class="hl">0</b></td></tr>
+</table>
+</div>
+<p class="source">Sources: OSKAN draft, Key Set Document and GREASE; jwks-library-survey.md, current releases tested 11 to 13 December 2026</p>
+<aside>Left: what an OP publishes. The first entry is a real signing key with the four required members. The second is a GREASE entry of the first kind, an unregistered kty. A Verifier has no GREASE-specific rule. It ignores the entry because it does not recognize the kty. Right: the six cases the draft asks a Signer to cover, and which of the 28 libraries tested reject the whole set over each. Values under urn:openid:params:grease: are never assigned a meaning, and vary between Signers and over time so that a parser cannot pass by recognizing one string.</aside>
+</section>
+<section id="why-new-uri" class="foot" data-transition="fade">
+<p class="eyebrow">Question 2 · why a new document</p>
+<h2>What happens if the rules are applied to <span class="k">jwks_uri</span></h2>
+<table>
+<tr><th style="width:560px">Change to <span class="k">jwks_uri</span></th><th style="width:1104px">What deployed Clients do</th></tr>
+<tr><td class="row-h">Add a key for a new algorithm</td><td>A parser that rejects the set fails every login. It has happened: Keycloak 16 (2021), Rauthy (2025).</td></tr>
+<tr><td class="row-h">Add GREASE to find those parsers</td><td>6 of the 28 libraries tested reject every ID Token, in production, for Clients that never opted in.</td></tr>
+<tr><td class="row-h">Require <span class="k">alg</span> on every key</td><td>Microsoft Entra ID’s keys carry no <span class="k">alg</span>. Its key set stops conforming.</td></tr>
+</table>
+<p class="note"><b class="hl">The OP receives no error and cannot update the Client.</b> A new rule for <span class="k">jwks_uri</span> reaches only the parsers that are updated. A Client that is not updated does not read <span class="k">keys_uri</span>, so it is unaffected.</p>
+<p class="source">Sources: FAQ Q1 to Q6 and Q13; jwks-incidents.md; op-survey.md</p>
+<aside>This is the second question, separate from whether the rules are needed. Even someone who accepts every rule can ask why not tighten jwks_uri. The answer: the OP does not control or see the code that reads it, and login cannot break. Keycloak 16 added an encryption key to each new realm, and PyJWT, Open Policy Agent and Vert.x users found RS256 tokens failing. Rauthy published an Ed25519 key, Cloudflare Zero Trust failed, and Rauthy added a query parameter that strips its own key.</aside>
+</section>
+<section id="alg-intro" class="tone" data-transition="fade">
+<p class="eyebrow">Question 3 · algorithm negotiation</p>
+<h2>When an OP and a Client both support an algorithm, they can start using it</h2>
+<div class="cards" style="grid-template-columns:1fr 1fr">
+<div class="card"><p class="card-ref">Today</p>
+<p class="card-text">The ID Token algorithm is a registration setting per <span class="k">client_id</span>, with a default of RS256. The OP changes it one <span class="k">client_id</span> at a time.</p>
+<p class="card-text">A Client cannot request an algorithm in a request, and Discovery defines no order of preference for the OP.</p></div>
+<div class="card"><p class="card-ref">With OSKAN</p>
+<p class="card-text">The OP lists its algorithms in order of preference.</p>
+<p class="card-text">A Client learns that preference from the metadata and requests the first algorithm it supports, in the Token Request.</p>
+<p class="card-text">Adding or retiring an algorithm is a change to the OP’s metadata and Key Set. No registration changes.</p></div>
+</div>
+<p class="note">Both sides still need software that implements the algorithm. OSKAN removes the per-Client configuration change.</p>
+<aside>This is what we want: agility. A new algorithm is usable as soon as both ends implement it, and an old one can be retired by the OP. Today neither is possible without touching registrations. The next three slides: how the Client learns the OP’s preference, how it asks, and a worked example with a new algorithm. The setting is id_token_signed_response_alg, Registration 1.0 Section 2. FAQ Summary, Q12 and Q14.</aside>
+</section>
+<section id="alg-op" data-transition="fade">
+<p class="eyebrow">Algorithm negotiation · the OP</p>
+<h2>The Client learns from the metadata which algorithm the OP prefers</h2>
+<div class="split">
+<div class="code" style="width:1050px">
+<p class="code-line">{</p>
+<p class="code-line">&nbsp;&nbsp;"jwks_uri": "https://op.example/jwks",</p>
+<p class="code-line">&nbsp;&nbsp;"id_token_signing_alg_values_supported": ["RS256"],</p>
+<p class="code-line">&nbsp;&nbsp;<span class="hi">"keys_uri"</span><span class="lit">: "https://op.example/keys",</span></p>
+<p class="code-line">&nbsp;&nbsp;<span class="hi">"id_token_signing_alg_values_sorted"</span><span class="lit">:</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">["ML-DSA-65", "ML-DSA-87"]</span></p>
+<p class="code-line">}</p>
+</div>
+<div class="rules">
+<p class="rule"><b>The list is ordered.</b> The first entry is the algorithm the OP prefers.</p>
+<p class="rule"><b>When the OP wants a different algorithm, it changes the list.</b> Each Client sees that at its next metadata refresh.</p>
+<p class="rule"><b>The existing list cannot say this.</b> Discovery defines no order for it and requires RS256 in it.</p>
+</div>
+</div>
+<aside>The key point about order: it is how a Client finds out, with no out-of-band step, that the OP now wants a different algorithm. Today the Client cannot learn that from metadata. The existing list is id_token_signing_alg_values_supported. Detail if asked: the sorted list is REQUIRED with keys_uri, has no RS256 and no none, and 10 of 47 Client libraries take the algorithms they accept from the existing list, which is why it is left alone. FAQ Q12.</aside>
+</section>
+<section id="alg-client" data-transition="fade">
+<p class="eyebrow">Algorithm negotiation · the Client</p>
+<h2>The Client picks the first algorithm it supports, and asks for it</h2>
+<div class="split">
+<div class="steps">
+<div class="step"><p class="step-n">1</p><p class="step-t"><b>Read the OP metadata.</b> If it has <span class="k">keys_uri</span>, the OP negotiates.</p></div>
+<div class="step"><p class="step-n">2</p><p class="step-t"><b>Select the first algorithm in the sorted list</b> that the Client implements and its security policy permits. Skip values it does not recognize.</p></div>
+<div class="step"><p class="step-n">3</p><p class="step-t"><b>Send <span class="k">id_token_signing_alg</span></b> in the Token Request. The OP signs with that algorithm and a Key Set key.</p></div>
+<div class="step"><p class="step-n">4</p><p class="step-t"><b>Verify with the Key Set.</b> Reject an ID Token whose <span class="k">alg</span> is not the one requested.</p></div>
+</div>
+<div class="side">
+<div class="code">
+<p class="code-line">POST /token HTTP/1.1</p>
+<p class="code-line">Host: op.example</p>
+<p class="code-line">&nbsp;</p>
+<p class="code-line">grant_type=authorization_code</p>
+<p class="code-line">&amp;code=SplxlOBeZQQYbYS6WxSbIA</p>
+<p class="code-line"><span class="hi">&amp;id_token_signing_alg=ML-DSA-65</span></p>
+</div>
+<p class="side-note"><b>Scope:</b> ID Tokens from the Token Endpoint, so the Authorization Code Flow. Other flows do not send this request.</p>
+<p class="side-note"><b>A code-flow Client may skip the signature check</b> and rely on TLS (Core Section 3.1.3.7). The algorithm then does not affect it.</p>
+</div>
+</div>
+<aside>Every OSKAN Client must be able to verify all three ML-DSA parameter sets, so an OP that lists ML-DSA first reaches every upgraded Client. The parameter is per request, so each Client instance asks for what it supports. A deployment can move a few instances, watch, and move them back. The OP never signs with a different algorithm than the one requested. It returns the error instead. With no parameter, the OP signs as today and the Client verifies with jwks_uri. FAQ Q9, Q12, Q14.</aside>
+</section>
+<section id="alg-xyz" class="foot" data-transition="fade">
+<p class="eyebrow">Example · a new algorithm, XYZ999</p>
+<h2>Adding XYZ999, then retiring ML-DSA-65</h2>
+<table>
+<tr><th style="width:330px">What the OP does</th><th style="width:330px">Sorted list</th><th style="width:480px">Client that implements XYZ999</th><th style="width:524px">Client that does not</th></tr>
+<tr><td class="row-h">Before</td><td><span class="k">["ML-DSA-65"]</span></td><td>Requests ML-DSA-65</td><td>Requests ML-DSA-65</td></tr>
+<tr><td class="row-h">Adds an XYZ999 key to the Key Set and lists XYZ999 first</td><td><span class="k">["XYZ999", "ML-DSA-65"]</span></td><td class="new">At its next metadata refresh, selects XYZ999 and sends <span class="k">id_token_signing_alg=XYZ999</span></td><td>Skips the list value and the key it does not recognize. Still requests ML-DSA-65.</td></tr>
+<tr><td class="row-h">Retires ML-DSA-65: removes it from the list and its keys from the Key Set</td><td><span class="k">["XYZ999"]</span></td><td class="new">No change</td><td>Its request for ML-DSA-65 returns <span class="k">unsupported_id_token_signing_alg</span>. It fetches the metadata again, supports nothing listed, and acts as a Legacy Client with <span class="k">jwks_uri</span>.</td></tr>
+</table>
+<p class="note"><b class="hl">No step changes a registration.</b> Each Client moves when its own software implements XYZ999.</p>
+<p class="source">Sources: OSKAN draft, Signing Algorithm Preference, Unsupported Algorithm Error, Several Required Algorithms; FAQ Q11 and Q12</p>
+<aside>XYZ999 is a placeholder for whatever comes after ML-DSA. Row two is the agility: OP software and Client software both gain XYZ999, and they use it with no configuration at either end. The unrecognized key in the Key Set is ignored because the Verifier rules require it and GREASE has kept that tested. Row three is retirement, and it has a cost to state plainly: a Client with no listed algorithm returns to jwks_uri and RS256 while the OP still offers them, and fails once the OP withdraws those. That is why the draft requires Clients to implement several algorithms. On compromise the OP removes the algorithm immediately.</aside>
+</section>
+</div>
+<script>
+function fit() { var k = document.documentElement.clientWidth / 1920; var el = document.getElementById('deck'); el.style.transform = 'scale(' + k + ')'; document.body.style.height = (el.offsetHeight * k) + 'px'; }
+addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>

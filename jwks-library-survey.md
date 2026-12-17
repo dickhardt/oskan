@@ -22,12 +22,14 @@ Each JWK Set contains the RSA key that signed the token, `{"kty":"RSA","kid":"rs
 | Set | Extra key |
 |---|---|
 | S1 ML-DSA | `{"kty":"AKP","alg":"ML-DSA-65","kid":"pq-1","use":"sig","pub":"<1952 bytes>"}` |
-| S2 unknown `kty` | `{"kty":"urn:openid:params:oskan:grease:4c7e","kid":"grease-1","alg":"urn:openid:params:oskan:grease:a05d","x":"q83vEjRWeJA"}` |
-| S3 unknown `alg` | `{"kty":"RSA","kid":"grease-2","alg":"urn:openid:params:oskan:grease:77f1","n":"<256 random bytes>","e":"AQAB"}` |
-| S4 unknown `crv` | `{"kty":"EC","kid":"grease-3","crv":"urn:openid:params:oskan:grease:19c3","x":"<32 bytes>","y":"<32 bytes>"}` |
-| GREASE unknown `use` | `{"kty":"RSA","kid":"grease-4","use":"urn:openid:params:oskan:grease:5b21","n":"...","e":"AQAB"}` |
+| S2 unknown `kty` | `{"kty":"urn:openid:params:grease:4c7e","kid":"grease-1","alg":"urn:openid:params:grease:a05d","x":"q83vEjRWeJA"}` |
+| S3 unknown `alg` | `{"kty":"RSA","kid":"grease-2","alg":"urn:openid:params:grease:77f1","n":"<256 random bytes>","e":"AQAB"}` |
+| S4 unknown `crv` | `{"kty":"EC","kid":"grease-3","crv":"urn:openid:params:grease:19c3","x":"<32 bytes>","y":"<32 bytes>"}` |
+| GREASE unknown `use` | `{"kty":"RSA","kid":"grease-4","use":"urn:openid:params:grease:5b21","n":"...","e":"AQAB"}` |
 | GREASE no `alg` | `{"kty":"RSA","kid":"grease-5","use":"sig","n":"...","e":"AQAB"}` |
 | GREASE `key_ops` | `{"kty":"RSA","kid":"grease-6","alg":"RS256","key_ops":["verify"],"n":"...","e":"AQAB"}` |
+
+The harness vectors and raw results in [`survey/jwks-harness/`](survey/jwks-harness/) were run with the earlier prefix `urn:openid:params:oskan:grease:`, before the draft changed it to `urn:openid:params:grease:`.
 
 About 25 further sets vary one member of the RSA key: `use`, `key_ops`, `alg`, `kid`, `x5c`, duplicate `kid`, and unregistered members. Each set was tested with an ID Token that has `kid` `rsa-1` and with one that has no `kid`.
 

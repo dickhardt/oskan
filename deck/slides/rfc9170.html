@@ -1,0 +1,14 @@
+<section id="rfc9170" class="tone" data-transition="fade">
+<p class="eyebrow">IAB · December 2021 · Thomson and Pauly</p>
+<h2>RFC 9170: the mechanisms that are not used are the ones that fail</h2>
+<div class="cards">
+<div class="card"><p class="card-ref">Section 2.2</p><h3>TLS <span class="k">signature_algorithms</span></h3><p class="card-text">Several values were in use, but the set never changed. Implementations broke when new values were introduced.</p></div>
+<div class="card"><p class="card-ref">Appendix A.1</p><h3>DNS record types</h3><p class="card-text">Deployed code could not carry new RR types for years. SPF put its data in the TXT record instead.</p></div>
+<div class="card"><p class="card-ref">Appendix A.6</p><h3>TLS versions and SNI</h3><p class="card-text">TLS 1.3 abandoned the old version negotiation for a new mechanism. SNI’s name-type extension point was given up.</p></div>
+</div>
+<div class="band">
+<p class="band-label">The same condition in JWK Sets</p>
+<p class="band-text">RFC 7517 Section 5 says to ignore keys not understood. Of 11 public OPs surveyed, none publishes a key other than RSA or EC P-256, so nothing they publish tests that rule.</p>
+</div>
+<aside>RFC 9170’s short title is Use It or Lose It. Its argument: a rule in the specification to ignore unknown values is often not enough to keep an extension point working. Regular use is what shows that it works. The JWK Set rule to ignore unknown keys has had almost no use at the large OPs, which is the condition the RFC describes. Be ready for its counter-example in Appendix A.4: SNMP, where version handling was simple and new versions deployed without trouble. The 11 OPs are the ones Hellō federates with: Apple, Discord, Facebook, GitLab, Google, LINE, Microsoft, Twitch, WordPress.com, Yahoo, Zoho. It is not a sample of enterprise OPs.</aside>
+</section>

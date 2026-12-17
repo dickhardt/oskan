@@ -276,9 +276,9 @@ Example Key Set with two ML-DSA keys [@!RFC9964] and a GREASE entry ((#grease)).
       "pub": "Vt8pZc1xR5o..."
     },
     {
-      "kty": "urn:openid:params:oskan:grease:4c7e",
+      "kty": "urn:openid:params:grease:4c7e",
       "kid": "grease-91b2",
-      "alg": "urn:openid:params:oskan:grease:a05d",
+      "alg": "urn:openid:params:grease:a05d",
       "x": "q83vEjRWeJA..."
     },
     {
@@ -326,7 +326,7 @@ A GREASE entry is a member of the `keys` array that (#verifier-processing-rules)
 
 A GREASE entry is not a signing key. Of the requirements on signing keys in (#key-set-document), only the unique `kid` applies to it.
 
-The unregistered `kty`, `alg`, and `crv` values and the `use` value other than `sig` in these cases MUST be Collision-Resistant Names, as Section 4.1 of [@!RFC7517] and Section 4.1.1 of [@!RFC7515] permit. This specification reserves the URN prefix `urn:openid:params:oskan:grease:` for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.
+The unregistered `kty`, `alg`, and `crv` values and the `use` value other than `sig` in these cases MUST be Collision-Resistant Names, as Section 4.1 of [@!RFC7517] and Section 4.1.1 of [@!RFC7515] permit. This specification reserves the URN prefix `urn:openid:params:grease:` for them. The Signer chooses the rest of the URN, which SHOULD vary between Signers and over time.
 
 A GREASE entry MUST have a `kid` that is unique within the Key Set, and MUST NOT contain key material in use anywhere. If its members form a public key that a Verifier could use, such as an RSA key with no `alg`, the key MUST come from a key pair generated for the entry, and the Signer MUST destroy the private key. Other members are random values. A Signer SHOULD vary the position of GREASE entries in the `keys` array and MUST NOT issue a JWS that references one.
 
@@ -737,7 +737,7 @@ This specification registers two metadata parameters, one request parameter, and
 
 ## URN Prefix {#iana-urn-prefix}
 
-This specification reserves the prefix `urn:openid:params:oskan:grease:` for GREASE values ((#grease)). No value under it is ever assigned a meaning.
+This specification reserves the prefix `urn:openid:params:grease:` for GREASE values ((#grease)). No value under it is ever assigned a meaning.
 
 {backmatter}
 
@@ -752,7 +752,7 @@ This appendix lists default choices the editor has not confirmed, and items to v
 - **\[Decision\] Token Request parameter name.** `id_token_signing_alg`.
 - **\[Decision\] Error code name.** `unsupported_id_token_signing_alg`, the form of `unsupported_grant_type` applied to the parameter name. Alternative: `unsupported_alg`.
 - **\[Decision\] GREASE requirement level.** (#grease) says a Signer SHOULD include a GREASE entry. MUST would make Signer conformance testable.
-- **\[Decision\] GREASE URN prefix.** `urn:openid:params:oskan:grease:` depends on the `openid` URN namespace registration. Confirm the prefix and its structure.
+- **\[Decision\] GREASE URN prefix.** `urn:openid:params:grease:` depends on the `openid` URN namespace registration. Confirm the prefix and its structure.
 - **\[Decision\] use or key_ops.** (#key-set-document) requires `use` with the value `sig` and forbids `key_ops` ((#rationale-key-members)). The alternative is to require `key_ops` with the value `["verify"]` and forbid `use`.
 - **\[Decision\] Certificate members.** (#key-set-document) forbids `x5c`, `x5t`, `x5t#S256`, and `x5u` in the Key Set. The alternative is to permit them and require Verifiers to ignore them.
 - **\[Decision\] Fully-specified algorithms.** (#key-set-document) says a key's `alg` SHOULD be fully specified [@!RFC9864]. MUST would exclude `EdDSA` and other polymorphic identifiers from the Key Set.
@@ -833,3 +833,4 @@ specification.
    * Once all its Clients are OSKAN Clients, an OP with no other signal signs with the first algorithm in its Sorted Algorithm List.
    * An ID Token the Client gave a signal for is verified only with the Key Set. An OP withdraws its Key Set by removing `keys_uri`.
    * `at_hash` and `c_hash` use SHAKE256 with 64 bytes of output for ML-DSA.
+   * GREASE values use the URN prefix `urn:openid:params:grease:`, which names no specification, so other specifications that cite the Key Set can use it.

@@ -1,0 +1,13 @@
+<section id="alg-xyz" class="foot" data-transition="fade">
+<p class="eyebrow">Example · a new algorithm, XYZ999</p>
+<h2>Adding XYZ999, then retiring ML-DSA-65</h2>
+<table>
+<tr><th style="width:330px">What the OP does</th><th style="width:330px">Sorted list</th><th style="width:480px">Client that implements XYZ999</th><th style="width:524px">Client that does not</th></tr>
+<tr><td class="row-h">Before</td><td><span class="k">["ML-DSA-65"]</span></td><td>Requests ML-DSA-65</td><td>Requests ML-DSA-65</td></tr>
+<tr><td class="row-h">Adds an XYZ999 key to the Key Set and lists XYZ999 first</td><td><span class="k">["XYZ999", "ML-DSA-65"]</span></td><td class="new">At its next metadata refresh, selects XYZ999 and sends <span class="k">id_token_signing_alg=XYZ999</span></td><td>Skips the list value and the key it does not recognize. Still requests ML-DSA-65.</td></tr>
+<tr><td class="row-h">Retires ML-DSA-65: removes it from the list and its keys from the Key Set</td><td><span class="k">["XYZ999"]</span></td><td class="new">No change</td><td>Its request for ML-DSA-65 returns <span class="k">unsupported_id_token_signing_alg</span>. It fetches the metadata again, supports nothing listed, and acts as a Legacy Client with <span class="k">jwks_uri</span>.</td></tr>
+</table>
+<p class="note"><b class="hl">No step changes a registration.</b> Each Client moves when its own software implements XYZ999.</p>
+<p class="source">Sources: OSKAN draft, Signing Algorithm Preference, Unsupported Algorithm Error, Several Required Algorithms; FAQ Q11 and Q12</p>
+<aside>XYZ999 is a placeholder for whatever comes after ML-DSA. Row two is the agility: OP software and Client software both gain XYZ999, and they use it with no configuration at either end. The unrecognized key in the Key Set is ignored because the Verifier rules require it and GREASE has kept that tested. Row three is retirement, and it has a cost to state plainly: a Client with no listed algorithm returns to jwks_uri and RS256 while the OP still offers them, and fails once the OP withdraws those. That is why the draft requires Clients to implement several algorithms. On compromise the OP removes the algorithm immediately.</aside>
+</section>

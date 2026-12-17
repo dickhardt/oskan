@@ -1,0 +1,14 @@
+<section id="breaks" class="foot" data-transition="fade">
+<p class="eyebrow">Current releases of 28 OpenID Connect libraries</p>
+<h2>A parser that rejects one unknown key is broken for the next algorithm</h2>
+<table>
+<tr><th style="width:800px">Unknown entry in the JWK Set</th><th style="width:864px">Libraries that then reject every ID Token</th></tr>
+<tr><td class="row-h">A key type it does not know (<span class="k">kty</span>)</td><td><b class="hl">1</b> of 28</td></tr>
+<tr><td class="row-h">A curve it does not know (<span class="k">crv</span>)</td><td><b class="hl">5</b> of 28, including Spring Security and coreos/go-oidc</td></tr>
+<tr><td class="row-h">A <span class="k">use</span> value it does not know</td><td><b class="hl">2</b> of 28</td></tr>
+<tr class="total"><td>All of the OSKAN GREASE entries</td><td>6 of 28</td></tr>
+</table>
+<p class="note"><b class="hl">These are only the libraries we tested.</b> Outside them, Google’s Java TokenVerifier and node-jose reject the whole set over any key type they do not know.</p>
+<p class="source">Sources: jwks-library-survey.md and handwritten-survey.md, tested 11 to 13 December 2026</p>
+<aside>The point is not the count. Each of these parsers passes today because no large OP publishes anything but RSA or P-256. Each fails the day an OP publishes something else, and fails again at the algorithm after that. Detail if asked: an ML-DSA key alone passes in current releases of all 28. Three of the five crv failures are fixed in a dependency the current release does not yet require. 4 of the 28 were read from source, not run.</aside>
+</section>

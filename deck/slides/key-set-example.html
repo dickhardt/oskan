@@ -1,0 +1,30 @@
+<section id="key-set-example" class="foot" data-transition="fade">
+<p class="eyebrow">Example · a Key Set at <span class="k">keys_uri</span></p>
+<h2>A signing key, and the GREASE entries beside it</h2>
+<div class="split">
+<div class="code" style="width:760px">
+<p class="code-line">{ "keys": [</p>
+<p class="code-line">&nbsp;&nbsp;{ <span class="lit">"kty": "AKP",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"kid": "2026-12-mldsa65",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"alg": "ML-DSA-65",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"use": "sig",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="lit">"pub": "kN3mQ0y2Jw8..." </span>},</p>
+<p class="code-line">&nbsp;&nbsp;{ <span class="hi">"kty": "urn:openid:params:grease:4c7e",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"kid": "grease-91b2",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"alg": "urn:openid:params:grease:a05d",</span></p>
+<p class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="hi">"x": "q83vEjRWeJA..." </span>}</p>
+<p class="code-line">] }</p>
+</div>
+<table style="width:832px;margin-top:0">
+<tr><th style="width:330px">GREASE entry</th><th style="width:502px">Libraries that reject the whole set (of 28)</th></tr>
+<tr><td class="row-h">Unregistered <span class="k">kty</span></td><td><b class="hl">1</b>: go-jose</td></tr>
+<tr><td class="row-h">Unregistered <span class="k">alg</span></td><td><b class="hl">0</b></td></tr>
+<tr><td class="row-h">Unregistered <span class="k">crv</span></td><td><b class="hl">5</b>: Spring Security, coreos/go-oidc, oauth2-proxy, go-jose, Authlib</td></tr>
+<tr><td class="row-h"><span class="k">use</span> other than <span class="k">sig</span></td><td><b class="hl">2</b>: Authlib, cryptojwt</td></tr>
+<tr><td class="row-h">No <span class="k">alg</span></td><td><b class="hl">0</b></td></tr>
+<tr><td class="row-h"><span class="k">key_ops</span> and no <span class="k">use</span></td><td><b class="hl">0</b></td></tr>
+</table>
+</div>
+<p class="source">Sources: OSKAN draft, Key Set Document and GREASE; jwks-library-survey.md, current releases tested 11 to 13 December 2026</p>
+<aside>Left: what an OP publishes. The first entry is a real signing key with the four required members. The second is a GREASE entry of the first kind, an unregistered kty. A Verifier has no GREASE-specific rule. It ignores the entry because it does not recognize the kty. Right: the six cases the draft asks a Signer to cover, and which of the 28 libraries tested reject the whole set over each. Values under urn:openid:params:grease: are never assigned a meaning, and vary between Signers and over time so that a parser cannot pass by recognizing one string.</aside>
+</section>

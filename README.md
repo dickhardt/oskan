@@ -27,6 +27,7 @@ The immediate motivation is the migration to post-quantum signature algorithms s
 - [Hand-written Clients](handwritten-survey.md): what JOSE helpers, and Client code that calls them directly, do with an added key. Current releases of Google's Java `TokenVerifier` and node-jose reject a whole set over one ML-DSA key.
 - [JWK Set incidents](jwks-incidents.md): deployments that broke when a provider added a key to its JWK Set.
 - [`survey/`](survey/): the scripts, test harnesses and raw data behind the surveys.
+- [Slides](deck/): talking points for the OpenID Connect Working Group on GREASE, RFC 9170, `keys_uri` and algorithm negotiation, with speaker notes.
 
 ## Status
 

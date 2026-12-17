@@ -1,0 +1,15 @@
+<section id="alg-intro" class="tone" data-transition="fade">
+<p class="eyebrow">Question 3 · algorithm negotiation</p>
+<h2>When an OP and a Client both support an algorithm, they can start using it</h2>
+<div class="cards" style="grid-template-columns:1fr 1fr">
+<div class="card"><p class="card-ref">Today</p>
+<p class="card-text">The ID Token algorithm is a registration setting per <span class="k">client_id</span>, with a default of RS256. The OP changes it one <span class="k">client_id</span> at a time.</p>
+<p class="card-text">A Client cannot request an algorithm in a request, and Discovery defines no order of preference for the OP.</p></div>
+<div class="card"><p class="card-ref">With OSKAN</p>
+<p class="card-text">The OP lists its algorithms in order of preference.</p>
+<p class="card-text">A Client learns that preference from the metadata and requests the first algorithm it supports, in the Token Request.</p>
+<p class="card-text">Adding or retiring an algorithm is a change to the OP’s metadata and Key Set. No registration changes.</p></div>
+</div>
+<p class="note">Both sides still need software that implements the algorithm. OSKAN removes the per-Client configuration change.</p>
+<aside>This is what we want: agility. A new algorithm is usable as soon as both ends implement it, and an old one can be retired by the OP. Today neither is possible without touching registrations. The next three slides: how the Client learns the OP’s preference, how it asks, and a worked example with a new algorithm. The setting is id_token_signed_response_alg, Registration 1.0 Section 2. FAQ Summary, Q12 and Q14.</aside>
+</section>

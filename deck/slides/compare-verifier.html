@@ -1,0 +1,14 @@
+<section id="compare-verifier" class="foot">
+<p class="eyebrow">Verifier rules and GREASE</p>
+<h2><span class="k">jwks_uri</span> today and <span class="k">keys_uri</span>: what the Verifier does</h2>
+<table>
+<tr><th style="width:250px">Rule</th><th style="width:440px"><span class="k">jwks_uri</span> today</th><th style="width:440px"><span class="k">keys_uri</span></th><th style="width:534px">Why</th></tr>
+<tr><td class="row-h">Unknown <span class="k">kty</span>, <span class="k">crv</span>, <span class="k">alg</span> or <span class="k">use</span></td><td>SHOULD ignore the key (RFC 7517 Section 5)</td><td class="new"><b>MUST</b> ignore the key and <b>MUST NOT</b> reject the set</td><td>Current releases that reject the whole set: 1 of 28 on <span class="k">kty</span>, 5 on <span class="k">crv</span>, 2 on <span class="k">use</span>, 6 in all</td></tr>
+<tr><td class="row-h">GREASE entries</td><td>None. 9 of 11 OPs publish only RSA keys.</td><td class="new"><b>SHOULD</b> publish entries covering six cases, with values under <span class="k">urn:openid:params:grease:</span></td><td>RFC 8701 and RFC 9170: Verifiers keep meeting keys they do not know, so the rule to ignore them stays tested</td></tr>
+<tr><td class="row-h">Key selection</td><td>Core Section 10.1 requires <span class="k">kid</span> in the JWS when the set has several keys. It does not say how a Verifier selects.</td><td class="new"><b>MUST</b> select by <span class="k">kid</span>. No match fails.</td><td>Apple, 2020: code that took the first key failed when the set grew from one key to three</td></tr>
+<tr><td class="row-h">Key and algorithm</td><td>Checked when the key is used (RFC 8725 Section 3.1)</td><td class="new">The key’s <span class="k">alg</span> <b>MUST</b> equal the JWS <span class="k">alg</span></td><td>One key verifies one algorithm, in one document for all algorithms</td></tr>
+<tr><td class="row-h">Who reads it</td><td>Every deployed Client that verifies signatures</td><td class="new">Only Clients upgraded to OSKAN</td><td>A parser that rejects the set fails when its developer first integrates with an OP that publishes GREASE</td></tr>
+</table>
+<p class="source">Sources: OSKAN draft, Verifier Processing Rules and GREASE; FAQ Q6, Q10 and Q16; jwks-incidents.md</p>
+<aside>This is where GREASE goes and why it cannot go in jwks_uri. With GREASE in jwks_uri, 6 of 28 current libraries reject every ID Token in production, for Clients that never opted in, and the OP sees no error. In TLS the sender of GREASE saw the failures and could stop. The six GREASE cases: unregistered kty; unregistered alg; unregistered crv; a use other than sig; no alg; key_ops with no use. Open decision in the draft: SHOULD or MUST for the Signer.</aside>
+</section>

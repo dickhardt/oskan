@@ -1,0 +1,11 @@
+<section id="risk" class="tone" data-transition="fade">
+<p class="eyebrow">The constraint</p>
+<h2>An OP cannot break login</h2>
+<div class="points">
+<p class="point"><b>The OP does not choose, see or update its Clients’ code.</b> The largest OPs have millions of Clients.</p>
+<p class="point"><b>A parser that rejects a key set over one key it does not know fails every login</b>, including the RS256 tokens it verified the day before.</p>
+<p class="point"><b>The question is not ML-DSA.</b> A parser that breaks on the next algorithm, call it XYZ999, breaks every time an algorithm is added.</p>
+</div>
+<p class="note">We tested 28 libraries. A large OP has Clients that nobody can test.</p>
+<aside>This is the frame for everything that follows. Login is tier 0. An OP will not accept breaking login for some Clients in order to move others to a new algorithm. The 28 libraries are a sample, not the population: most Client code is private. And ML-DSA is only the first case. Whatever comes next has to arrive without breaking deployed parsers. FAQ Q1 and Q4.</aside>
+</section>

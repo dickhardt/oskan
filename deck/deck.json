@@ -1,0 +1,64 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-17T13:39:57Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "OSKAN: GREASE, RFC 9170 and keys_uri",
+  "order": [
+    "cover",
+    "risk",
+    "grease",
+    "rfc9170",
+    "breaks",
+    "compare-keys",
+    "compare-verifier",
+    "key-set-example",
+    "why-new-uri",
+    "alg-intro",
+    "alg-op",
+    "alg-client",
+    "alg-xyz"
+  ],
+  "cover": "cover",
+  "sections": {
+    "s1": {
+      "description": "Question 1: why a JWK Set needs stricter rules, from GREASE, RFC 9170 and what current libraries reject.",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "What the specifications allow in jwks_uri today against what keys_uri requires, with the reason for each change.",
+      "start": "compare-keys"
+    },
+    "s3": {
+      "description": "Question 2: why the rules go in a new document and jwks_uri is left unchanged.",
+      "start": "why-new-uri"
+    },
+    "s4": {
+      "description": "Question 3: how the OP states its algorithm preference, how a Client selects one, and a worked example with a new algorithm.",
+      "start": "alg-intro"
+    }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}

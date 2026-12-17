@@ -5,3 +5,6 @@
 *.xml
 *.html
 html/
+
+# Slides are HTML sources, not build output
+!deck/**/*.html

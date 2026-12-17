@@ -1,0 +1,13 @@
+<section id="why-new-uri" class="foot" data-transition="fade">
+<p class="eyebrow">Question 2 · why a new document</p>
+<h2>What happens if the rules are applied to <span class="k">jwks_uri</span></h2>
+<table>
+<tr><th style="width:560px">Change to <span class="k">jwks_uri</span></th><th style="width:1104px">What deployed Clients do</th></tr>
+<tr><td class="row-h">Add a key for a new algorithm</td><td>A parser that rejects the set fails every login. It has happened: Keycloak 16 (2021), Rauthy (2025).</td></tr>
+<tr><td class="row-h">Add GREASE to find those parsers</td><td>6 of the 28 libraries tested reject every ID Token, in production, for Clients that never opted in.</td></tr>
+<tr><td class="row-h">Require <span class="k">alg</span> on every key</td><td>Microsoft Entra ID’s keys carry no <span class="k">alg</span>. Its key set stops conforming.</td></tr>
+</table>
+<p class="note"><b class="hl">The OP receives no error and cannot update the Client.</b> A new rule for <span class="k">jwks_uri</span> reaches only the parsers that are updated. A Client that is not updated does not read <span class="k">keys_uri</span>, so it is unaffected.</p>
+<p class="source">Sources: FAQ Q1 to Q6 and Q13; jwks-incidents.md; op-survey.md</p>
+<aside>This is the second question, separate from whether the rules are needed. Even someone who accepts every rule can ask why not tighten jwks_uri. The answer: the OP does not control or see the code that reads it, and login cannot break. Keycloak 16 added an encryption key to each new realm, and PyJWT, Open Policy Agent and Vert.x users found RS256 tokens failing. Rauthy published an Ed25519 key, Cloudflare Zero Trust failed, and Rauthy added a query parameter that strips its own key.</aside>
+</section>
